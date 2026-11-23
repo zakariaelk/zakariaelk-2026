@@ -5,13 +5,19 @@ import react from '@astrojs/react';
 import markdoc from '@astrojs/markdoc';
 import netlify from '@astrojs/netlify';
 import keystatic from '@keystatic/astro';
+import sitemap from '@astrojs/sitemap';
 import reviewThreads from './integrations/review-threads.mjs'; // dev only: review threads (?review), never in the build
 import devPages from './integrations/dev-pages.mjs'; // dev only: the older designs and versions (src/dev-pages/)
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://zakariaelkhachia.com',
-  integrations: [react(), markdoc(), keystatic(), reviewThreads(), devPages()],
+  integrations: [
+    react(), markdoc(), keystatic(), reviewThreads(), devPages(),
+    // sitemap-index.xml for search engines (named in public/robots.txt): the live pages, not the CMS, the 404 or the
+    // full INSO case (its canonical is the 7-minute version)
+    sitemap({ filter: (page) => !/\/(keystatic|404)(\/|$)|\/full\/$/.test(new URL(page).pathname) }),
+  ],
   adapter: netlify({ imageCDN: false, devFeatures: { images: false, edgeFunctions: false, environmentVariables: false } }),
   // Pages from the earlier agency version.
   redirects: {
