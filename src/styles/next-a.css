@@ -496,6 +496,9 @@ html.is-logo-spin .n-brand__logo :is(.n-logo__big-shape, .n-logo__small-shape) {
 
 /* ---------- Contact: the availability at the far right, on the line of "Let's connect." (desktop),
    hidden below ---------- */
+.a-contact__logo { display: block; width: fit-content; margin-bottom: 24px; line-height: 0; border-radius: 50%; }
+.a-contact__logo .n-logo { width: 90px; height: auto; margin-left: -5.5px; } /* as in the header */
+@media (min-width: 701px) and (max-width: 1023px) { .a-contact__logo .n-logo { width: 100px; margin-left: -6px; } }
 .a-contact__head { display: flex; align-items: last baseline; justify-content: space-between; gap: 16px 40px; }
 @media (max-width: 1023px) { .a-status { display: none; } }
 

@@ -1,0 +1,16 @@
+---
+// The full CHDC case on the dev server while the short version is under review: the Updated draft of
+// src/content/projects/conflict-and-humanitarian-data-centre.mdoc (open with ?compare=1&v=b). The short version
+// (src/content/lab/chdc-short.mdoc) is the default at /work/conflict-and-humanitarian-data-centre/ on the dev server;
+// the Full / Short switch under the title links the two.
+import { getEntry } from 'astro:content';
+import CaseA from '../../../components/next/va/CaseA.astro';
+import { getProjects } from '../../../lib/data';
+import { FEATURED } from '../../../lib/versions';
+
+const all = await getProjects();
+const order = [...FEATURED.map((id) => all.find((p) => p.id === id)!), ...all.filter((p) => !FEATURED.includes(p.id))];
+const i = order.findIndex((p) => p.id === 'conflict-and-humanitarian-data-centre');
+const project = order[i];
+---
+<CaseA project={project} next={order[(i + 1) % order.length]} base="/" look="blue" canonical="/work/conflict-and-humanitarian-data-centre/" lengths={{ full: '/work/conflict-and-humanitarian-data-centre/full/?compare=1&v=b', short: '/work/conflict-and-humanitarian-data-centre/', current: 'full' }} />

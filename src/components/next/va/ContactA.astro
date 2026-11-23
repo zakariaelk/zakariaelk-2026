@@ -4,6 +4,7 @@
 // "connect", LinkedIn and the CV (in the footer row on desktop), then the copyright under a
 // full-width rule.
 import { cutMask } from '../../../lib/papercut';
+import NextLogo from '../NextLogo.astro';
 import { settings, CV, contact } from '../../../lib/versions';
 // the question and invitation (CMS: Contact and footer): the word in [brackets] links to the email
 const [before, word, after] = contact.invite.split(/\[(.+?)\]/);
@@ -12,6 +13,8 @@ const year = new Date().getFullYear();
 <div class="n-band n-band--light a-band--contact">
   <div class="n-cut n-cut--top" style={cutMask(83)} aria-hidden="true"></div>
   <section class="a-contact a-wrap" id="contact" aria-labelledby="contact-title">
+    <!-- the header's logo, at the header's size -->
+    <a href="/" class="a-contact__logo" aria-label="Zakaria El Khachia, home"><NextLogo variant="blue" seed={23} size={90} decorative /></a>
     <div class="a-contact__head">
       <h2 class="a-contact__title" id="contact-title">{contact.question}<br /> {before}{word && <a href={`mailto:${settings.email}`}>{word}</a>}{after}</h2>
       <p class="a-status"><span class="a-status__dot" aria-hidden="true"></span>{contact.status}</p>

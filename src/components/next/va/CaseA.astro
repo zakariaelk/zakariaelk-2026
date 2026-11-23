@@ -52,6 +52,8 @@ const rows = [meta.slice(0, 2), meta.slice(2)].filter((r) => r.length);
 // Current/Updated review (docs/claude-code-notes-chdc.md), dev server only: the Updated one-liner and facts (new ones
 // marked), next to the Current ones; scripts/version-review.ts shows them with ?compare=1 and removes them otherwise
 const up = import.meta.env.DEV && d.updated?.lede?.length ? d.updated : undefined; // the CMS saves an empty one on every case
+// a case with Current/Updated blocks in its text only (no Updated facts), like the short CHDC draft, gets the review too
+const verReview = import.meta.env.DEV && (!!up || /\{% ver /.test(project.body ?? ''));
 const metaB = up && [
   { label: 'Role', items: list(d.role) },
   { label: 'Team', items: list(up.team ?? d.team), added: !!up.team },
@@ -135,7 +137,7 @@ const nav = [{ id: 'top', label: 'Intro' }, ...sections];
           </Wrap>
         );
       })}
-      {up && <div hidden data-version-review="Current|Updated"></div>}
+      {verReview && <div hidden data-version-review="Current|Updated"></div>}
       {d.link && !simple && (
         <a class="a-cta a-case__cta" href={d.link} target="_blank" rel="noopener">
           <span class="a-cta__paper" data-ring="11" aria-hidden="true"></span>

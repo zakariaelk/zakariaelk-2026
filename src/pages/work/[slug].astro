@@ -19,10 +19,12 @@ export async function getStaticPaths() {
 
 const { project, next } = Astro.props;
 const inso = project.id === 'mitigating-risk-with-location-based-alerts';
-const shown = inso ? (await getEntry('lab', 'inso-app-focus'))! : project;
-// CHDC: a Full / Short switch to its short version (src/dev-pages/…/short.astro), on the dev server while under review
-const chdcLengths = import.meta.env.DEV && project.id === 'conflict-and-humanitarian-data-centre'
-  ? { full: '/work/conflict-and-humanitarian-data-centre/?compare=1&v=b', short: '/work/conflict-and-humanitarian-data-centre/short/', current: 'full' as const }
+// CHDC on the dev server, while under review: the short version (src/content/lab/chdc-short.mdoc) by default, with a
+// Full / Short switch to the full Updated draft (src/dev-pages/…/full.astro). The build keeps the live case.
+const chdcDev = import.meta.env.DEV && project.id === 'conflict-and-humanitarian-data-centre';
+const shown = inso ? (await getEntry('lab', 'inso-app-focus'))! : chdcDev ? (await getEntry('lab', 'chdc-short'))! : project;
+const chdcLengths = chdcDev
+  ? { full: '/work/conflict-and-humanitarian-data-centre/full/?compare=1&v=b', short: '/work/conflict-and-humanitarian-data-centre/', current: 'short' as const }
   : undefined;
 ---
 <CaseA project={shown} next={next} lengths={chdcLengths} base="/" look="blue" canonical={inso ? '/work/mitigating-risk-with-location-based-alerts/' : undefined} fullVideo={inso ? { src: '/video/inso/one-alert-story-v17.mp4', poster: '/video/inso/one-alert-story-cover.jpg', length: '1:27', caption: 'Watch: How does INSO alerts help humanitarian workers stay safe on the job?' } : undefined} />
