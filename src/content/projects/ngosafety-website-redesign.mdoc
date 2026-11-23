@@ -111,7 +111,19 @@ INSO provides safety analysis and incident reporting for NGO workers operating i
 
 **My goal** was to redesign and implement a new website that shows the value of INSO’s work, gives different users a way in and makes trust and clarity the default experience.
 
-The previous website was built by an external agency in 2015, on a bespoke CMS that had hardly changed since. In 2021 INSO turned ten, and the redesign was part of the celebrations.
+{% ver v="current" %}
+The previous website was built by an external agency in 2015, on a bespoke CMS that had hardly changed since.{% gone %} In 2021 INSO turned ten, and the redesign was part of the celebrations.{% /gone %}
+{% /ver %}
+
+{% ver v="updated" %}
+The previous website was built by an external agency in 2015, on a bespoke CMS that had hardly changed since.
+{% /ver %}
+
+{% ver v="updated" tag="Moved up from What changed?" %}
+![INSO Website – former & current homepage design comparison](../../assets/projects/ngosafety-website-redesign/old-new-site-homepage-comparison.jpg)
+
+*INSO Website – former & current homepage design comparison*
+{% /ver %}
 
 The goals set for the redesign:
 
@@ -141,9 +153,17 @@ But as the project unfolded, it became clear that these assumptions were not bac
 - No clearly defined user problems
 {% /table %}
 
+{% ver v="current" gone=true %}
 There were no analytics in place before the redesign.
+{% /ver %}
 
-> Decisions were expected to be data-informed, but no reliable data existed. Direction was largely top-down, while my role gradually expanded beyond design into implementation, planning, and coordination.
+{% ver v="current" %}
+> {% gone %}Decisions were expected to be data-informed, but no reliable data existed. Direction was largely top-down, while my{% /gone %} role gradually expanded beyond design into implementation, planning, and coordination.
+{% /ver %}
+
+{% ver v="updated" tag="Changed: a paragraph, not a quote" %}
+My role gradually expanded beyond design into implementation, planning, and coordination.
+{% /ver %}
 
 Within that context, I still tried to introduce structure where possible. I defined user groups, mapped their needs, and later initiated usability testing on my own.
 
@@ -175,13 +195,25 @@ The communications plan listed nine audiences by what INSO wanted them to do, kn
 {% /table %}
 {% /usertable %}
 
-With no analytics in place, the only inputs were two internal surveys.
+{% ver v="current" %}
+{% gone %}With no analytics in place, the only{% /gone %} inputs were two internal surveys.
+{% /ver %}
+
+{% ver v="updated" %}
+The only inputs were two internal surveys.
+{% /ver %}
 
 **Survey 1 – Perception:** 599 answers, 72% from NGOs, 62% had visited the website. {% sourceline text="From INSO's brand survey, 599 answers" /%}
 
 ![Aggregated survey results. This is one piece of the full survey answered by 599 different actors in the humanitarian sector.](../../assets/projects/ngosafety-website-redesign/inso-website-initial-survey-e1771236429678.jpg)
 
-*Aggregated survey results. This is one piece of the full survey answered by 599 different actors in the humanitarian sector.*
+{% ver v="current" %}
+*Aggregated survey results.* {% gone %}*This is one piece of the full survey answered by 599 different actors in the humanitarian sector.*{% /gone %}
+{% /ver %}
+
+{% ver v="updated" %}
+*Aggregated survey results.*
+{% /ver %}
 
 The **most useful insight** came from recurring requests for clearer access to dashboards, maps, and analysis content.
 
@@ -195,9 +227,17 @@ While these inputs helped support certain decisions, most key decisions regardin
 
 ## Structuring ideas into task flows, sitemaps and wireframes
 
-Ideation was not a formal phase of the project. Ideas gradually emerged through discussions with my line manager, and I organized them into cards to group and clarify user needs.
+{% ver v="current" %}
+{% gone %}Ideation was not a formal phase of the project. {% /gone %}Ideas gradually emerged through discussions with my line manager, and I organized them into cards to group and clarify user needs.
+{% /ver %}
 
+{% ver v="updated" %}
+Ideas gradually emerged through discussions with my line manager, and I organized them into cards to group and clarify user needs.
+{% /ver %}
+
+{% ver v="current" gone=true %}
 The affinity map below reflects this synthesis.
+{% /ver %}
 
 ![Summary of ideation through affinity mapping exercises](../../assets/projects/ngosafety-website-redesign/Ideation_affinity_map-2.jpg)
 
@@ -205,7 +245,13 @@ The affinity map below reflects this synthesis.
 
 ### Use case scenario
 
-To structure the experience, I focused on key user journeys. One representative case:
+{% ver v="current" %}
+{% gone %}To structure the experience, I focused on key user journeys. {% /gone %}One representative case:
+{% /ver %}
+
+{% ver v="updated" %}
+One representative case:
+{% /ver %}
 
 How might a non-partner NGO planning an operation find relevant information and eventually register for full access?
 
@@ -234,7 +280,9 @@ I started with a mockup of the homepage with placeholders. With our Communicatio
 
 The revamp required updating INSO’s visual style, particularly the colour palette and typography, which felt outdated and inconsistent. I reworked the palette to improve contrast and usability, while still keeping a clear link to INSO’s original branding.
 
+{% ver v="current" gone=true %}
 The brief asked for six traits: clear, professional, reliable, discreet, informed and innovative.
+{% /ver %}
 
 This work later evolved into a more complete [brand guide](https://brand.ngosafety.org/) used internally by INSO.
 
@@ -253,9 +301,11 @@ The overall layout was also simplified to guide users more naturally through the
 1. Key figures added to give a sense of scale
 1. Easier access to reports and data
 
+{% ver v="current" gone=true tag="Moved to Background" %}
 ![INSO Website – former & current homepage design comparison](../../assets/projects/ngosafety-website-redesign/old-new-site-homepage-comparison.jpg)
 
 *INSO Website – former & current homepage design comparison*
+{% /ver %}
 
 Explore the full website: [**NGOsafety.org**](https://ngosafety.org/)
 
@@ -263,6 +313,7 @@ Explore the full website: [**NGOsafety.org**](https://ngosafety.org/)
 
 I ran task-based usability testing on the staging site with 12 participants, mostly INSO colleagues from different departments, with different levels of tech savviness. They thought aloud on 9 tasks, and each attempt was rated: completed at the first attempt, completed with difficulties, or not completed.
 
+{% ver v="current" gone=true %}
 Each colleague took 2 or 3 of these tasks:
 
 - Find INSO's partners, countries and sectors
@@ -273,6 +324,7 @@ Each colleague took 2 or 3 of these tasks:
 - Learn about a service as an NGO
 - Register for a service
 - Check if INSO mentions a donor's contribution
+{% /ver %}
 
 {% attempts
    rows="Finding information|4|8|4|0;Finding a past report|2|1|3|4;Services, registration and donors|3|4|4|3" /%}
@@ -349,7 +401,13 @@ I structured the website using a combination of reusable components and flexible
    thumbs=false
    landscape=true /%}
 
-Once the structure was defined, I implemented the design in plain HTML, SCSS, and JavaScript, focusing on responsiveness, interaction, and long-term maintainability.
+{% ver v="current" %}
+Once the structure was defined, I implemented the design in plain HTML, SCSS, and JavaScript{% gone %}, focusing on responsiveness, interaction, and long-term maintainability{% /gone %}.
+{% /ver %}
+
+{% ver v="updated" %}
+Once the structure was defined, I implemented the design in plain HTML, SCSS, and JavaScript.
+{% /ver %}
 
 {% video
    src="/media/projects/ngosafety-website-redesign/inso-nav-menu-desktop.mp4"
@@ -379,7 +437,9 @@ Since I developed the website on a custom WordPress theme, I used ACF (Advanced 
 
 ## Outcomes
 
+{% ver v="current" gone=true %}
 The new design led to noticeable improvements in engagement and navigation across the website.
+{% /ver %}
 
 I set up analytics on the former site during the project to establish a baseline, allowing a direct comparison with the updated version.
 
@@ -421,7 +481,9 @@ Two four-week windows, one on the former site and one right after the launch:
 
 Where we work, a page that didn't exist on the former site, held attention for 2:01.
 
+{% ver v="current" gone=true %}
 The results below show how user interaction improved across key metrics.
+{% /ver %}
 
 ![Website evaluation through analytics](../../assets/projects/ngosafety-website-redesign/inso-website-analytics-comparison.jpg)
 
