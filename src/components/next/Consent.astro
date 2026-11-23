@@ -1,0 +1,217 @@
+---
+// Cookie consent and analytics, in one place (docs/cookie-consent-banners.md, docs/prompt-cookie-consent-build.md).
+// Included once from layouts/Next.astro on the live pages. Nothing loads before the visitor chooses:
+// - Banner 1, the first visit: Accept, Decline, or "Cookie settings" (opens Banner 2).
+// - Banner 2, the settings panel (a <dialog>): one switch per tool. Any [data-consent-open] button reopens it
+//   (the footer's "Cookie settings").
+// - Google Analytics 4 loads only with Analytics on, under Consent Mode v2 (all denied by default, then only
+//   analytics_storage granted). Microsoft Clarity loads only with Session insights on (consentv2, ads denied).
+// - Turning a tool off later sends "denied", removes its cookies (_ga*, _clck, _clsk) and reloads the page.
+// - The choice is kept in localStorage (ze-consent). On the dev server nothing is ever loaded: the console
+//   says what would have loaded, and <html data-analytics> lists it, so the flow can be checked locally.
+---
+<section class="cc-bar" aria-labelledby="cc-bar-title" data-cc-bar hidden>
+  <h2 class="cc-title" id="cc-bar-title">Cookies, only if you're okay with it</h2>
+  <p class="cc-text">I use Google Analytics and Microsoft Clarity to see which pages people read and where they get stuck, so I can improve this site. They only run if you accept. No ads, nothing sold. <a href="/privacy/">Privacy</a></p>
+  <div class="cc-actions">
+    <button type="button" class="cc-btn cc-btn--main" data-cc="accept">Accept</button>
+    <button type="button" class="cc-btn" data-cc="decline">Decline</button>
+    <button type="button" class="cc-link" data-consent-open>Cookie settings</button>
+  </div>
+</section>
+
+<dialog class="cc-panel" aria-labelledby="cc-panel-title" data-cc-panel>
+  <h2 class="cc-title" id="cc-panel-title">Cookie settings</h2>
+  <p class="cc-text">Choose what you're happy with. You can change this any time from the footer. <a href="/privacy/">Privacy</a></p>
+  <ul class="cc-list">
+    <li class="cc-item">
+      <div class="cc-item__head"><span class="cc-item__name">Essential</span><span class="cc-item__always">Always on</span></div>
+      <p class="cc-item__desc">This site works without cookies, so there's nothing to switch off here.</p>
+    </li>
+    <li class="cc-item">
+      <div class="cc-item__head">
+        <label class="cc-item__name" for="cc-analytics">Analytics (Google Analytics)</label>
+        <input class="cc-switch" type="checkbox" role="switch" id="cc-analytics" aria-describedby="cc-analytics-desc" data-cc-tool="analytics" />
+      </div>
+      <p class="cc-item__desc" id="cc-analytics-desc">Counts visits and shows which pages get read and how people find the site.</p>
+    </li>
+    <li class="cc-item">
+      <div class="cc-item__head">
+        <label class="cc-item__name" for="cc-insights">Session insights (Microsoft Clarity)</label>
+        <input class="cc-switch" type="checkbox" role="switch" id="cc-insights" aria-describedby="cc-insights-desc" data-cc-tool="insights" />
+      </div>
+      <p class="cc-item__desc" id="cc-insights-desc">Shows heatmaps and anonymised replays of clicks and scrolling, so I can spot confusing parts. What you type is never recorded.</p>
+    </li>
+  </ul>
+  <div class="cc-actions">
+    <button type="button" class="cc-btn cc-btn--main" data-cc="save">Save choices</button>
+    <button type="button" class="cc-btn" data-cc="accept">Accept all</button>
+    <button type="button" class="cc-btn" data-cc="decline">Decline all</button>
+  </div>
+</dialog>
+
+<style is:global>
+  .cc-bar, .cc-panel { --cc-gap: 16px; color: var(--ink); background: var(--surface); font-family: var(--sans); font-size: 16px; line-height: 1.45; }
+  .cc-bar {
+    position: fixed; z-index: 1000; left: 16px; right: 16px; bottom: 16px; max-width: 640px; margin-inline: auto;
+    padding: 20px 22px; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
+    animation: cc-in 0.3s ease-out;
+  }
+  .cc-bar[hidden] { display: none; }
+  .cc-panel {
+    width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 24px; overflow: auto;
+    border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 40px rgb(0 0 0 / 0.18);
+  }
+  .cc-panel[open] { animation: cc-in 0.25s ease-out; }
+  .cc-panel::backdrop { background: rgb(0 0 0 / 0.35); }
+  @keyframes cc-in { from { opacity: 0; transform: translateY(12px); } }
+  @media (prefers-reduced-motion: reduce) { .cc-bar, .cc-panel[open] { animation: none; } }
+
+  .cc-title { margin: 0 0 8px; font-size: 18px; line-height: 1.3; font-weight: 500; }
+  .cc-text { margin: 0; color: var(--muted); }
+  .cc-text a, .cc-link { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  .cc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: var(--cc-gap); }
+  .cc-btn {
+    min-height: 44px; padding: 10px 18px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink);
+    font: inherit; font-weight: 500; cursor: pointer;
+  }
+  .cc-btn--main { background: var(--ink); color: var(--bg); }
+  .cc-btn:hover { background: var(--line); }
+  .cc-btn--main:hover { background: var(--ink); opacity: 0.88; }
+  .cc-link { min-height: 44px; padding: 0 4px; border: 0; background: none; font: inherit; cursor: pointer; }
+  .cc-bar :focus-visible, .cc-panel :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .cc-list { margin: var(--cc-gap) 0 0; padding: 0; list-style: none; }
+  .cc-item { padding: 14px 0; border-top: 1px solid var(--line); }
+  .cc-item__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .cc-item__name { font-weight: 500; }
+  .cc-item__always { color: var(--muted); font-size: 14px; }
+  .cc-item__desc { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+  /* the switches: real checkboxes, drawn as a track and a knob */
+  .cc-switch {
+    appearance: none; flex: none; position: relative; width: 44px; height: 26px; margin: 0; border: 1px solid var(--muted); border-radius: 999px;
+    background: var(--bg); cursor: pointer; transition: background-color 0.2s, border-color 0.2s;
+  }
+  .cc-switch::before {
+    content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--muted);
+    transition: transform 0.2s, background-color 0.2s;
+  }
+  .cc-switch:checked { background: var(--ink); border-color: var(--ink); }
+  .cc-switch:checked::before { transform: translateX(18px); background: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { .cc-switch, .cc-switch::before { transition: none; } }
+  @media (max-width: 480px) { .cc-bar { padding: 18px; } .cc-panel { padding: 20px; } .cc-panel .cc-actions .cc-btn { flex: 1 1 100%; } }
+</style>
+
+<script>
+  const GA = 'G-9BQS7ZG6SL';
+  const CLARITY = 'vkgz2tcsne';
+  const KEY = 'ze-consent';
+  type Choice = { analytics: boolean; insights: boolean };
+  const w = window as any;
+
+  const read = (): Choice | null => {
+    try {
+      const v = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+      return v && v.v === 1 ? { analytics: !!v.analytics, insights: !!v.insights } : null;
+    } catch { return null; }
+  };
+  const write = (c: Choice) => {
+    try { localStorage.setItem(KEY, JSON.stringify({ v: 1, ...c, at: new Date().toISOString() })); } catch {}
+  };
+
+  // loads a script, except on the dev server, where it only says what it would have loaded
+  const loaded: string[] = [];
+  const load = (name: string, src: string) => {
+    loaded.push(name);
+    document.documentElement.dataset.analytics = loaded.join(' ');
+    if (import.meta.env.DEV) { console.info(`[consent] dev server: ${name} not loaded (${src})`); return; }
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = src;
+    document.head.append(s);
+  };
+
+  // Google: Consent Mode v2, everything denied until the visitor turns Analytics on
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
+  w.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  // Clarity's own queue, so its consent call can go out before its script has arrived
+  w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+
+  const startAnalytics = () => {
+    if (loaded.includes('ga')) return;
+    w.gtag('consent', 'update', { analytics_storage: 'granted' }); // ads stay denied
+    load('ga', `https://www.googletagmanager.com/gtag/js?id=${GA}`);
+    w.gtag('js', new Date());
+    w.gtag('config', GA); // a page view on each page load (the site has no client-side navigation)
+  };
+  const startInsights = () => {
+    if (loaded.includes('clarity')) return;
+    load('clarity', `https://www.clarity.ms/tag/${CLARITY}`);
+    w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  };
+  const apply = (c: Choice) => { if (c.analytics) startAnalytics(); if (c.insights) startInsights(); };
+
+  // a tool turned off: tell it, remove its cookies, and reload so its script is gone
+  const removeCookies = (test: RegExp) => {
+    const host = location.hostname;
+    const domains = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`];
+    for (const name of document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => test.test(n))) {
+      for (const d of domains) document.cookie = `${name}=; Max-Age=0; path=/${d ? `; domain=${d}` : ''}`;
+    }
+  };
+  const withdraw = (c: Choice, before: Choice) => {
+    if (before.analytics && !c.analytics) { w.gtag('consent', 'update', { analytics_storage: 'denied' }); removeCookies(/^_ga(_|$)|^_gid$|^_gat/); }
+    if (before.insights && !c.insights) { w.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); removeCookies(/^_cl(ck|sk)$/); }
+  };
+
+  const bar = document.querySelector<HTMLElement>('[data-cc-bar]')!;
+  const panel = document.querySelector<HTMLDialogElement>('[data-cc-panel]')!;
+  const switches = [...panel.querySelectorAll<HTMLInputElement>('[data-cc-tool]')];
+  let opener: HTMLElement | null = null;
+
+  const choose = (c: Choice) => {
+    const before = read() ?? { analytics: false, insights: false };
+    write(c);
+    const hadFocus = bar.contains(document.activeElement) || panel.contains(document.activeElement);
+    bar.hidden = true;
+    if (panel.open) panel.close();
+    if ((before.analytics && !c.analytics) || (before.insights && !c.insights)) {
+      withdraw(c, before);
+      location.reload();
+      return;
+    }
+    apply(c);
+    // the banner is gone: keep keyboard focus somewhere sensible
+    if (hadFocus) {
+      const back = opener && opener.isConnected && !bar.contains(opener) ? opener : document.getElementById('main');
+      if (back === document.getElementById('main')) back?.setAttribute('tabindex', '-1');
+      back?.focus();
+    }
+  };
+
+  const openPanel = (from: HTMLElement) => {
+    opener = from;
+    const c = read() ?? { analytics: false, insights: false };
+    switches.forEach((s) => { s.checked = c[s.dataset.ccTool as keyof Choice]; });
+    panel.showModal(); // moves focus into the panel; Escape closes it
+  };
+  panel.addEventListener('close', () => {
+    // back to the button that opened it (the banner's link, if the banner is still there, or the footer's)
+    if (opener && opener.isConnected && opener.offsetParent !== null) opener.focus();
+  });
+
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-consent-open], [data-cc]');
+    if (!t) return;
+    if (t.matches('[data-consent-open]')) { e.preventDefault(); openPanel(t); return; }
+    const action = t.dataset.cc;
+    if (action === 'accept') choose({ analytics: true, insights: true });
+    else if (action === 'decline') choose({ analytics: false, insights: false });
+    else if (action === 'save') choose({ analytics: switches[0].checked, insights: switches[1].checked });
+  });
+
+  const saved = read();
+  if (saved) apply(saved);
+  else bar.hidden = false;
+</script>

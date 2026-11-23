@@ -48,6 +48,9 @@
   padding-top: 40px;
   padding-bottom: 56px;
 }
+/* every hero but the home's (About, privacy, 404): 550px high at most. The cap is on the min-height, so text that
+   needs more room still pushes the section taller instead of being cut off */
+.a-hero:not(:has(.a-more)) { min-height: min(calc(84svh - var(--head-h)), 550px); }
 .a-statement {
   max-width: 1330px;
   margin: 0;
@@ -149,6 +152,12 @@
 .a-foot p { margin: 0; }
 .a-foot__links { display: none; margin: 0; padding: 0; list-style: none; gap: 32px; }
 .a-foot a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+/* Privacy and Cookie settings (components/next/Consent.astro): on every screen size; next to the copyright on desktop */
+.a-foot__row { flex-wrap: wrap; }
+.a-foot__legal { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 1023px) { .a-foot__row { flex-direction: column; } }
+@media (min-width: 1024px) { .a-foot__legal { margin-right: auto; } }
+.a-foot__btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; cursor: pointer; }
 /* desktop: LinkedIn and the CV move to the right of the copyright; the availability takes their place */
 @media (min-width: 1024px) {
   .a-foot__links { display: flex; }
