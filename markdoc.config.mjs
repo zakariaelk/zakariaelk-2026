@@ -128,6 +128,8 @@ export default defineMarkdocConfig({
     option: { render: story('Option'), attributes: { title: { type: String, required: true } } },
     // the INSO app's monthly active and returning users since launch (src/data/monthly-active-users.csv)
     usagechart: { render: story('UsageChart'), selfClosing: true, attributes: { caption: { type: String } } },
+    // one line month by month (story/MonthChart.astro): set names a data set there, e.g. chdc-new-users
+    monthchart: { render: story('MonthChart'), selfClosing: true, attributes: { set: { type: String, required: true, matches: ['chdc-new-users', 'chdc-active-users'] }, caption: { type: String } } },
     missing: {
       render: story('Missing'),
       selfClosing: true,

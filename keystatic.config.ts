@@ -118,6 +118,7 @@ const storyBlocks = {
   imagelink: block({ label: 'Text link to an image', schema: { src: imagePath('Image'), label: t('Link text') } }),
   cta: block({ label: '“Take a look” button', schema: { href: t('Link'), label: t('Label') } }),
   usagechart: block({ label: 'Usage chart (monthly active and returning users)', schema: { caption: t('Caption') } }),
+  monthchart: block({ label: 'Month-by-month line chart', schema: { set: pick('Data', [['chdc-new-users', 'CHDC: new users per month'], ['chdc-active-users', 'CHDC: monthly active users']]), caption: t('Caption') } }),
   missing: block({ label: 'Missing image flag', schema: { file: t('What is needed'), label: t('Label') } }),
   partial: block({ label: 'Shared section (edit it under “INSO shared sections”)', schema: { file: t('File') } }),
   // review tools: they show on the dev server only, never on the live site
