@@ -1,5 +1,5 @@
 ---
-// Layout for the next design direction (/next/). Not indexed while in progress.
+// Layout of the live site (base "/": indexed by search engines) and of the older /next/ designs (dev server only, not indexed).
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/hanken-grotesk';
@@ -21,7 +21,8 @@ const { title = 'Zakaria El Khachia · Product designer', description = 'Product
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
+    {/* the live pages (base "/") can be indexed; the older designs on the dev server can't */}
+    {base !== '/' && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={new URL(canonical, Astro.site)} />}
