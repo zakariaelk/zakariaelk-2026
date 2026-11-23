@@ -233,3 +233,9 @@
 @media (prefers-reduced-motion: reduce) { .a-toc__chev { transition: none; } }
 @media (max-width: 1099px) { .a-story :is(h2, h3), #top { scroll-margin-top: 72px; } } /* clear of the sticky menu */
 .cs-cap__frame { display: none; } /* "Before:" / "After:" in captions: the Simple case only (the others keep their tags) */
+
+/* Full / Short switch under a case's title (CaseA lengths): two pills, the page you're on filled */
+.a-lengths { display: inline-flex; gap: 4px; margin-top: 20px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--sans); font-size: 15px; line-height: 1; }
+.a-lengths a { padding: 9px 16px; border-radius: 999px; color: var(--ink); text-decoration: none; }
+.a-lengths a:hover { background: var(--line); }
+.a-lengths a[aria-current='page'] { background: var(--ink); color: var(--bg); }

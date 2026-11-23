@@ -229,7 +229,7 @@ export default config({
     }),
     // the live INSO case is inso-app-focus (7 minutes) with inso-app-simple as its full version
     insoVersions: collection({
-      label: 'INSO case: versions',
+      label: 'Case versions (INSO, CHDC short)',
       slugField: 'title',
       path: 'src/content/lab/*',
       format: { contentField: 'content' },
