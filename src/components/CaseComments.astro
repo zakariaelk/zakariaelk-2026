@@ -11,6 +11,8 @@ const pin = `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="cc-paper
 ---
 <div class="cc" data-comments hidden>
   <button type="button" class="cc-pin" aria-label="Leave a comment or a question" aria-describedby="cc-hint-text" set:html={pin} />
+  <!-- on hover or keyboard focus: what the pin is for (screen readers get the button's own label) -->
+  <span class="cc-tip" aria-hidden="true">Got a comment or a question? Drag this onto any paragraph or visual, or just click.</span>
   <div class="cc-hint" role="note" hidden>
     <p id="cc-hint-text">Have a comment or a question? Drag this onto any paragraph or visual and drop me a note.</p>
     <button type="button" class="cc-hint__ok">Got it</button>

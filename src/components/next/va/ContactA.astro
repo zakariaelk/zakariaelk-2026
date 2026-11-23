@@ -24,6 +24,10 @@ const year = new Date().getFullYear();
   <footer class="a-foot">
     <div class="a-wrap a-foot__row">
       <p>© {year} {settings.name}</p>
+      <ul class="a-foot__legal">
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><button type="button" class="a-foot__btn" data-consent-open>Cookie settings</button></li>
+      </ul>
       <ul class="a-foot__links">
         <li><a href={settings.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href={CV} target="_blank" rel="noopener">{contact.cvLabel}</a></li>

@@ -351,6 +351,12 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 .cc-pin:focus-visible { outline: 2px solid var(--cs-title); outline-offset: 4px; border-radius: 50%; }
 .cc-hint { position: absolute; right: 0; bottom: 108px; width: 146px; padding: 12px 14px; background: #fff; color: var(--cs-text); font-family: var(--sans); font-size: 14px; line-height: 20px; clip-path: polygon(1% 3%, 99% 0, 100% 97%, 0 100%); filter: drop-shadow(0 10px 22px rgb(0 0 0 / 0.18)); }
 .cc-hint[hidden] { display: none; }
+/* the pin's tooltip, to its left, on hover (mouse) or keyboard focus; not while dragging or while the hint shows */
+.cc-tip { position: absolute; right: calc(100% + 12px); top: 50%; width: max-content; max-width: 230px; padding: 9px 12px; background: #fff; color: var(--cs-text); font-family: var(--sans); font-size: 14px; line-height: 20px; clip-path: polygon(1% 3%, 99% 0, 100% 97%, 0 100%); filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.18)); pointer-events: none; opacity: 0; translate: 6px -50%; transition: opacity 0.15s, translate 0.15s; }
+@media (hover: hover) { .cc-pin:hover + .cc-tip { opacity: 1; translate: 0 -50%; } }
+.cc-pin:focus-visible + .cc-tip { opacity: 1; translate: 0 -50%; }
+.cc:is(.is-dragging, :has(.cc-hint:not([hidden]))) .cc-tip { display: none; }
+@media (prefers-reduced-motion: reduce) { .cc-tip { transition: none; } }
 .cc-hint:not([hidden]) { animation: cc-hint-in 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) both; } /* it comes out from the pin */
 @keyframes cc-hint-in { from { opacity: 0; translate: 24px 12px; } }
 @media (prefers-reduced-motion: reduce) { .cc-hint:not([hidden]) { animation: none; } }

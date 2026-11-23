@@ -1,0 +1,79 @@
+---
+// Privacy page (docs/privacy-page.md, wording as written), in the About page's layout: the statement on the paper,
+// then the sections on a sheet. Linked from the cookie banners (components/next/Consent.astro) and the footer.
+// The email is the one in the CMS site settings.
+import Next from '../layouts/Next.astro';
+import ContactA from '../components/next/va/ContactA.astro';
+import { cutMask } from '../lib/papercut';
+import { settings } from '../lib/versions';
+import '../styles/next-a.css';
+import '../styles/next-a-looks.css';
+
+// the day this page went live; update it whenever the text changes
+const UPDATED = '23 November 2026';
+---
+<Next base="/" variant="a" logo look="blue" title="Privacy · Zakaria El Khachia" description="How this site measures visits, and only with your consent.">
+  <section class="a-hero a-wrap" aria-labelledby="privacy-title">
+    <h1 class="a-statement a-statement--about" id="privacy-title">Privacy</h1>
+    <p class="a-based">Last updated: {UPDATED}</p>
+  </section>
+
+  <div class="n-band n-band--light a-sheet">
+    <div class="n-cut n-cut--top" style={cutMask(29)} aria-hidden="true"></div>
+
+    <section class="a-block a-wrap pv" aria-label="Short version">
+      <p>Short version: I only measure how people use this site, and only if you say yes. I don't sell anything, run ads or collect what you type.</p>
+    </section>
+
+    <section class="a-block a-wrap pv" aria-labelledby="pv-use">
+      <h2 class="a-label" id="pv-use">What I use, and why</h2>
+      <p><strong>Google Analytics</strong> counts visits and shows me which pages get read and how people find the site.
+      It collects things like the pages you view, your device and browser, your approximate location (country or city), and the site you came from. It uses a random ID stored in a cookie. It doesn't know who you are.</p>
+      <p><strong>Microsoft Clarity</strong> shows me heatmaps and anonymised replays of clicks, scrolling and mouse movement, so I can spot parts of the site that confuse people.
+      It collects things like your clicks, scrolling, pages, device, browser and approximate location. Text you type is masked and never recorded.</p>
+      <p>I use this to make the site clearer. That's all.</p>
+    </section>
+
+    <section class="a-block a-wrap pv" aria-labelledby="pv-choice">
+      <h2 class="a-label" id="pv-choice">Your choice</h2>
+      <p>Both tools stay off until you click <strong>Accept</strong>. If you decline, nothing is loaded and nothing is stored.</p>
+      <p>You can change your mind any time with <button type="button" class="pv-btn" data-consent-open><strong>Cookie settings</strong></button> in the footer. Declining or withdrawing has no effect on how the site works.</p>
+    </section>
+
+    <section class="a-block a-wrap pv" aria-labelledby="pv-others">
+      <h2 class="a-label" id="pv-others">Who else sees the data</h2>
+      <p>Google and Microsoft process this data for me, under their own privacy policies:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+        <li><a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a></li>
+      </ul>
+      <p>They keep it for their own standard retention periods. I don't share it with anyone else.</p>
+      <p>The site is hosted on Netlify, which keeps standard server logs (such as IP address and the page requested) to run the service and keep it secure.</p>
+    </section>
+
+    <section class="a-block a-wrap pv" aria-labelledby="pv-rights">
+      <h2 class="a-label" id="pv-rights">Your rights</h2>
+      <p>You can ask what data I hold about you, ask me to delete it, or object to how it's used. Because the data is anonymous, I often can't tell which records are yours, but ask anyway and I'll help as far as I can. You can also complain to your local data protection authority.</p>
+    </section>
+
+    <section class="a-block a-wrap pv" aria-labelledby="pv-contact">
+      <h2 class="a-label" id="pv-contact">Contact</h2>
+      <p>Questions about any of this: <a href={`mailto:${settings.email}`}>{settings.email}</a></p>
+    </section>
+    <div class="n-cut n-cut--bottom" style={cutMask(73)} aria-hidden="true"></div>
+  </div>
+
+  <ContactA />
+</Next>
+
+<style>
+  /* the About page's body text (its story and "Away from the screen") */
+  .pv p, .pv ul { max-width: 34em; margin: 0 0 1em; font-family: var(--serif); font-weight: 470; font-size: var(--t-body); line-height: 1.5; }
+  .pv ul { padding-left: 1.2em; }
+  .pv :is(p, ul):last-child { margin-bottom: 0; }
+  .pv strong { font-weight: 500; }
+  .pv a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  .pv-btn { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; cursor: pointer; }
+  /* the sections sit closer together than the About page's blocks */
+  .pv + .pv { padding-top: var(--a-gap-s); }
+</style>

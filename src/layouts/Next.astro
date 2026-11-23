@@ -1,10 +1,11 @@
 ---
-// Layout for the next design direction (/next/). Not indexed while in progress.
+// Layout of the live site (base "/": indexed by search engines) and of the older /next/ designs (dev server only, not indexed).
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/hanken-grotesk';
 import '../styles/next.css';
 import NextHeader from '../components/next/NextHeader.astro';
+import Consent from '../components/next/Consent.astro';
 
 // base: where the header links point (versions /next/a/ and /next/b/ keep visitors inside them);
 // variant: a class on <html> for that version's own styles.
@@ -20,7 +21,8 @@ const { title = 'Zakaria El Khachia · Product designer', description = 'Product
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
+    {/* the live pages (base "/") can be indexed; the older designs on the dev server can't */}
+    {base !== '/' && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={new URL(canonical, Astro.site)} />}
@@ -69,6 +71,8 @@ const { title = 'Zakaria El Khachia · Product designer', description = 'Product
     )}
   </head>
   <body class={bodyClass}>
+    {/* cookie consent and analytics: the live pages only (base "/"), not the older designs on the dev server */}
+    {base === '/' && <Consent />}
     <NextHeader base={base} contact={variant ? '#contact' : undefined} work={work} logo={logo} />
     <main id="main"><slot /></main>
   </body>
