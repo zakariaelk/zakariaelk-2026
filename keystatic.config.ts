@@ -173,6 +173,10 @@ const caseSchema = {
   shortTitle: tl('Featured card title (home page)'),
   readTime: t('Reading time on the featured card (e.g. “6 min read”)'),
   listLine: tl('One line in the “Other work” list (home page)'),
+  navLabels: fields.array(
+    fields.object({ heading: t('Section title (exact text, before any “ - ”)'), label: t('Short label (about 20 characters at most)') }),
+    { label: 'Side navigation: short labels', itemLabel: (p) => p.fields.label.value },
+  ),
   order: fields.integer({ label: 'Order in “Other work” (lower comes first)', defaultValue: 99 }),
   statement: tl('Statement (page description for search engines; featured card fallback)'),
   intro: tl('Short intro (fallback for the card and list lines)'),

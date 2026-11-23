@@ -28,14 +28,14 @@
 :root:is([data-look='blue'], [data-look='brown']) .a-hero .a-mark { --marker: var(--look-hi); }
 :root:is([data-look='blue'], [data-look='brown']) ::selection { background: var(--look-hi); color: var(--ink); }
 /* contact and footer links get the nav's marker on hover / focus */
-:root:is([data-look='blue'], [data-look='brown']) :is(:is(.a-contact, .a-foot) a, .a-foot__btn) { position: relative; isolation: isolate; }
-:root:is([data-look='blue'], [data-look='brown']) :is(:is(.a-contact, .a-foot) a, .a-foot__btn)::after {
+:root:is([data-look='blue'], [data-look='brown']) :is(:is(.a-contact, .a-foot) a:not(.a-contact__logo), .a-foot__btn) { position: relative; isolation: isolate; }
+:root:is([data-look='blue'], [data-look='brown']) :is(:is(.a-contact, .a-foot) a:not(.a-contact__logo), .a-foot__btn)::after {
   content: ''; position: absolute; left: -0.15em; right: -0.15em; top: 46%; bottom: -0.04em; z-index: -1;
   background-color: var(--look-hi);
   -webkit-mask: url('/img/svg/marker-highlight.svg') 0 0 / 100% 100% no-repeat; mask: url('/img/svg/marker-highlight.svg') 0 0 / 100% 100% no-repeat;
   transform: scaleX(0); transform-origin: left center; transition: transform 0.25s cubic-bezier(0.45, 0.05, 0.3, 1);
 }
-:root:is([data-look='blue'], [data-look='brown']) :is(:is(.a-contact, .a-foot) a, .a-foot__btn):is(:hover, :focus-visible)::after { transform: scaleX(1); }
+:root:is([data-look='blue'], [data-look='brown']) :is(:is(.a-contact, .a-foot) a:not(.a-contact__logo), .a-foot__btn):is(:hover, :focus-visible)::after { transform: scaleX(1); }
 
 /* ---------- dmsans: Cathrine's type ---------- */
 :root[data-look='dmsans'] {

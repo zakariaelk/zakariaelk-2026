@@ -65,7 +65,12 @@ const versions: { v?: 'a' | 'b'; rows: { label: string; items: Item[]; added?: b
   : [{ rows }];
 // rail: the body's section names (its h2s)
 // the contents list names a section by its first part: "Filtering - Addressing problem 1" is "Filtering"
-const sections = headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, label: h.text.split(/ [–-] /)[0] }));
+// the side navigation's names: a short label from the case's "Side navigation: short labels", otherwise the title before any " - "
+const short = new Map((d.navLabels ?? []).map((n) => [n.heading.trim(), n.label]));
+const sections = headings.filter((h) => h.depth === 2).map((h) => {
+  const title = h.text.split(/ [–-] /)[0];
+  return { id: h.slug, label: short.get(h.text.trim()) ?? short.get(title) ?? title };
+});
 // the rail and the phone menu start with "Intro": the title and the cover
 const nav = [{ id: 'top', label: 'Intro' }, ...sections];
 ---

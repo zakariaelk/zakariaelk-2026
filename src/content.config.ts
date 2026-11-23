@@ -39,6 +39,8 @@ const projectSchema = ({ image }: SchemaContext) =>
       shortTitle: z.string().optional(),
       readTime: z.string().optional(),
       listLine: z.string().optional(),
+      // short names for the case's side navigation, so none wraps: the section title as written → its label
+      navLabels: z.array(z.object({ heading: z.string(), label: z.string() })).default([]),
       cover: image(),
       order: z.number().default(99),
       featured: z.boolean().default(false),
