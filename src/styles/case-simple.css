@@ -736,6 +736,11 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 .cs-simple .a-story .cs-scrollshot__scroll img { display: block; width: 100%; height: auto; max-width: none; border-radius: 0; }
 .cs-simple .a-story .cs-scrollshot__scroll:focus-visible { outline: 2px solid var(--cs-title); outline-offset: 2px; }
 .cs-simple .a-story .cs-scrollshot .dev__screen .cs-zoom { z-index: 2; }
+/* a Current | Former pair: two pills above the screen, the one shown filled (as the Full / Short switch) */
+.cs-simple .a-story .cs-scrollshot__switch { display: flex; width: fit-content; gap: 4px; margin: 0 auto 16px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--sans); font-size: 15px; line-height: 1; }
+.cs-simple .a-story .cs-scrollshot__switch button { padding: 9px 16px; border: 0; border-radius: 999px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.cs-simple .a-story .cs-scrollshot__switch button:hover { background: var(--line); }
+.cs-simple .a-story .cs-scrollshot__switch button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 
 /* a video's own box (Video.astro): its buttons sit on the video */
 .media-video__box { position: relative; }

@@ -113,7 +113,7 @@ const storyBlocks = {
   tablebox: wrapper({ label: 'Table that can be folded away', schema: { label: t('Toggle label') } }),
   usertable: wrapper({ label: 'User table (who, needs, pains)', schema: { label: t('Label'), photos: t('Photos, comma-separated'), alts: t('Alt text per photo, separated by |') } }),
   attempts: block({ label: 'Usability results (one dot per attempt)', schema: { rows: tl('Rows'), caption: tl('Caption') } }),
-  scrollshot: block({ label: 'Long page scrolling in a monitor', schema: { src: imagePath('Image'), alt: tl('Alt text'), caption: tl('Caption') } }),
+  scrollshot: block({ label: 'Long page scrolling in a monitor', schema: { src: imagePath('Image'), alt: tl('Alt text'), caption: tl('Caption'), former: imagePath('Former version (adds a Current | Former switch)'), formerAlt: tl('Former version: alt text') } }),
   n: inline({ label: 'Numbered badge', schema: { v: t('Number') } }),
   imagelink: block({ label: 'Text link to an image', schema: { src: imagePath('Image'), label: t('Link text') } }),
   cta: block({ label: '“Take a look” button', schema: { href: t('Link'), label: t('Label') } }),

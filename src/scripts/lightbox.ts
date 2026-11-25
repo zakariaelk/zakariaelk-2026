@@ -230,7 +230,7 @@ const add = (box: HTMLElement, current: () => HTMLImageElement | null) => {
 document.querySelectorAll<HTMLElement>('.a-story :is(.cs-media, .is-media):not(.carousel-stage *)').forEach((box) => { const img = box.querySelector('img'); if (img) add(box, () => img); }); // figures, and the other cases' markdown images
 document.querySelectorAll<HTMLElement>('.a-story .cs-seq__stage').forEach((stage) => add(stage, () => stage.querySelector<HTMLImageElement>('.cs-seq__slide:not([hidden]) img')));
 // long pages in a screen: the enlarge button sits on the screen, not in what scrolls
-document.querySelectorAll<HTMLElement>('.a-story .cs-scrollshot .dev__screen').forEach((screen) => { const img = screen.querySelector('img'); if (img) add(screen, () => img); });
+document.querySelectorAll<HTMLElement>('.a-story .cs-scrollshot .dev__screen').forEach((screen) => { if (screen.querySelector('img')) add(screen, () => screen.querySelector<HTMLImageElement>('[data-scrollshot]:not([hidden]) img')); }); // the version shown
 // videos: the button only (a click on the video plays or pauses it), next to its play/pause button
 document.querySelectorAll<HTMLVideoElement>('.a-story video').forEach((v) => {
   const box = v.closest<HTMLElement>('.cs-media') ?? v.parentElement!;
