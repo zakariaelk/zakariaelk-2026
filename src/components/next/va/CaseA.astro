@@ -66,6 +66,8 @@ const meta = [
   { label: 'Timeline', items: list(d.duration) },
   { label: 'Deliverables', items: list(d.deliverables) },
 ].filter((m) => m.items.length);
+// a short story with a Status (the training game) reads Role, Deliverables, Team, Status, as its draft lists them
+if (d.status) meta.sort((a, b) => ['Role', 'Deliverables', 'Team', 'Status'].indexOf(a.label) - ['Role', 'Deliverables', 'Team', 'Status'].indexOf(b.label));
 const rows = [meta.slice(0, 2), meta.slice(2)].filter((r) => r.length);
 // Current/Updated review (docs/claude-code-notes-chdc.md), dev server only: the Updated one-liner and facts (new ones
 // marked), next to the Current ones; scripts/version-review.ts shows them with ?compare=1 and removes them otherwise
