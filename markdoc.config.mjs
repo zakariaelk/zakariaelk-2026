@@ -57,11 +57,13 @@ export default defineMarkdocConfig({
         alt: { type: String, required: true },
         caption: { type: String },
         frame: { type: String, matches: ['', 'before', 'after', 'compare'] },
-        size: { type: String, matches: ['wide', 'text', 'half'] },
+        size: { type: String, matches: ['wide', 'text', 'half', 'narrow'] },
         notes: { type: String },
         related: { type: Boolean }, // shows a result's own data: kept close to it
       },
     },
+    // a small label above a group of visuals (not a heading: no side-navigation entry)
+    grouplabel: { render: story('GroupLabel'), selfClosing: true, attributes: { text: { type: String, required: true } } },
     pair: { render: story('Pair'), attributes: { caption: { type: String }, side: { type: Boolean } } },
     quote: { render: story('Quote'), attributes: { by: { type: String, required: true } } },
     reflection: { render: story('Reflection') },

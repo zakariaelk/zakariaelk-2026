@@ -18,7 +18,8 @@ const img = isVideo ? undefined : assetImage(src);
 if (!isVideo && !img) throw new Error(`Figure: image not found in src/assets: ${src}`);
 const poster = isVideo ? posterFor(src) : undefined;
 const posterImg = poster ? await getImage({ src: poster, format: 'webp', width: 1280 }) : undefined;
-const sizes = size === 'half' ? '(min-width: 1200px) 560px, (min-width: 760px) 46vw, 100vw'
+const sizes = size === 'narrow' ? '(min-width: 760px) 408px, 100vw'
+  : size === 'half' ? '(min-width: 1200px) 560px, (min-width: 760px) 46vw, 100vw'
   : size === 'text' ? '(min-width: 760px) 640px, 100vw'
   : '(min-width: 1200px) 1140px, 100vw';
 const noteList = notes?.split('|').map((s) => s.trim()).filter(Boolean) ?? [];

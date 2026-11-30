@@ -191,6 +191,13 @@ svg[data-frame="28"] > [data-f="28"], svg[data-frame="29"] > [data-f="29"], svg[
 .cs-simple .a-story .cs-pair--side .cs-seq { margin: 0; max-width: none; }
 .cs-pair--side .cs-seq__stage { height: auto; aspect-ratio: 4 / 5; }
 @media (max-width: 767px) { .cs-pair--side .cs-seq__stage { aspect-ratio: 3 / 5; } .cs-pair--side .cs-seq__dots { display: none; } }
+/* two landscape visuals side by side (figures, not slideshows): stacked on phones */
+@media (max-width: 767px) { .cs-simple .a-story .cs-pair--side .cs-pair__grid:not(:has(.cs-seq)) { grid-template-columns: minmax(0, 1fr); } }
+/* a tall image (figure size="narrow"): 60% of the column, centred; edge to edge on phones like every visual */
+.cs-simple .a-story .cs-figure--narrow { max-width: calc(var(--col) * 0.6); }
+/* a small label above a group of visuals ({% grouplabel %}), in the small-label style, 12px above the first visual */
+.cs-simple .a-story .cs-grouplabel { max-width: var(--col); margin: 40px auto 12px; font-family: var(--sans); font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cs-muted); }
+.cs-simple .a-story .cs-grouplabel + :is(.cs-figure, .cs-pair) { margin-top: 0; }
 
 /* ---------- Play / pause: a light overlay on hover, a small button in the bottom-left corner ---------- */
 .has-vbtn { position: relative; }
