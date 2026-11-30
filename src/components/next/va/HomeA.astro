@@ -115,7 +115,7 @@ const mark = highlight ? ['a-mark', highlight === 'peach' && 'a-mark--peach'] : 
                   {button && <span class="a-cta a-feat__cta" aria-hidden="true"><span class="a-cta__paper" data-ring={String(41 + i * 6)}></span>View case study<span class="a-cta__eye" set:html={eye()} /></span>}
                 </div>
                 <div class="a-feat__visual">
-                  <FramedMedia frame={false} cut={unevenRect(31 + i * 7, 0.8)} image={poster ?? p.data.cover} video={video} posterSrc={posterSrc} alt={`${orgOf(p)}: ${p.data.projectName ?? p.data.title}`} sizes="(min-width: 900px) 54vw, 92vw" eager={i === 0} />
+                  <FramedMedia frame={false} cut={unevenRect(31 + i * 7, 0.8)} image={poster ?? p.data.cover} video={video} posterSrc={posterSrc} alt={p.data.coverAlt || `${orgOf(p)}: ${p.data.projectName ?? p.data.title}`} sizes="(min-width: 900px) 54vw, 92vw" eager={i === 0} class={p.data.coverCrop === 'left' ? 'v-frame--left' : undefined} />
                 </div>
               </a>
             </article>

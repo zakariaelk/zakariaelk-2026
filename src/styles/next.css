@@ -511,6 +511,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 /* ---------- Shared by the full versions (/next/a/, /next/b/): framed visuals and photo spots ---------- */
 .v-frame { position: relative; }
 .v-frame img, .v-frame video { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 3px; }
+.v-frame--left img { object-position: left center; } /* a cover whose left edge must stay (the project's “Cover: when the home card crops it”) */
 .v-photo { position: relative; margin: 0; }
 .v-photo .n-brush { top: -2%; left: -2%; width: 104%; height: 104%; }
 .v-photo__paper { position: relative; z-index: 1; aspect-ratio: 1; display: grid; place-items: center; border-radius: 3px; background-color: var(--surface); background-image: var(--paper); }

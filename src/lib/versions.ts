@@ -19,6 +19,18 @@ export const CASE = 'mitigating-risk-with-location-based-alerts'; // the case bu
 /** The featured cases, in order (CMS: Home page); the rest of the work follows by each project's order. */
 export const FEATURED: string[] = home.featured;
 
+/** "Next project" on the case pages, kept as it was before the training game and CHDC joined the featured list (30 Nov,
+ *  docs/decisions-log-inso.md CC-047): these first, then the other projects by their Order number. A project left out of
+ *  the chain (the training game) leads to the first one, and no page leads to it. */
+const NEXT_FIRST = ['mitigating-risk-with-location-based-alerts', 'ngosafety-website-redesign', '3e-international'];
+const NEXT_LEFT_OUT = ['inso-training-game'];
+export async function nextProject(id: string) {
+  const all = await getProjects();
+  const chain = [...NEXT_FIRST.map((x) => all.find((p) => p.id === x)!), ...all.filter((p) => !NEXT_FIRST.includes(p.id) && !NEXT_LEFT_OUT.includes(p.id))];
+  const i = chain.findIndex((p) => p.id === id);
+  return chain[(i + 1) % chain.length]; // not in the chain (i = -1): the first
+}
+
 /** Where a project's case study lives from inside a version: the INSO case has its own page in
  *  each version, the others use the shared /next/work/ template. */
 // the site (base "/") has every case at /work/<slug>/; the versions under /next/ and /tests/ only the INSO one

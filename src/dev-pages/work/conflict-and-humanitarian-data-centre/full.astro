@@ -6,11 +6,9 @@
 import { getEntry } from 'astro:content';
 import CaseA from '../../../components/next/va/CaseA.astro';
 import { getProjects } from '../../../lib/data';
-import { FEATURED } from '../../../lib/versions';
+import { nextProject } from '../../../lib/versions';
 
-const all = await getProjects();
-const order = [...FEATURED.map((id) => all.find((p) => p.id === id)!), ...all.filter((p) => !FEATURED.includes(p.id))];
-const i = order.findIndex((p) => p.id === 'conflict-and-humanitarian-data-centre');
-const project = order[i];
+const project = (await getProjects()).find((p) => p.id === 'conflict-and-humanitarian-data-centre')!;
+const next = await nextProject(project.id);
 ---
-<CaseA project={project} next={order[(i + 1) % order.length]} base="/" look="blue" canonical="/work/conflict-and-humanitarian-data-centre/" lengths={{ full: '/work/conflict-and-humanitarian-data-centre/full/?compare=1&v=b', short: '/work/conflict-and-humanitarian-data-centre/', current: 'full' }} />
+<CaseA project={project} next={next} base="/" look="blue" canonical="/work/conflict-and-humanitarian-data-centre/" lengths={{ full: '/work/conflict-and-humanitarian-data-centre/full/?compare=1&v=b', short: '/work/conflict-and-humanitarian-data-centre/', current: 'full' }} />

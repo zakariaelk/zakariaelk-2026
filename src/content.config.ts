@@ -46,6 +46,9 @@ const projectSchema = ({ image }: SchemaContext) =>
       cover: image(),
       // the cover stays out of the top of the page (the story places it); it's still the page's image elsewhere
       hideCover: z.boolean().default(false),
+      // the featured card's image: its alt text (otherwise "Client: project") and, when the card crops it, which edge to keep
+      coverAlt: z.string().optional(),
+      coverCrop: z.enum(['', 'left']).optional(),
       order: z.number().default(99),
       featured: z.boolean().default(false),
       // Skim layer: one sentence each, shown on cards and at the top of the case study

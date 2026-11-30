@@ -170,6 +170,8 @@ const caseSchema = {
   deliverables: list('Deliverables', 'Deliverable'),
   link: t('“Take a look” link (the live site)'),
   cover: img('Cover image'),
+  coverAlt: tl('Cover: alt text on the home page card (describe the image; empty: “Client: project”)'),
+  coverCrop: pick('Cover: when the home card crops it', [['', 'Keep the centre'], ['left', 'Keep the left edge']]),
   hideCover: fields.checkbox({ label: 'Leave the cover out of the top of the page (the story shows it)', defaultValue: false }),
   featuredVideo: t('Featured card video (path in public/, e.g. /media/…mp4)'),
   shortTitle: tl('Featured card title (home page)'),
