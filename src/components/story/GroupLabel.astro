@@ -1,0 +1,7 @@
+---
+// A small label above a group of visuals ("Explored, not built"), in the style of the case's small labels. Not a heading,
+// so it doesn't add a section to the side navigation.
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<p class="cs-grouplabel">{text}</p>
