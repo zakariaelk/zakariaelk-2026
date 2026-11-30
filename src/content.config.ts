@@ -30,7 +30,9 @@ const projectSchema = ({ image }: SchemaContext) =>
       sector: z.string().optional(),
       role: facts,
       duration: facts,
-      team: z.union([z.string(), z.array(z.union([z.string(), z.object({ name: z.string(), role: z.string().nullish(), url: z.string().nullish() })]))]).optional(),
+      // a short line on where the project stands (the training game: “Tested, launch paused”), after Team
+      status: z.string().optional(),
+      team: z.union([z.string(), z.array(z.union([z.string(), z.object({ person: z.string().nullish(), name: z.string().nullish(), role: z.string().nullish(), url: z.string().nullish() })]))]).optional(),
       // the Updated intro of a Current/Updated review (docs/claude-code-notes-chdc.md): shown on the dev server only, with ?compare=1
       updated: z.object({ lede: z.array(z.string()).default([]), team: z.array(z.string()).optional(), deliverables: z.array(z.string()).optional() }).optional(),
       year: z.string(),
@@ -42,6 +44,8 @@ const projectSchema = ({ image }: SchemaContext) =>
       // short names for the case's side navigation, so none wraps: the section title as written → its label
       navLabels: z.array(z.object({ heading: z.string(), label: z.string() })).default([]),
       cover: image(),
+      // the cover stays out of the top of the page (the story places it); it's still the page's image elsewhere
+      hideCover: z.boolean().default(false),
       order: z.number().default(99),
       featured: z.boolean().default(false),
       // Skim layer: one sentence each, shown on cards and at the top of the case study

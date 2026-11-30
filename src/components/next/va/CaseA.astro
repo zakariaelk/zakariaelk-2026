@@ -19,6 +19,7 @@ import BackToTop from '../../BackToTop.astro';
 import type { CollectionEntry } from 'astro:content';
 import { caseHref } from '../../../lib/versions';
 import { cutLine, unevenRect } from '../../../lib/papercut';
+import people from '../../../content/site/people.json'; // the people in Team facts, with their LinkedIn (CMS: Pages → People)
 import '../../../styles/next-a.css';
 import '../../../styles/next-a-looks.css';
 import '../../../styles/case-a.css';
@@ -40,11 +41,28 @@ const { Content, headings } = await render(project);
 const labelOf = (p: CollectionEntry<'projects' | 'lab'>['data']) => p.org ?? p.client; // the client's name
 // the facts: each one line or a list; team members as "name – role", the name a link when a URL is given
 type Item = string | { name: string; role?: string; url?: string };
+type Member = string | { person?: string | null; name?: string | null; role?: string | null; url?: string | null };
+// a team member named by a People key, or as "Name – role" with a name from People, gets that person's name and LinkedIn
+// (no LinkedIn yet: the name stays plain text); anything else (a short line like "2 engineers + department lead") as written
+const byKey = new Map(people.people.map((p) => [p.key, p]));
+const byName = new Map(people.people.map((p) => [p.name, p]));
+const member = (it: Member): Item => {
+  if (typeof it === 'object' && it.person) {
+    const p = byKey.get(it.person);
+    return { name: p?.name ?? it.person, role: it.role || p?.role || undefined, url: p?.linkedin || undefined };
+  }
+  const [name, role] = (typeof it === 'string' ? it : it.name ?? '').split(/ [–-] /);
+  const p = byName.get(name.trim());
+  if (p) return { name: p.name, role: role ?? (typeof it === 'object' ? it.role ?? undefined : undefined), url: p.linkedin || undefined };
+  return typeof it === 'string' ? it : { name: it.name ?? '', role: it.role ?? undefined, url: it.url ?? undefined };
+};
+const team = (v?: Member | Member[]) => (v === undefined ? undefined : (Array.isArray(v) ? v : [v]).map(member));
 // a team member with only a name (no role or link) is a plain line, as the CMS stores every member as { name, role, url }
 const list = (v?: Item | Item[]) => (v === undefined || v === '' ? [] : Array.isArray(v) ? v : [v]).map((it) => (typeof it === 'object' && !it.url && !it.role ? it.name : it)).filter(Boolean);
 const meta = [
   { label: 'Role', items: list(d.role) },
-  { label: 'Team', items: list(d.team) },
+  { label: 'Team', items: list(team(d.team)) },
+  { label: 'Status', items: list(d.status) },
   { label: 'Timeline', items: list(d.duration) },
   { label: 'Deliverables', items: list(d.deliverables) },
 ].filter((m) => m.items.length);
@@ -56,7 +74,8 @@ const up = import.meta.env.DEV && d.updated?.lede?.length ? d.updated : undefine
 const verReview = import.meta.env.DEV && (!!up || /\{% ver /.test(project.body ?? ''));
 const metaB = up && [
   { label: 'Role', items: list(d.role) },
-  { label: 'Team', items: list(up.team ?? d.team), added: !!up.team },
+  { label: 'Team', items: list(team(up.team ?? d.team)), added: !!up.team },
+  { label: 'Status', items: list(d.status) },
   { label: 'Timeline', items: list(d.duration) },
   { label: 'Deliverables', items: list(up.deliverables ?? d.deliverables), added: !!up.deliverables },
 ].filter((m) => m.items.length);
@@ -115,9 +134,9 @@ const nav = [{ id: 'top', label: 'Intro' }, ...sections];
     )}
   </header>
 
-  <div class="a-wrap a-case__hero">
+  {(fullVideo || !d.hideCover) && <div class="a-wrap a-case__hero">
     {fullVideo ? <CaseStudyVideo src={fullVideo.src} poster={fullVideo.poster} length={fullVideo.length} title={fullVideo.caption ?? 'One alert, a different turn: the story in one minute'} caption={fullVideo.caption} /> : <FramedMedia frame={false} cut={simple ? unevenRect(29, 0.5) : undefined} image={d.cover} alt={`${labelOf(d)}: ${d.projectName ?? d.title}`} sizes={simple ? '(min-width: 760px) 680px, 100vw' : '(min-width: 1440px) 1340px, 100vw'} eager />}
-  </div>
+  </div>}
 
   <div class="a-wrap">
     <div class="a-col a-case__intro">
@@ -136,7 +155,7 @@ const nav = [{ id: 'top', label: 'Intro' }, ...sections];
             {rows.map((r, i) => (
               <Fragment>
                 {i > 0 && <svg class="a-case__rule" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path d={cutLine(37)} /></svg>}
-                <dl class="a-case__meta">{r.map((m) => <div><dt>{m.added ? <mark class="chg-add">{m.label}</mark> : m.label}</dt>{m.items.map((it) => <dd>{typeof it === 'string' ? (m.added ? <mark class="chg-add">{it}</mark> : it) : <Fragment>{it.url ? <a href={it.url} target="_blank" rel="noopener">{it.name}</a> : <span class="a-case__name">{it.name}</span>}{it.role && ` – ${it.role}`}</Fragment>}</dd>)}</div>)}</dl>
+                <dl class="a-case__meta">{r.map((m) => <div><dt>{m.added ? <mark class="chg-add">{m.label}</mark> : m.label}</dt>{m.items.map((it) => <dd>{typeof it === 'string' ? (m.added ? <mark class="chg-add">{it}</mark> : it) : <Fragment>{it.url ? <a href={it.url} target="_blank" rel="noopener noreferrer">{it.name}<span class="sr-only"> (opens in a new tab)</span></a> : <span class="a-case__name">{it.name}</span>}{it.role && ` – ${it.role}`}</Fragment>}</dd>)}</div>)}</dl>
               </Fragment>
             ))}
           </Wrap>

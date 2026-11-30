@@ -1,0 +1,9 @@
+{
+  "people": [
+    { "key": "ramin-daqiq", "name": "Ramin Daqiq", "role": "Software engineer", "linkedin": "https://www.linkedin.com/in/rdaqiq/" },
+    { "key": "raul-castro", "name": "Raúl Castro", "role": "Software engineer", "linkedin": "https://www.linkedin.com/in/rcastroest/" },
+    { "key": "austin-weidler", "name": "Austin Weidler", "role": "Department lead", "linkedin": "https://www.linkedin.com/in/aweidler/" },
+    { "key": "arthur-karlikow", "name": "Arthur Karlikow", "role": "Project manager", "linkedin": "https://nl.linkedin.com/in/arthur-karlikow" },
+    { "key": "jessica-wanless", "name": "Jessica Wanless", "role": "Communications Manager", "linkedin": "https://www.linkedin.com/in/jessica-wanless-7216963a/" }
+  ]
+}

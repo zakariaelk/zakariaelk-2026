@@ -66,7 +66,7 @@ const storyBlocks = {
       alt: tl('Alt text (what changed, not “screenshot”)'),
       caption: tl('Caption'),
       frame: pick('Frame', frames),
-      size: pick('Width', [['wide', 'Wide'], ['text', 'Text column'], ['half', 'Half (inside a pair)']]),
+      size: pick('Width', [['wide', 'Wide'], ['text', 'Text column'], ['half', 'Half (inside a pair)'], ['phone', 'Phone screen (a phone’s width)']]),
       notes: tl('Annotations (separate with |)'),
       badges: t('Numbered badges: x,y|x,y in % of the image'),
       spots: t('With badges: the part each one points at, x1,x2,y1,y2|… in %'),
@@ -162,13 +162,15 @@ const caseSchema = {
   lede: paragraphs('Intro under the title (one or two short paragraphs)'),
   role: t('Role'),
   team: fields.array(
-    fields.object({ name: t('Name (or a short line)'), role: t('Role (optional)'), url: t('Link (optional, e.g. LinkedIn)') }),
-    { label: 'Team', itemLabel: (p) => p.fields.name.value },
+    fields.object({ person: t('Person (key from Pages → People, e.g. ramin-daqiq): name and LinkedIn come from there'), name: t('Or a name / short line'), role: t('Role (optional)'), url: t('Link (optional, without a person)') }),
+    { label: 'Team', itemLabel: (p) => p.fields.person.value || p.fields.name.value },
   ),
   duration: t('Timeline'),
+  status: t('Status (optional, e.g. “Tested, launch paused”)'),
   deliverables: list('Deliverables', 'Deliverable'),
   link: t('“Take a look” link (the live site)'),
   cover: img('Cover image'),
+  hideCover: fields.checkbox({ label: 'Leave the cover out of the top of the page (the story shows it)', defaultValue: false }),
   featuredVideo: t('Featured card video (path in public/, e.g. /media/…mp4)'),
   shortTitle: tl('Featured card title (home page)'),
   readTime: t('Reading time on the featured card (e.g. “6 min read”)'),
@@ -218,7 +220,7 @@ export default config({
     brand: { name: 'Zakaria El Khachia' },
     navigation: {
       'Case studies': ['projects', 'insoVersions', 'insoShared'],
-      Pages: ['home', 'about', 'contact', 'notFound', 'settings'],
+      Pages: ['home', 'about', 'contact', 'people', 'notFound', 'settings'],
     },
   },
   collections: {
@@ -299,6 +301,18 @@ export default config({
         status: t('Status line (with the green dot)'),
         cv: fields.file({ label: 'CV (PDF only)', description: 'Saved as cv.pdf; the site links it as /cv/Zakaria-El-Khachia-CV.pdf.', directory: 'public/cv', publicPath: '/cv/' }),
         cvLabel: t('CV link text'),
+      },
+    }),
+    // the people in the cases' Team facts, in one place: a case names them by key, so a link is fixed here once
+    people: singleton({
+      label: 'People (Team links)',
+      path: 'src/content/site/people',
+      format: { data: 'json' },
+      schema: {
+        people: fields.array(
+          fields.object({ key: t('Key (used in a case’s Team, e.g. ramin-daqiq)'), name: t('Name'), role: t('Usual role (a case can give another)'), linkedin: t('LinkedIn link (empty: the name shows as plain text)') }),
+          { label: 'People', itemLabel: (p) => p.fields.name.value },
+        ),
       },
     }),
     notFound: singleton({

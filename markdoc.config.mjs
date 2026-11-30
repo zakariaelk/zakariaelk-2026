@@ -57,7 +57,7 @@ export default defineMarkdocConfig({
         alt: { type: String, required: true },
         caption: { type: String },
         frame: { type: String, matches: ['', 'before', 'after', 'compare'] },
-        size: { type: String, matches: ['wide', 'text', 'half'] },
+        size: { type: String, matches: ['wide', 'text', 'half', 'phone'] },
         notes: { type: String },
         related: { type: Boolean }, // shows a result's own data: kept close to it
       },

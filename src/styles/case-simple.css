@@ -191,6 +191,15 @@ svg[data-frame="28"] > [data-f="28"], svg[data-frame="29"] > [data-f="29"], svg[
 .cs-simple .a-story .cs-pair--side .cs-seq { margin: 0; max-width: none; }
 .cs-pair--side .cs-seq__stage { height: auto; aspect-ratio: 4 / 5; }
 @media (max-width: 767px) { .cs-pair--side .cs-seq__stage { aspect-ratio: 3 / 5; } .cs-pair--side .cs-seq__dots { display: none; } }
+/* a phone screen (figure size="phone"): a phone's width, centred, never stretched; three in a side-by-side pair sit
+   in a row from 768px and stack, centred, below (the training game) */
+.cs-simple .a-story .cs-figure--phone:not(.cs-pair .cs-figure) { max-width: 340px; }
+.cs-simple .a-story .cs-pair--side .cs-pair__grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 767px) {
+  .cs-simple .a-story .cs-figure--phone:not(.cs-pair .cs-figure) { max-width: 340px; margin-inline: auto; }
+  .cs-simple .a-story .cs-pair--side:has(.cs-pair__grid > :nth-child(3)) { max-width: 340px; margin-inline: auto; }
+  .cs-simple .a-story .cs-pair--side .cs-pair__grid:has(> :nth-child(3)) { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
 
 /* ---------- Play / pause: a light overlay on hover, a small button in the bottom-left corner ---------- */
 .has-vbtn { position: relative; }
