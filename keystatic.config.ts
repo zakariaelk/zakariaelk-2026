@@ -77,6 +77,7 @@ const storyBlocks = {
   pair: wrapper({ label: 'Before / after pair', schema: { caption: t('Caption'), side: yes('Side by side') } }),
   quote: wrapper({ label: 'Tester quote', schema: { by: t('Role and country only') } }),
   reflection: wrapper({ label: 'Reflection (two lists)', schema: {} }),
+  labeltable: wrapper({ label: 'Table (rows stack on phones, with column names)', schema: {} }),
   note: wrapper({ label: 'Note (set apart in a thin border)', schema: { title: t('Title') } }),
   confirm: inline({ label: 'Confirm flag', schema: { note: t('What to confirm'), label: t('Label') } }),
   tip: inline({ label: 'Term with a note on hover', schema: { text: t('Term'), note: tl('Note') } }),

@@ -1,0 +1,12 @@
+---
+// A table whose rows stack on phones with the column names as labels: {% labeltable %}| A | B |…{% /labeltable %}.
+// Each body cell gets its column's name (data-label) here, at build time; case-simple.css shows it under 600px.
+const html = await Astro.slots.render('default');
+const thead = html.match(/<thead[^>]*>[\s\S]*?<\/thead>/)?.[0] ?? '';
+const names = [...thead.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim().replace(/"/g, '&quot;'));
+const out = html.replace(/<tbody[^>]*>[\s\S]*?<\/tbody>/, (body) => body.replace(/<tr([^>]*)>([\s\S]*?)<\/tr>/g, (_, a, row) => {
+  let i = 0;
+  return `<tr${a}>${row.replace(/<td(?=[\s>])/g, () => `<td data-label="${names[i++] ?? ''}"`)}</tr>`;
+}));
+---
+<div class="cs-ltbl" set:html={out} />

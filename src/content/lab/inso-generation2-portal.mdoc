@@ -1,6 +1,6 @@
 ---
 title: INSO Generation 2 Portal
-headline: INSO Generation 2 Portal
+headline: How do you get an application out of the inbox?
 client: INSO
 org: The International NGO Safety Organisation
 role: UX designer
@@ -15,48 +15,78 @@ cover: ../../assets/projects/inso-generation2-portal/cover-inso-portal.jpg
 coverAlt: >-
   The new INSO Portal homepage, with five older channels on its left (SMS alerts,
   Email alerts, Mobile app, CHDC and Partners Portal) joined by lines into one.
-summary: INSO Generation 2 Portal
-intro: INSO Generation 2 Portal
+summary: How do you get an application out of the inbox?
+intro: How do you get an application out of the inbox?
 year: ''
 tier: earlier
 ---
 
-INSO gives NGOs working in conflict areas what they need to stay safe: alerts, incident data, analysis reports, trainings and roundtables. By 2025 all of that sat in five places. The Partners Portal, the Conflict and Humanitarian Data Centre, email and SMS alerts, the mobile app, and the public website. Each had its own account and its own name, and most of the names were acronyms. CHDC, IPP, NIO, SAR.
+INSO gives NGOs working in conflict areas what they need to stay safe: alerts, incident data, analysis reports, trainings and roundtables. By 2025 all of that sat in five places. The Partners Portal, the Conflict and Humanitarian Data Centre, email and SMS alerts, the mobile app, and the public website. Each had its own account and its own name, and most of the names were acronyms.
 
-Partners moved between them depending on what they needed. Some opened the data centre to look up a figure that was already sitting on a dashboard. The Generation 2 Portal brought all of it into one place, behind one account.
+The Generation 2 Portal brought all of it into one place, behind one account. I was the designer on it, working with a small engineering team.
 
-## A portal there was little reason to open
+{% figure src="projects/inso-generation2-portal/00-old-portal.jpg" alt="A screen from the old INSO Partners Portal showing terms, documents and a long table of country members, with names and email addresses blurred." caption="The Partners Portal, the one place partners already had. It was built for administration. Names and addresses blurred." /%}
 
-The Partners Portal was not somewhere partners went to find things. It was an admin tool.
+## What was wrong
 
-A partner could manage their organisation's account and their team there. Which regions each colleague receives information from, down to the north of a country. Which channel it arrives on, SMS or email. That was most of it.
+{% labeltable %}
+| What | Who it affected | What the portal does |
+|---|---|---|
+| Products hosted and reached separately | Partners, INSO staff | One portal, one account |
+| Products known by acronym: CHDC, IPP, NIO, SAR | Partners, new staff | Plain names in the navigation. CHDC keeps its own, it is a product in its own right |
+| Registering meant email and unscheduled calls | Prospective partners, country office staff | A form that branches, with the approval handled in the portal |
+| No way in for anyone who wasn't a partner | Students, researchers, journalists, anyone else | A basic account for what INSO already publishes openly |
+| What a colleague receives was set in three different places | Partners, list admins, INSO staff | Subscriptions per channel and per region, managed by the organisation |
+| Renewals and expiries chased by hand | Information managers | The portal sends the notices |
+| Reports and events sent out by email | Partners, INSO staff | Published in the portal, with registration in one click |
+{% /labeltable %}
 
-On the other side of the same portal, INSO staff composed and sent reports, flash reports, alerts and event posts, moderated new registrations, and kept an eye on accounts coming up for expiry. Mostly information managers, one or more in each country office.
+Each of these is its own story. Rather than tell seven, here is the one with the most behind it.
 
-{% figure src="projects/inso-generation2-portal/00-old-portal.jpg" alt="A screen from the old INSO Partners Portal showing an organisation's terms, documents and a long table of country members, with names and email addresses blurred." caption="The Partners Portal as it was. Names and addresses blurred." /%}
+## Registering with INSO
 
-So the portal got opened when something had to be administered, and not otherwise. Details sat there until someone remembered to update them, and out-of-date contact and subscription details on a safety service are not only an admin problem.
+Registering used to run on email and unscheduled calls. An organisation applied, INSO staff came back with further questions, and it went back and forth until the picture was complete. Alongside it, headquarters and the country office ran a background check, which has to happen and still does.
 
-What came out of that: one portal, one account, and a reason to open it.
+It was two problems in one. For an NGO it was slow and never quite the same twice. For the country offices it was a queue of email that sat on top of the work they were there to do: reporting, analysis, monitoring.
 
-## Where I came in
+## What I did
 
-The work started in 2022 as a revamp of the Partners Portal and nothing else, run as workshops with INSO's former senior information manager. Problems were collected per area of the portal and prioritised, then sitemaps, sketches and wireframes. Then it was parked. Other projects came first.
+The form asks for what the email thread used to ask for, in steps, and it changes as you answer. An NGO registering for the first time doesn't see the same steps as an existing partner adding a country.
 
-It came back in 2025, as an initiative between me and the Director of Technology and Innovation. We put together a sketch and a proposal, and got the green light. The scope was no longer one product. It was all of them.
+Where an answer already exists in INSO's records, you pick it rather than type it. Your organisation, your programme, your country. Typing is the fallback for when you genuinely aren't in there yet. That is less work for the applicant, but the better reason is on the other side: a typed organisation name makes a duplicate record, and duplicates were part of what the information managers were cleaning up by hand.
 
-Three years is a long gap. The account model and the sitemaps from 2022 held up. The scope did not.
+One document is required to apply, the registration certificate. Anything else can follow. Nothing is submitted until you have seen it all on one screen and said so, and an application can be left and picked up later. If you get stuck, the country office is still there.
 
-## What it became
+{% sequence images="projects/inso-generation2-portal/reg-step1-personal.jpg, projects/inso-generation2-portal/reg-step2-profession.jpg, projects/inso-generation2-portal/reg-step3-organisation.jpg, projects/inso-generation2-portal/reg-step4-programme.jpg, projects/inso-generation2-portal/reg-step5-review.jpg" alts="Create your INSO account, step 1 of 5, Personal information: fields for name, email, password and phone, blurred, and a location set to Kenya, Nairobi, with a Next button. | Step 2, Your profession: a drop-down set to International NGO (inc. Red Cross/ICRC) and a function field reading Security Officer, with Previous and Next buttons. | Step 3, Your organisation: the organisation search field greyed out, “I can't find my organisation here” ticked, and a field below to type the organisation's full name. | Step 4, Select a programme: a map of Africa, the Middle East and Ukraine with the 16 INSO programme countries in dark blue, Mali selected and labelled, and a drop-down set to Mali. | Step 5, Review & submit: every answer listed on one screen, personal details blurred, with tick boxes for the privacy policy and for not sharing INSO's information, and a Submit button." captions="Step one is the only part that has to be typed. | What kind of work you do, from a list. | Your organisation, picked from the ones INSO already has. Typing is the fallback. | The programme, chosen on the map. | Everything shown back before anything is sent." landscape=true thumbs=true still=true /%}
 
-One account for everything INSO publishes. Alerts in a feed instead of an inbox, incident data on a dashboard instead of a separate site, reports and events published through the portal rather than by email, a form for services that aren't on the shelf, and a help centre. Partners manage their own organisation, their team and what they receive, per channel and per region.
+On the other side, approval runs in three stages, each with its own decision: the country office reviews and sends it on, headquarters checks the organisation's identity and rules on eligibility, and the country office makes the final call. That chain was already INSO's process. What the design added was the screens for it, built from the same stepper the applicant sees.
 
-Behind it is a design system built on Material Design and Angular Material, which is what the portal runs on. That choice was made for the developers: there were very few engineers and the schedule was tight, so the question was not which system was best in the abstract but which one would cost the least to hand over.
+{% sequence images="projects/inso-generation2-portal/approval-step1-co-review.png, projects/inso-generation2-portal/approval-step2-hq-identity.png, projects/inso-generation2-portal/approval-step3-final-review.png" alts="The portal's review screen at step 1 of 3, INSO CO initial review: a sample organisation's answers, documents and staff numbers listed, a note field for HQ, and Disapprove and Approve & submit to HQ buttons. | Step 2 of 3, INSO HQ identity check: the same answers and documents, with buttons to mark the organisation eligible, not eligible, or not enough data to advise. | Step 3 of 3, INSO CO final review & evaluation: the same details, with buttons to approve and create the profile, disapprove, or ask the information management team to check further." captions="The country office reviews the submission and sends it to HQ. | HQ checks the organisation's identity and rules on eligibility. | The country office makes the final call, or asks the information management team to check further." landscape=true thumbs=true still=true /%}
 
-{% sequence images="projects/inso-generation2-portal/01-homepage.jpg, projects/inso-generation2-portal/02-dashboard.jpg, projects/inso-generation2-portal/03-alerts-feed.jpg, projects/inso-generation2-portal/04-alert.jpg, projects/inso-generation2-portal/05-reports.jpg, projects/inso-generation2-portal/06-events.jpg, projects/inso-generation2-portal/07-my-organisation.jpg, projects/inso-generation2-portal/08-request-a-service.jpg, projects/inso-generation2-portal/09-help-centre.jpg" alts="The portal homepage for Ukraine: an alerts feed of recent incidents on the left, an incidents summary with counts of staff killed, injured and abducted and a monthly bar chart on the right, then cards for reports, upcoming events and the latest news from INSO. | The portal dashboard: counts of unique partners by type, a horizontal bar chart of NGOs by sector, from protection and education down to emergency telecommunications, and a partner summary table by organisation type. | The alerts feed: a list of recent alerts, each with its region, distance and time, in English and Ukrainian, beside a map of Dnipro marked with warning icons where incidents were reported. | One alert opened beside the map: its title, date and time, then full location, incident type, latest update, latest advice and the initial report. | The reports page: a grid of report cards, monthly, quarterly and special, with filters for category, platform and language, a search box, a list of saved reports and an archive by year and month. | The events page: a list of meetings, trainings and workshops, each with date, place and an Attend event button, one marked as attending, beside the next event with Add to calendar and an upcoming events list by month. | The organisation page: a member's subscription profile and the organisation's details, then subscription settings with tabs for alerts, incident data, reports, events and the weekly digest, switches for email, SMS and mobile app, and a region picker with a map. | The Request a service form: a message field, an area to attach up to five files and a Submit button. | The INSO Support form: drop-downs to choose an INSO programme and the area of support, a message field, attachments and a Send request button." captions="The homepage. Alerts, incident figures, reports and events in one view. | The dashboard, with incident data that used to live on a separate site. | The alerts feed, in place of an inbox. | A single alert. | Reports, filtered and saved in the portal instead of sent by email. | Events, with registration in one click. | An organisation's own page: team, subscription and what reaches them, per channel and region. | A form for services that aren't on the shelf. | The help centre." landscape=true thumbs=true still=true /%}
+## What testing showed
+
+Six scenarios, with 48 INSO staff across sixteen countries standing in for partners: country directors, deputy directors, information managers, regional directors, safety advisors.
+
+Registering a new organisation, and an existing partner adding a country, scored 8.0 and 8.9 out of 10 for ease, with 93 to 95 per cent of participants completing them. Four shorter scenarios — partner staff across programmes, someone from a non-partner organisation, a consultant working for several organisations, a journalist — came in between 8.7 and 9.4. Country directors described it as a time-saver, because the form asks what the back and forth used to ask.
+
+Two findings changed the design.
+
+Participants pointed out that a country director gets interrupted, closes the screen and starts over. So the basic account became the place an unfinished application waits.
+
+And the assumption that a director fills the whole thing in themselves did not match how offices work. List administrators used to prepare the details, leaving the director to accept the terms.
+
+A third was about INSO rather than the interface: grouping the Red Cross and the ICRC under "INGO" is wrong, and they would say so.
+
+## Where it landed
+
+The portal went into pilot in October 2026. The public basic account was held back for later, so the half of this that lets anyone in is designed and tested but not yet live.
+
+## The rest of it
+
+Everything in the table above is in the portal. Here is what it looks like.
+
+{% sequence images="projects/inso-generation2-portal/01-homepage.jpg, projects/inso-generation2-portal/02-dashboard.jpg, projects/inso-generation2-portal/03-alerts-feed.jpg, projects/inso-generation2-portal/04-alert.jpg, projects/inso-generation2-portal/05-reports.jpg, projects/inso-generation2-portal/06-events.jpg, projects/inso-generation2-portal/07-my-organisation.jpg, projects/inso-generation2-portal/08-request-a-service.jpg, projects/inso-generation2-portal/09-help-centre.jpg" alts="The portal homepage for Ukraine: an alerts feed of recent incidents on the left, an incidents summary with counts of staff killed, injured and abducted and a monthly bar chart on the right, then cards for reports, upcoming events and the latest news from INSO. | The portal dashboard: counts of unique partners by type, a horizontal bar chart of NGOs by sector, from protection and education down to emergency telecommunications, and a partner summary table by organisation type. | The alerts feed: a list of recent alerts, each with its region, distance and time, in English and Ukrainian, beside a map of Dnipro marked with warning icons where incidents were reported. | One alert opened beside the map: its title, date and time, then full location, incident type, latest update, latest advice and the initial report. | The reports page: a grid of report cards, monthly, quarterly and special, with filters for category, platform and language, a search box, a list of saved reports and an archive by year and month. | The events page: a list of meetings, trainings and workshops, each with date, place and an Attend event button, one marked as attending, beside the next event with Add to calendar and an upcoming events list by month. | The organisation page: a member's subscription profile and the organisation's details, then subscription settings with tabs for alerts, incident data, reports, events and the weekly digest, switches for email, SMS and mobile app, and a region picker with a map. | The Request a service form: a message field, an area to attach up to five files and a Submit button. | The INSO Support form: drop-downs to choose an INSO programme and the area of support, a message field, attachments and a Send request button." captions="The homepage. Alerts, incident figures, reports and events in one view. | The dashboard, with incident data that used to live on a separate site. | The alerts feed, in place of an inbox. | A single alert. | Reports, filtered and saved in the portal instead of sent by email. | Events, with registration in one click. | An organisation's own page: team, subscription and what reaches them. | A form for services that aren't on the shelf. | The help centre." landscape=true thumbs=true still=true /%}
 
 {% note title="Still being written" %}
-The portal went into pilot in October 2026 and the full release is close. I'd rather not publish the whole case study before it is properly out, so this is the short version for now: what the project was and where it got to.
-
-The longer story is written and waiting — the research, what testing changed, the registration and approval flows, and the design system. It goes up once the portal is released.
+A full release is expected, and I'd rather not publish the whole case study before the portal is properly out. The longer story is written and waiting: the rest of the table above, what else testing changed, and the design system behind it.
 {% /note %}

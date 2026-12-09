@@ -67,6 +67,7 @@ export default defineMarkdocConfig({
     pair: { render: story('Pair'), attributes: { caption: { type: String }, side: { type: Boolean } } },
     quote: { render: story('Quote'), attributes: { by: { type: String, required: true } } },
     reflection: { render: story('Reflection') },
+    labeltable: { render: story('LabelTable') }, // a table whose rows stack on phones with the column names as labels
     note: { render: story('Note'), attributes: { title: { type: String } } }, // a note set apart from the story, in a thin border
     confirm: {
       render: story('Confirm'),

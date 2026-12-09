@@ -768,3 +768,16 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 .cs-simple .a-story .cs-note > p + p { margin-top: 16px; }
 .cs-simple .a-story .cs-note__title { font-family: var(--sans); font-weight: 600; color: var(--cs-title); }
 @media (max-width: 599px) { .cs-simple .a-story .cs-note { padding: 22px 20px; } }
+
+/* {% labeltable %}: the story's table, its rows stacked on phones with each cell's column name above it */
+.cs-simple .a-story .cs-ltbl { max-width: var(--col); margin: 32px auto 40px; }
+.cs-simple .a-story .cs-ltbl > table { width: 100%; margin: 0; border-collapse: collapse; font-family: var(--sans); font-size: 17px; line-height: 25px; color: var(--cs-text); }
+.cs-simple .a-story .cs-ltbl td:first-child { font-weight: 600; color: var(--cs-title); }
+@media (max-width: 599px) {
+  .cs-simple .a-story .cs-ltbl :is(thead, tbody, tr, td) { display: block; }
+  .cs-simple .a-story .cs-ltbl thead { display: none; }
+  .cs-simple .a-story .cs-ltbl tr { padding: 16px 0; border-bottom: 1px solid var(--cs-rule); }
+  .cs-simple .a-story .cs-ltbl td { padding: 0; border: 0; }
+  .cs-simple .a-story .cs-ltbl td + td { margin-top: 10px; }
+  .cs-simple .a-story .cs-ltbl td::before { content: attr(data-label); display: block; font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cs-muted); }
+}
