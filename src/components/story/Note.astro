@@ -1,0 +1,7 @@
+---
+// A note set apart from the story, in a thin border: {% note title="Still being written" %}…{% /note %}.
+// The title is not a heading, so it doesn't become a section.
+interface Props { title?: string }
+const { title } = Astro.props;
+---
+<aside class="cs-note">{title && <p class="cs-note__title">{title}</p>}<slot /></aside>

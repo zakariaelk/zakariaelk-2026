@@ -67,6 +67,7 @@ export default defineMarkdocConfig({
     pair: { render: story('Pair'), attributes: { caption: { type: String }, side: { type: Boolean } } },
     quote: { render: story('Quote'), attributes: { by: { type: String, required: true } } },
     reflection: { render: story('Reflection') },
+    note: { render: story('Note'), attributes: { title: { type: String } } }, // a note set apart from the story, in a thin border
     confirm: {
       render: story('Confirm'),
       selfClosing: true,
@@ -102,7 +103,7 @@ export default defineMarkdocConfig({
     usertable: { render: story('UserTable'), attributes: { label: { type: String }, photos: { type: String }, alts: { type: String } } }, // Users: Who · Needs · Pains, with photos
     // a numbered badge in the text, matching one on a visual
     n: { render: story('Num'), selfClosing: true, attributes: { v: { type: String, required: true } } },
-    sequence: { render: story('Sequence'), selfClosing: true, attributes: { thumbs: { type: Boolean }, fulls: { type: String }, images: { type: String, required: true }, alts: { type: String }, caption: { type: String }, captions: { type: String }, frame: { type: String, matches: ['', 'before', 'after', 'compare'] }, landscape: { type: Boolean } } },
+    sequence: { render: story('Sequence'), selfClosing: true, attributes: { thumbs: { type: Boolean }, fulls: { type: String }, images: { type: String, required: true }, alts: { type: String }, caption: { type: String }, captions: { type: String }, frame: { type: String, matches: ['', 'before', 'after', 'compare'] }, landscape: { type: Boolean }, still: { type: Boolean } } },
     // the character reacting to old screens, one problem highlighted per slide (slides in lib/reactions.ts)
     reactions: { render: story('Reactions'), selfClosing: true, attributes: { set: { type: String, required: true } } },
     // a part proposed for cutting, for review: a labelled start marker and an end marker (story/Cut.astro)

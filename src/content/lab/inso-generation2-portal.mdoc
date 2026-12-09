@@ -1,0 +1,62 @@
+---
+title: INSO Generation 2 Portal
+headline: INSO Generation 2 Portal
+client: INSO
+org: The International NGO Safety Organisation
+role: UX designer
+deliverables: Design system, UI design, Figma prototypes, usability testing, facilitation
+team:
+  - person: ramin-daqiq
+    role: Lead software engineer (team of three)
+  - person: austin-weidler
+    role: Department lead
+status: In pilot since October 2026
+cover: ../../assets/projects/inso-generation2-portal/cover-inso-portal.jpg
+coverAlt: >-
+  The new INSO Portal homepage, with five older channels on its left (SMS alerts,
+  Email alerts, Mobile app, CHDC and Partners Portal) joined by lines into one.
+summary: INSO Generation 2 Portal
+intro: INSO Generation 2 Portal
+year: ''
+tier: earlier
+---
+
+INSO gives NGOs working in conflict areas what they need to stay safe: alerts, incident data, analysis reports, trainings and roundtables. By 2025 all of that sat in five places. The Partners Portal, the Conflict and Humanitarian Data Centre, email and SMS alerts, the mobile app, and the public website. Each had its own account and its own name, and most of the names were acronyms. CHDC, IPP, NIO, SAR.
+
+Partners moved between them depending on what they needed. Some opened the data centre to look up a figure that was already sitting on a dashboard. The Generation 2 Portal brought all of it into one place, behind one account.
+
+## A portal there was little reason to open
+
+The Partners Portal was not somewhere partners went to find things. It was an admin tool.
+
+A partner could manage their organisation's account and their team there. Which regions each colleague receives information from, down to the north of a country. Which channel it arrives on, SMS or email. That was most of it.
+
+On the other side of the same portal, INSO staff composed and sent reports, flash reports, alerts and event posts, moderated new registrations, and kept an eye on accounts coming up for expiry. Mostly information managers, one or more in each country office.
+
+{% figure src="projects/inso-generation2-portal/00-old-portal.jpg" alt="A screen from the old INSO Partners Portal showing an organisation's terms, documents and a long table of country members, with names and email addresses blurred." caption="The Partners Portal as it was. Names and addresses blurred." /%}
+
+So the portal got opened when something had to be administered, and not otherwise. Details sat there until someone remembered to update them, and out-of-date contact and subscription details on a safety service are not only an admin problem.
+
+What came out of that: one portal, one account, and a reason to open it.
+
+## Where I came in
+
+The work started in 2022 as a revamp of the Partners Portal and nothing else, run as workshops with INSO's former senior information manager. Problems were collected per area of the portal and prioritised, then sitemaps, sketches and wireframes. Then it was parked. Other projects came first.
+
+It came back in 2025, as an initiative between me and the Director of Technology and Innovation. We put together a sketch and a proposal, and got the green light. The scope was no longer one product. It was all of them.
+
+Three years is a long gap. The account model and the sitemaps from 2022 held up. The scope did not.
+
+## What it became
+
+One account for everything INSO publishes. Alerts in a feed instead of an inbox, incident data on a dashboard instead of a separate site, reports and events published through the portal rather than by email, a form for services that aren't on the shelf, and a help centre. Partners manage their own organisation, their team and what they receive, per channel and per region.
+
+Behind it is a design system built on Material Design and Angular Material, which is what the portal runs on. That choice was made for the developers: there were very few engineers and the schedule was tight, so the question was not which system was best in the abstract but which one would cost the least to hand over.
+
+{% sequence images="projects/inso-generation2-portal/01-homepage.jpg, projects/inso-generation2-portal/02-dashboard.jpg, projects/inso-generation2-portal/03-alerts-feed.jpg, projects/inso-generation2-portal/04-alert.jpg, projects/inso-generation2-portal/05-reports.jpg, projects/inso-generation2-portal/06-events.jpg, projects/inso-generation2-portal/07-my-organisation.jpg, projects/inso-generation2-portal/08-request-a-service.jpg, projects/inso-generation2-portal/09-help-centre.jpg" alts="The portal homepage for Ukraine: an alerts feed of recent incidents on the left, an incidents summary with counts of staff killed, injured and abducted and a monthly bar chart on the right, then cards for reports, upcoming events and the latest news from INSO. | The portal dashboard: counts of unique partners by type, a horizontal bar chart of NGOs by sector, from protection and education down to emergency telecommunications, and a partner summary table by organisation type. | The alerts feed: a list of recent alerts, each with its region, distance and time, in English and Ukrainian, beside a map of Dnipro marked with warning icons where incidents were reported. | One alert opened beside the map: its title, date and time, then full location, incident type, latest update, latest advice and the initial report. | The reports page: a grid of report cards, monthly, quarterly and special, with filters for category, platform and language, a search box, a list of saved reports and an archive by year and month. | The events page: a list of meetings, trainings and workshops, each with date, place and an Attend event button, one marked as attending, beside the next event with Add to calendar and an upcoming events list by month. | The organisation page: a member's subscription profile and the organisation's details, then subscription settings with tabs for alerts, incident data, reports, events and the weekly digest, switches for email, SMS and mobile app, and a region picker with a map. | The Request a service form: a message field, an area to attach up to five files and a Submit button. | The INSO Support form: drop-downs to choose an INSO programme and the area of support, a message field, attachments and a Send request button." captions="The homepage. Alerts, incident figures, reports and events in one view. | The dashboard, with incident data that used to live on a separate site. | The alerts feed, in place of an inbox. | A single alert. | Reports, filtered and saved in the portal instead of sent by email. | Events, with registration in one click. | An organisation's own page: team, subscription and what reaches them, per channel and region. | A form for services that aren't on the shelf. | The help centre." landscape=true thumbs=true still=true /%}
+
+{% note title="Still being written" %}
+The portal went into pilot in October 2026 and the full release is close. I'd rather not publish the whole case study before it is properly out, so this is the short version for now: what the project was and where it got to.
+
+The longer story is written and waiting — the research, what testing changed, the registration and approval flows, and the design system. It goes up once the portal is released.
+{% /note %}

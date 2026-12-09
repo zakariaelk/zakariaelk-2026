@@ -761,3 +761,10 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 /* a video's own box (Video.astro): its buttons sit on the video */
 .media-video__box { position: relative; }
 .media-video__box > video { display: block; width: 100%; }
+
+/* {% note %}: a note set apart from the story in a thin border, its title in the text's weight for headings */
+.cs-simple .a-story .cs-note { margin: var(--sec-gap) auto 0; padding: 28px 32px; border: 1px solid var(--cs-rule-strong); }
+.cs-simple .a-story .cs-note > p { margin: 0; }
+.cs-simple .a-story .cs-note > p + p { margin-top: 16px; }
+.cs-simple .a-story .cs-note__title { font-family: var(--sans); font-weight: 600; color: var(--cs-title); }
+@media (max-width: 599px) { .cs-simple .a-story .cs-note { padding: 22px 20px; } }

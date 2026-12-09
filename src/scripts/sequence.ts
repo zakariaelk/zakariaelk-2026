@@ -17,7 +17,7 @@ document.querySelectorAll<HTMLElement>('[data-seq]').forEach((fig) => {
   const cap = fig.querySelector<HTMLElement>('figcaption[data-captions]');
   const caps: string[] | null = cap ? JSON.parse(cap.dataset.captions!) : null;
   if (n < 2) return;
-  let i = 0, timer = 0, visible = false, playing = !reduce;
+  let i = 0, timer = 0, visible = false, playing = !reduce && fig.dataset.still === undefined; // still: no autoplay
   // cross-fade (350 ms): the outgoing slide stays in the same box and fades out while the next fades in; instant with
   // reduced motion. A new step before the fade ends finishes the previous one first.
   let fading: { el: HTMLElement; anims: Animation[] } | null = null;

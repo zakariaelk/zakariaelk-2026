@@ -31,8 +31,8 @@ import '../../../styles/case-simple.css'; // scoped to .cs-simple, so the classi
 // (remove with the older pages)
 // fullVideo: the case's full video as its cover (components/video/CaseStudyVideo.astro, #full-video)
 // lengths: a Full / Short switch under the title, linking a case's full and short versions (CHDC, dev server for now)
-interface Props { lengths?: { full: string; short: string; current: 'full' | 'short' }; project: CollectionEntry<'projects' | 'lab'>; next: CollectionEntry<'projects'>; base?: string; look?: 'orange' | 'dmsans' | 'blue' | 'brown'; format?: 'simple' | 'classic'; compare?: 'full' | 'short' | 'simple'; fullVideo?: { src: string; poster: string; length?: string; caption?: string }; canonical?: string; shortVersion?: string; reviewNote?: string }
-const { lengths, project, next, base = '/next/a/', look, format = 'simple', compare, fullVideo, canonical, shortVersion, reviewNote } = Astro.props; // shortVersion: the 7-minute case a long one links back to; reviewNote: a grey line on a frozen review copy
+interface Props { lengths?: { full: string; short: string; current: 'full' | 'short' }; project: CollectionEntry<'projects' | 'lab'>; next: CollectionEntry<'projects'>; base?: string; look?: 'orange' | 'dmsans' | 'blue' | 'brown'; format?: 'simple' | 'classic'; compare?: 'full' | 'short' | 'simple'; fullVideo?: { src: string; poster: string; length?: string; caption?: string }; canonical?: string; shortVersion?: string; reviewNote?: string; contents?: boolean }
+const { lengths, project, next, base = '/next/a/', look, format = 'simple', compare, fullVideo, canonical, shortVersion, reviewNote, contents = true } = Astro.props; // shortVersion: the 7-minute case a long one links back to; reviewNote: a grey line on a frozen review copy; contents={false}: no Contents bar or side navigation
 const simple = format === 'simple';
 // "Take a look": in the story ({% cta %}), or at its end when the text doesn't place it
 const ctaInText = (project.body ?? '').includes('{% cta');
@@ -97,7 +97,7 @@ const nav = [{ id: 'top', label: 'Intro' }, ...sections];
 ---
 <Next base={base} variant="a" logo look={look} bodyClass={simple ? 'cs-simple' : undefined} title={`${d.projectName ?? d.title} · Zakaria El Khachia`} description={d.statement ?? d.intro} canonical={canonical}>
 
-  {sections.length > 2 && (
+  {contents && sections.length > 2 && (
     <div class="a-toc" data-toc>
       <button type="button" class="a-toc__bar" aria-expanded="false" aria-controls="a-toc-list">
         <span class="a-toc__name">Contents</span><span class="a-toc__sep" aria-hidden="true">¬</span><span class="a-toc__current" data-toc-current>Intro</span>
@@ -179,7 +179,7 @@ const nav = [{ id: 'top', label: 'Intro' }, ...sections];
   <!-- the story, with the section rail in the left margin: it starts open beside the first section,
        sticks as the page scrolls and folds to its strokes after ~350px -->
   <div class="a-reading">
-    {sections.length > 2 && (
+    {contents && sections.length > 2 && (
       <div class="a-rail-track">
         <nav class="a-rail" aria-label="Sections">
           <ol>

@@ -1,0 +1,13 @@
+---
+// The INSO Generation 2 Portal case (src/content/lab/inso-generation2-portal.mdoc), in the short format of
+// Daga: dev server only, unlisted (not in the work lists, the sitemap or the build) until the author publishes it.
+// docs/claude-code-notes-inso-portal-short.md. "Next project" is the first featured case.
+import { getEntry } from 'astro:content';
+import CaseA from '../../components/next/va/CaseA.astro';
+import { getProjects } from '../../lib/data';
+import { FEATURED } from '../../lib/versions';
+
+const all = await getProjects();
+const project = (await getEntry('lab', 'inso-generation2-portal'))!;
+---
+<CaseA contents={false} project={project} next={all.find((p) => p.id === FEATURED[0])!} base="/" look="blue" />
