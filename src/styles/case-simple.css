@@ -776,10 +776,10 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 @media (max-width: 599px) {
   .cs-simple .a-story .cs-ltbl :is(thead, tbody, tr, td) { display: block; }
   .cs-simple .a-story .cs-ltbl thead { display: none; }
-  .cs-simple .a-story .cs-ltbl tr { padding: 16px 0; border-bottom: 1px solid var(--cs-rule); }
+  .cs-simple .a-story .cs-ltbl tr { padding: 24px 0; border-bottom: 1px solid var(--cs-rule); }
   .cs-simple .a-story .cs-ltbl td { padding: 0; border: 0; }
-  .cs-simple .a-story .cs-ltbl td + td { margin-top: 10px; }
-  .cs-simple .a-story .cs-ltbl td::before { content: attr(data-label); display: block; font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cs-muted); }
+  .cs-simple .a-story .cs-ltbl td + td { margin-top: 20px; } /* room between the parts of a row */
+  .cs-simple .a-story .cs-ltbl td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-weight: 600; font-size: 15px; line-height: 22px; color: var(--cs-title); } /* the column name, as legible as the text */
 }
 
 /* {% iconblock result=true plain=true %}: a result in regular text, only its bold parts (the figures) bold */
