@@ -1,7 +1,8 @@
 ---
 // Cookie consent and analytics, in one place (docs/cookie-consent-banners.md, docs/prompt-cookie-consent-build.md).
 // Included once from layouts/Next.astro on the live pages. Nothing loads before the visitor chooses:
-// - Banner 1, the first visit: Accept, Decline, or "Cookie settings" (opens Banner 2).
+// - Banner 1, the first visit: Accept, Decline, or "Cookie settings" (opens Banner 2). It waits until the visitor
+//   is reading (see whenReading below).
 // - Banner 2, the settings panel (a <dialog>): one switch per tool. Any [data-consent-open] button reopens it
 //   (the footer's "Cookie settings").
 // - Google Analytics 4 loads only with Analytics on, under Consent Mode v2 (all denied by default, then only
@@ -211,7 +212,29 @@
     else if (action === 'save') choose({ analytics: switches[0].checked, insights: switches[1].checked });
   });
 
+  // First visit: the banner waits until the visitor is reading. On the home page, once the second featured case
+  // reaches the middle of the screen; on a case page, after a quarter of the page (at once if it's too short to
+  // scroll that far); on other pages, at once. Nothing loads before a choice either way.
+  const showBar = () => { bar.hidden = false; };
+  const whenReading = () => {
+    const second = document.querySelectorAll('.is-home .a-feat')[1];
+    if (second) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); showBar(); }
+      }, { rootMargin: '0px 0px -50% 0px' });
+      io.observe(second);
+      return;
+    }
+    if (!document.body.classList.contains('cs-simple')) { showBar(); return; }
+    const read25 = () => {
+      const room = document.documentElement.scrollHeight - innerHeight;
+      if (room <= 0 || scrollY / room >= 0.25) { removeEventListener('scroll', read25); showBar(); return true; }
+      return false;
+    };
+    if (!read25()) addEventListener('scroll', read25, { passive: true });
+  };
+
   const saved = read();
   if (saved) apply(saved);
-  else bar.hidden = false;
+  else whenReading();
 </script>
