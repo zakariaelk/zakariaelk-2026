@@ -781,3 +781,16 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
   .cs-simple .a-story .cs-ltbl td + td { margin-top: 10px; }
   .cs-simple .a-story .cs-ltbl td::before { content: attr(data-label); display: block; font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cs-muted); }
 }
+
+/* {% iconblock result=true plain=true %}: a result in regular text, only its bold parts (the figures) bold */
+.cs-simple .a-story .cs-block--result.cs-block--plain > p:not(.cs-block__title, .cs-block__source) { font-weight: 400; color: var(--cs-text); }
+.cs-simple .a-story .cs-block--result.cs-block--plain strong { font-weight: 600; color: var(--cs-title); }
+
+/* a slideshow's divider slide ("divider: Label" in images): text on the cover's navy (#0b1a42), in the section titles' type */
+.cs-seq__divider { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; padding: 24px; background: #0b1a42; }
+.cs-seq__divider p { margin: 0; max-width: 22ch; font-family: var(--serif); font-weight: 600; font-size: var(--pt); line-height: var(--pt-lh); text-align: center; color: #fff; text-wrap: balance; }
+.cs-seq__divthumb { display: block; width: 64px; border-radius: 4px; aspect-ratio: 16 / 10; background: #0b1a42; }
+.cs-seq__stage:has(.cs-seq__slide:not([hidden]) .cs-seq__divider) .cs-zoom { display: none; } /* nothing to enlarge */
+/* more than 9 screens: the thumbnails keep their size and the strip scrolls sideways (the page doesn't) */
+.cs-seq--many .cs-seq__thumbs { justify-content: safe center; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.cs-seq--many .cs-seq__thumbs button { flex: none; }

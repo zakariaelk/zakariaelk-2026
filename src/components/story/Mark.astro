@@ -1,7 +1,8 @@
 ---
 // One sentence in the site's orange marker highlight (CaseA draws it in when it comes into view); color="green" marks
-// the success expression of a usability-test callout (docs/claude-code-review-notes-5nov.md item 58)
-interface Props { text: string; color?: 'green' }
-const { text, color } = Astro.props;
+// the success expression of a usability-test callout (docs/claude-code-review-notes-5nov.md item 58); block: the tag on a
+// line of its own, a whole paragraph highlighted (in a <p>, so it sits in the text column)
+interface Props { text: string; color?: 'green'; block?: boolean }
+const { text, color, block } = Astro.props;
 ---
-<mark class:list={['cs-mark', color === 'green' && 'cs-mark--green']}>{text}</mark>
+{block ? <p><mark class:list={['cs-mark', color === 'green' && 'cs-mark--green']}>{text}</mark></p> : <mark class:list={['cs-mark', color === 'green' && 'cs-mark--green']}>{text}</mark>}

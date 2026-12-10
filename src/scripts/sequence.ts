@@ -29,6 +29,8 @@ document.querySelectorAll<HTMLElement>('[data-seq]').forEach((fig) => {
     i = (k + n) % n;
     const next = slides[i];
     next.hidden = false; dots[i]?.setAttribute('aria-current', 'true'); thumbs[i]?.setAttribute('aria-current', 'true');
+    const strip = thumbs[i]?.parentElement; // a long strip (more than 9 screens) scrolls: keep the current one in view
+    if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: thumbs[i].offsetLeft - (strip.clientWidth - thumbs[i].offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
     if (out !== next && reduce) out.hidden = true;
     else if (out !== next) {
       out.classList.add('is-leaving');

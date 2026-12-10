@@ -8,7 +8,8 @@
 // captions: one per screen, separated by | (the caption follows the screen shown), instead of one caption.
 // still: it doesn't step on by itself (no pause button); the reader moves it.
 // thumbs: a strip of all the screens under the controls, the one shown marked (the enlarged view always has one,
-// from each screen's data-thumb); fulls: for each screen, another image
+// from each screen's data-thumb); a "divider: Label" entry in images is a slide of text (no image, no alt or caption
+// of its own: alts and captions follow the images only), a heading between the parts of a flow; fulls: for each screen, another image
 // for the enlarged view (e.g. the whole of a long screen whose slide shows its top), separated by commas.
 import { getImage } from 'astro:assets';
 import { assetImage } from '../../lib/media';
@@ -18,16 +19,20 @@ const { images, alts = '', captions, frame = '', landscape = false, thumbs = fal
 const fullList = fulls?.split(',').map((s) => s.trim());
 const capList = captions?.split('|').map((s) => s.trim());
 const caption = capList?.[0] ?? Astro.props.caption;
-const paths = images.split(',').map((s) => s.trim()).filter(Boolean);
+const entries = images.split(',').map((s) => s.trim()).filter(Boolean);
+const divider = (e: string) => /^divider:/i.test(e) ? e.replace(/^divider:\s*/i, '') : undefined;
+const paths = entries.filter((e) => !divider(e));
 const altList = alts.split('|').map((s) => s.trim());
-const screens = await Promise.all(paths.map(async (p, i) => {
+const shots = await Promise.all(paths.map(async (p, i) => {
   const src = assetImage(p);
   if (!src) throw new Error(`Sequence: image not found in src/assets: ${p}`);
   const bigSrc = fullList?.[i] ? assetImage(fullList[i]) : src;
   if (!bigSrc) throw new Error(`Sequence: image not found in src/assets: ${fullList?.[i]}`);
   const [view, full, thumb] = await Promise.all([getImage({ src, width: Math.min(src.width, landscape ? 1400 : 720), format: 'webp' }), getImage({ src: bigSrc, width: Math.min(bigSrc.width, 1600), format: 'webp' }), paths.length > 1 ? getImage({ src, width: 160, format: 'webp' }) : undefined]);
-  return { view: view.src, full: full.src, thumb: thumb?.src, w: src.width, h: src.height, alt: altList[i] ?? '' };
+  return { view: view.src, full: full.src, thumb: thumb?.src, w: src.width, h: src.height, alt: altList[i] ?? '', label: undefined as string | undefined };
 }));
+let k = 0;
+const screens = entries.map((e) => (divider(e) !== undefined ? { label: divider(e) } as (typeof shots)[number] : shots[k++]));
 const n = screens.length;
 // ==word== in the caption: that word in the grey of the Before tag, which then replaces the "Before:" prefix
 // ==marker== and **bold** in a caption (review notes items 4 and 44); odd parts are the marked or bold ones
@@ -35,12 +40,12 @@ const capParts = caption?.split(/(==.+?==|\*\*.+?\*\*)/) ?? [];
 const capPart = (t: string) => t.slice(2, -2);
 const capPlain = caption?.replace(/==(.+?)==|\*\*(.+?)\*\*/g, '$1$2');
 ---
-<figure class:list={['cs-seq', landscape && 'cs-seq--landscape', frame && `cs-frame--${frame}`]} data-seq data-still={still ? '' : undefined} data-orient={landscape ? 'landscape' : 'portrait'} aria-roledescription="carousel" aria-label={capPlain ?? 'Screens'}>
+<figure class:list={['cs-seq', landscape && 'cs-seq--landscape', n > 9 && 'cs-seq--many', frame && `cs-frame--${frame}`]} data-seq data-still={still ? '' : undefined} data-orient={landscape ? 'landscape' : 'portrait'} aria-roledescription="carousel" aria-label={capPlain ?? 'Screens'}>
   <div class="cs-seq__stage" tabindex="0" aria-label={`${capPlain ?? 'Screens'}: use the arrow keys to move between screens`}>
     {frame === 'compare' ? <p class="cs-frame__labels" aria-hidden="true"><span>Before</span><span>After</span></p> : frame && <p class="cs-frame__label" aria-hidden="true">{frame === 'before' ? 'Before' : 'After'}</p>}
     {screens.map((s, i) => (
       <div class="cs-seq__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`} hidden={i > 0}>
-        <img class="cs-seq__screen" src={s.view} data-full={s.full} data-thumb={s.thumb} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />
+        {s.label !== undefined ? <div class="cs-seq__divider"><p>{s.label}</p></div> : <img class="cs-seq__screen" src={s.view} data-full={s.full} data-thumb={s.thumb} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />}
       </div>
     ))}
     {n > 1 && !still && <button type="button" class="cs-vbtn" aria-label="Pause the slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cs-vbtn__pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="cs-vbtn__play" d="M8 5.5v13l11-6.5z" /></svg></button>}
@@ -53,7 +58,7 @@ const capPlain = caption?.replace(/==(.+?)==|\*\*(.+?)\*\*/g, '$1$2');
       <button type="button" class="cs-seq__arrow" data-step="1" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" /></svg></button>
     </div>
   )}
-  {thumbs && n > 1 && <div class="cs-seq__thumbs">{screens.map((s, i) => <button type="button" aria-label={`Screen ${i + 1} of ${n}`} aria-current={i === 0 ? 'true' : undefined}><img src={s.thumb} alt="" width="80" height={Math.round((80 * s.h) / s.w)} loading="lazy" decoding="async" /></button>)}</div>}
+  {thumbs && n > 1 && <div class="cs-seq__thumbs">{screens.map((s, i) => <button type="button" aria-label={`Screen ${i + 1} of ${n}`} aria-current={i === 0 ? 'true' : undefined}>{s.label !== undefined ? <span class="cs-seq__divthumb" aria-hidden="true"></span> : <img src={s.thumb} alt="" width="80" height={Math.round((80 * s.h) / s.w)} loading="lazy" decoding="async" />}</button>)}</div>}
   <p class="sr-only" aria-live="polite" data-seq-status></p>
   {caption && <figcaption data-captions={capList ? JSON.stringify(capList) : undefined}>{(frame === 'before' || frame === 'after') && capParts.length < 2 && <span class="cs-cap__frame">{frame === 'before' ? 'Before' : 'After'}: </span>}<span data-cap-text>{capParts.map((t, i) => (i % 2 ? (t.startsWith('==') ? <mark class="cs-cap__mark">{capPart(t)}</mark> : <strong>{capPart(t)}</strong>) : t))}</span></figcaption>}
 </figure>

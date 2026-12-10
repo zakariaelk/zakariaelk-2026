@@ -77,7 +77,8 @@ const open = (img: HTMLImageElement, from: HTMLElement) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', `Screen ${k + 1} of ${seqSlides().length}`);
-    b.innerHTML = `<img src="${s.querySelector<HTMLImageElement>('img')?.dataset.thumb ?? ''}" alt="">`;
+    const t = s.querySelector<HTMLImageElement>('img')?.dataset.thumb;
+    b.innerHTML = t ? `<img src="${t}" alt="">` : '<span class="cs-seq__divthumb"></span>'; // a divider slide
     b.addEventListener('click', () => step(k - shown()));
     return b;
   }));
@@ -123,6 +124,8 @@ const openVideo = (v: HTMLVideoElement, from: HTMLElement) => {
 const step = (d: number) => {
   if (!seq) return;
   seq.dispatchEvent(new CustomEvent('ze:seq-step', { detail: d }));
+  // a divider slide (text, no image) is passed over in the enlarged view
+  for (let n = 0; n < seqSlides().length && !seq.querySelector('.cs-seq__slide:not([hidden], .is-leaving) img'); n++) seq.dispatchEvent(new CustomEvent('ze:seq-step', { detail: Math.sign(d) || 1 }));
   const img = seq.querySelector<HTMLImageElement>('.cs-seq__slide:not([hidden], .is-leaving) img');
   if (img) { fill(img); reset(); markThumb(); }
 };

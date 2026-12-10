@@ -100,7 +100,7 @@ const storyBlocks = {
   reactions: block({ label: 'Character reacting to old screens', schema: { set: t('Slides set in src/lib/reactions.ts') } }),
   br: inline({ label: 'Line break', schema: {} }),
   pc: inline({ label: 'Pros / Cons label', schema: { kind: pick('Kind', [['pros', 'Pros'], ['cons', 'Cons']]) } }),
-  mark: inline({ label: 'Highlighted sentence', schema: { text: t('Highlighted text'), color: pick('Colour', [['', 'Orange'], ['green', 'Green']]) } }),
+  mark: inline({ label: 'Highlighted sentence', schema: { text: t('Highlighted text'), color: pick('Colour', [['', 'Orange'], ['green', 'Green']]), block: yes('A paragraph of its own') } }),
   iconblock: wrapper({
     label: 'Icon block (icon + title + text)',
     schema: {
@@ -108,6 +108,7 @@ const storyBlocks = {
       title: t('Narrative title (optional)'),
       source: t('Source line'),
       result: yes('A finding with no source line'),
+      plain: yes('Result in regular text (only bold parts bold)'),
       note: yes('Tinted box pointing elsewhere'),
     },
   }),
