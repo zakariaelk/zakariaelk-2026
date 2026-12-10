@@ -119,6 +119,9 @@ export default defineMarkdocConfig({
     imagelink: { render: story('ImageLink'), selfClosing: true, attributes: { src: { type: String, required: true }, label: { type: String, required: true } } },
     cut: { render: story('Cut'), selfClosing: true, attributes: { note: { type: String }, end: { type: Boolean } } },
     // a verdict after results: its paragraph gets the class cs-verdict (a tag rather than {% .cs-verdict %}, which the CMS drops)
+    // an aside: its paragraphs in italic with extra space around them (the author stepping out of the story: a scope
+    // note, a personal aside). A tag rather than {% .cs-aside %}, which the CMS drops
+    aside: { transform: (node, config) => node.transformChildren(config).map((c) => (c?.name === 'p' ? Object.assign(c, { attributes: { ...c.attributes, class: 'cs-aside' } }) : c)) },
     verdict: { transform: (node, config) => node.transformChildren(config).map((c) => (c?.name === 'p' ? Object.assign(c, { attributes: { ...c.attributes, class: 'cs-verdict' } }) : c)) },
     // text kept for review, struck through
     del: { render: 'del' },

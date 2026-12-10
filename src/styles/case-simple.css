@@ -794,3 +794,6 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 /* more than 9 screens: the thumbnails keep their size and the strip scrolls sideways (the page doesn't) */
 .cs-seq--many .cs-seq__thumbs { justify-content: safe center; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
 .cs-seq--many .cs-seq__thumbs button { flex: none; }
+
+/* {% aside %}: the author stepping out of the story (a scope note, a personal aside): italic, with space around it */
+.cs-simple .a-story p.cs-aside { margin-top: 48px; margin-bottom: 48px; font-style: italic; }

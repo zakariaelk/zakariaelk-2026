@@ -114,6 +114,7 @@ const storyBlocks = {
   }),
   options: wrapper({ label: 'Options (cards side by side)', schema: {} }),
   option: wrapper({ label: 'Option card', schema: { title: t('Title') } }),
+  aside: wrapper({ label: 'Aside (italic, with space around it)', schema: {} }),
   verdict: wrapper({ label: 'Verdict (a short conclusion right after results)', schema: {} }),
   tablebox: wrapper({ label: 'Table that can be folded away', schema: { label: t('Toggle label') } }),
   usertable: wrapper({ label: 'User table (who, needs, pains)', schema: { label: t('Label'), photos: t('Photos, comma-separated'), alts: t('Alt text per photo, separated by |') } }),
