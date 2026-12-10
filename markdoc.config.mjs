@@ -81,7 +81,7 @@ export default defineMarkdocConfig({
     problem: { render: story('Problem'), attributes: { n: { type: String, required: true }, title: { type: String, required: true } } },
     // a small grey source line under a list item (review notes item 26): {% sourceline text="…" /%}
     sourceline: { render: story('SourceLine'), selfClosing: true, attributes: { text: { type: String, required: true } } },
-    mark: { render: story('Mark'), selfClosing: true, attributes: { text: { type: String, required: true }, color: { type: String, matches: ['', 'green'] }, block: { type: Boolean } } }, // block: a whole paragraph highlighted
+    mark: { render: story('Mark'), selfClosing: true, attributes: { text: { type: String, required: true }, color: { type: String, matches: ['', 'green'] } } },
     // Simple INSO case: icon + narrative title + paragraph (results: + a source line). Not called "block": that name
     // clashes with the CMS editor's own and stops it opening any case
     iconblock: {
