@@ -12,10 +12,10 @@
 //   says what would have loaded, and <html data-analytics> lists it, so the flow can be checked locally.
 ---
 <section class="ck-bar" aria-labelledby="ck-bar-title" data-ck-bar hidden>
-  <h2 class="ck-title" id="ck-bar-title">Cookies, only if you're okay with it</h2>
-  <p class="ck-text">I use Google Analytics and Microsoft Clarity to see which pages people read and where they get stuck, so I can improve this site. They only run if you accept. No ads, nothing sold. <a href="/privacy/">Privacy</a></p>
+  <h2 class="ck-title" id="ck-bar-title">Cookies, if you want them</h2>
+  <p class="ck-text">They help me understand where I need to improve this website. I use Google Analytics and Microsoft Clarity, and only if you accept. <strong class="ck-strong">No ads, no data business, no fluff.</strong> <a href="/privacy/">Privacy</a></p>
   <div class="ck-actions">
-    <button type="button" class="ck-btn ck-btn--main" data-ck="accept">Accept</button>
+    <button type="button" class="ck-btn" data-ck="accept">Accept</button>
     <button type="button" class="ck-btn" data-ck="decline">Decline</button>
     <button type="button" class="ck-link" data-consent-open>Cookie settings</button>
   </div>
@@ -70,6 +70,7 @@
 
   .ck-title { margin: 0 0 8px; font-size: 18px; line-height: 1.3; font-weight: 500; }
   .ck-text { margin: 0; color: var(--muted); }
+  .ck-strong { font-weight: 500; color: var(--ink); } /* the site stops at 500 */
   .ck-text a, .ck-link { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
   .ck-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: var(--ck-gap); }
   .ck-btn {
