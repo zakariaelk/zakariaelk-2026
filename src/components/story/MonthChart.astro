@@ -10,7 +10,7 @@ import activeUsers from '../../data/chdc-active-users.csv?raw';
 type Set = { csv: string; unit: string; approx: boolean; event?: { month: string; label: string } };
 const SETS: Record<string, Set> = {
   // July 2025 (about 7) is left out: an incomplete month, from when the data was exported
-  'chdc-new-users': { csv: newUsers, unit: 'new users', approx: true, event: { month: '2025-04', label: 'Webinar series launch' } },
+  'chdc-new-users': { csv: newUsers, unit: 'new users', approx: true, event: { month: '2025-04', label: 'Official launch communication' } },
   'chdc-active-users': { csv: activeUsers, unit: 'active users', approx: true, event: { month: '2025-04', label: 'Webinar series launch' } },
 };
 
