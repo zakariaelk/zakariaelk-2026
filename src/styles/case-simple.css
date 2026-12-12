@@ -261,10 +261,7 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 .lbz.has-cap.has-thumbs .lbz__img { max-height: calc(95dvh - 164px); }
 .lbz.is-tall .lbz__cap { margin-top: 16px; }
 /* a video in the view: as large as fits, its caption under it */
-.lbz__vid { display: block; max-width: 95vw; max-height: 95dvh; width: auto; height: auto; background: #000; }
-.lbz__vid[hidden], .lbz__img[hidden] { display: none; }
-.lbz.has-cap .lbz__vid { max-height: calc(95dvh - 72px); }
-.lbz.is-video .lbz__stage { cursor: default; }
+.lbz__img[hidden] { display: none; }
 .lbz.is-tall.has-thumbs .lbz__stage { padding-bottom: 104px; }
 .lbz.is-tall.has-thumbs .cs-zoom { bottom: 96px; }
 /* a long screen: a readable width, scrolled */
