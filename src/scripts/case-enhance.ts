@@ -45,21 +45,22 @@ if (body) {
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const videos = [...body.querySelectorAll<HTMLVideoElement>('video')];
-  videos.forEach((v) => { v.autoplay = false; v.pause(); v.preload = 'none'; });
-  if (reduce) videos.forEach((v) => { v.controls = true; v.preload = 'metadata'; });
+  // the browser's own player (its play/pause and full screen); with reduced motion they don't start on their own
+  videos.forEach((v) => { v.autoplay = false; v.pause(); v.preload = 'none'; v.controls = true; });
+  if (reduce) videos.forEach((v) => { v.preload = 'metadata'; });
   else {
-    // a video the reader paused stays paused
+    // they play while in view; a video the reader paused stays paused, and one in full screen is left alone
+    const auto = new WeakSet<HTMLVideoElement>(); // paused by scrolling away, not by the reader (the pause event comes later)
     const io = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
       const v = target as HTMLVideoElement;
-      if (isIntersecting && !v.dataset.held) v.play().catch(() => {}); else v.pause();
+      if (document.fullscreenElement) return;
+      if (isIntersecting && !v.dataset.held) v.play().catch(() => {});
+      else if (!v.paused) { auto.add(v); v.pause(); }
     }), { threshold: 0.35 });
     videos.forEach((v) => {
       io.observe(v);
-      v.tabIndex = 0;
-      v.title = 'Click to pause or play';
-      const toggle = () => { if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); } else { v.dataset.held = '1'; v.pause(); } };
-      v.addEventListener('click', toggle);
-      v.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      v.addEventListener('pause', () => { if (!auto.delete(v) && !v.ended) v.dataset.held = '1'; });
+      v.addEventListener('play', () => { delete v.dataset.held; });
     });
   }
 }

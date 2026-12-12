@@ -4,7 +4,7 @@
 // its full case is reviewed with everything open.
 // Runs only on pages in that format (.cs-simple on <body>).
 if (document.body.classList.contains('cs-simple')) {
-  void Promise.all([import('./sequence'), import('./lightbox'), import('./video-controls'), import('./reactions')]); // after case-enhance has marked the images
+  void Promise.all([import('./sequence'), import('./lightbox'), import('./reactions')]); // after case-enhance has marked the images
 
   // INSO's titles to compare: serif paragraph titles under a small section label (default), ?titles=sans: label and
   // title on one line in bold sans, ?titles=small: the small sans titles taken off the paragraphs, shown again

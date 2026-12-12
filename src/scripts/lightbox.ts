@@ -6,7 +6,7 @@
 // outside the image (or the button) closes. No animation. From a slideshow it has previous / next arrows (and the arrow
 // keys) and a strip of all its screens at the bottom, which move the slideshow too; a long screen is shown at a readable width and scrolls; numbered badges on an
 // image come along. The visual's caption shows under it, in light text on the dark backdrop. Long pages scrolling in a
-// screen enlarge too. Videos get a full screen button instead, in the same corner: the browser's own full screen, with controls.
+// screen enlarge too. Videos don't: they have the browser's own player, full screen included.
 const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20M7.5 10.5h6M10.5 7.5v6"/></svg>';
 const MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20M7.5 10.5h6"/></svg>';
 
@@ -191,28 +191,3 @@ document.querySelectorAll<HTMLElement>('.a-story :is(.cs-media, .is-media):not(.
 document.querySelectorAll<HTMLElement>('.a-story .cs-seq__stage').forEach((stage) => add(stage, () => stage.querySelector<HTMLImageElement>('.cs-seq__slide:not([hidden]) img')));
 // long pages in a screen: the enlarge button sits on the screen, not in what scrolls
 document.querySelectorAll<HTMLElement>('.a-story .cs-scrollshot .dev__screen').forEach((screen) => { if (screen.querySelector('img')) add(screen, () => screen.querySelector<HTMLImageElement>('[data-scrollshot]:not([hidden]) img')); }); // the version shown
-// videos: a full screen button (a click on the video plays or pauses it), next to its play/pause button; the
-// browser's full screen with its own controls, which go again on the way out (they stay under reduced motion)
-const FULL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll<HTMLVideoElement>('.a-story video').forEach((v) => {
-  const box = v.closest<HTMLElement>('.cs-media') ?? v.parentElement!;
-  if (box.classList.contains('has-zoom')) return;
-  box.classList.add('has-zoom');
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'cs-zoom';
-  btn.setAttribute('aria-label', 'Watch full screen');
-  btn.innerHTML = FULL;
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    v.controls = true;
-    delete v.dataset.held;
-    v.play().catch(() => {});
-    if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
-    else (v as HTMLVideoElement & { webkitEnterFullscreen?: () => void }).webkitEnterFullscreen?.(); // iPhone
-  });
-  v.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) v.controls = calm; });
-  v.addEventListener('webkitendfullscreen', () => (v.controls = calm));
-  box.append(btn);
-});
