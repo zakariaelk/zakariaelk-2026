@@ -35,7 +35,7 @@ const projectSchema = ({ image }: SchemaContext) =>
       team: z.union([z.string(), z.array(z.union([z.string(), z.object({ person: z.string().nullish(), name: z.string().nullish(), role: z.string().nullish(), url: z.string().nullish() })]))]).optional(),
       // the Updated intro of a Current/Updated review (docs/claude-code-notes-chdc.md): shown on the dev server only, with ?compare=1
       updated: z.object({ lede: z.array(z.string()).default([]), team: z.array(z.string()).optional(), deliverables: z.array(z.string()).optional() }).optional(),
-      year: z.string(),
+      year: z.string().default(''), // the CMS leaves an empty year out of the file
       link: z.string().nullish(),
       // the home page (CMS): the featured card's title and reading time, the line in the "Other work" list
       shortTitle: z.string().optional(),
