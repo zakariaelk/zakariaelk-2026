@@ -1,39 +1,65 @@
 ---
 title: INSO Generation 2 Portal
-projectName: Generation 2 Portal
-readTime: 5 min read
-headline: How do you streamline registration built on emails and calls, for applicants and reviewers?
+headline: >-
+  How do you streamline registration built on emails and calls, for applicants
+  and reviewers?
 client: INSO
 org: The International NGO Safety Organisation
+projectName: Generation 2 Portal
+lede: []
 role: Lead designer
-sector: Humanitarian safety, NGOs
-deliverables:
-  - Design system, UI design, Figma prototypes, usability testing, facilitation
 team:
   - person: ramin-daqiq
     role: Lead software engineer (team of three)
   - person: austin-weidler
     role: Department lead
 status: In pilot since October 2026
+deliverables:
+  - Design system, UI design, Figma prototypes, usability testing, facilitation
 cover: ../../assets/projects/inso-generation2-portal/cover-inso-portal.jpg
 coverAlt: >-
-  The new INSO Portal homepage, with five older channels on its left (SMS alerts,
-  Email alerts, Mobile app, CHDC and Partners Portal) joined by lines into one.
-summary: How do you streamline registration built on emails and calls, for applicants and reviewers?
-intro: How do you streamline registration built on emails and calls, for applicants and reviewers?
-year: ''
+  The new INSO Portal homepage, with five older channels on its left (SMS
+  alerts, Email alerts, Mobile app, CHDC and Partners Portal) joined by lines
+  into one.
+coverCrop: ''
+hideCover: false
+readTime: 5 min read
+navLabels: []
+intro: >-
+  How do you streamline registration built on emails and calls, for applicants
+  and reviewers?
+summary: >-
+  How do you streamline registration built on emails and calls, for applicants
+  and reviewers?
+showIntro: true
+sector: Humanitarian safety, NGOs
+featured: false
+tier: case
+layout: classic
+previews: []
+menu: []
+ledeB: []
+updated:
+  lede: []
+  team: []
+  deliverables: []
 ---
+INSO provides safety analysis and incident reporting for NGO workers operating in high-risk environments. This means incident flash alerts, incident database, analysis reports, trainings and a portal to manage access to services.
 
-INSO gives NGOs working in conflict areas what they need to stay safe. This means alerts when something happens nearby, incident data, analysis reports, trainings, roundtables.
+By 2025 all of that lived in 5 separate places: the Partners Portal, the Conflict and Humanitarian Data Centre, email and SMS alerts, the mobile app and the public website.
 
-By 2025 all of that lived in five separate places: the Partners Portal, the Conflict and Humanitarian Data Centre, email and SMS alerts, the mobile app, and the public website. Each with its own account and its own name, and most of the names were acronyms.
+{% figure
+   src="projects/mitigating-risk-with-location-based-alerts/simple/problem-framing/email-sms-alerts.jpg"
+   alt="Two phones in hand: an INSO alert open in an email, and INSO alerts as text messages, with the place names blurred."
+   caption="An INSO alert as it arrives by email and by SMS."
+   frame=""
+   size="wide"
+   related=false /%}
 
-{% figure src="projects/mitigating-risk-with-location-based-alerts/simple/problem-framing/email-sms-alerts.jpg" alt="Two phones in hand: an INSO alert open in an email, and INSO alerts as text messages, with the place names blurred." caption="An INSO alert as it arrives by email and by SMS." /%}
-
-The Generation 2 Portal put them behind one account. I was the lead designer on it.
+The Generation 2 INSO Portal put them behind one account. I was the lead designer on it.
 
 {% aside %}
-I'm not going to walk through how those five came together here. This is about one piece of it, {% mark text="registration" /%}, which changed the most and taught me the most.
+I'm not going to walk through how those five came together here. This is about one piece of it, {% mark text="registration" color="" /%}, which changed the most and taught me the most.
 {% /aside %}
 
 ## So what was wrong with the registration process?
@@ -43,14 +69,32 @@ Registering with INSO happened over email and over the phone. You found a countr
 It also meant the country offices carried registration on top of the work they were actually there to do. And when it was over, there wasn't much left behind that anyone could go back to.
 
 {% labeltable %}
-| What | Who it affected | Impact on INSO |
-|---|---|---|
-| To apply you emailed or rang a country office. Alternatively you could apply through a page available a few clicks down the official website. | NGOs that had never registered with INSO | INSO hears from the organisations that already know where to look. The ones furthest from it are the least likely to find their way in. |
-| An application that arrived by email or over the phone stayed in the thread or the call it came in on. There was no central log. | Applicants · country office and HQ staff | Without a log there is nothing to read back: how many organisations applied in a country, how that moves over a year, whether what is happening on the ground shows up in the numbers. The applications that are turned down carry as much of that as the ones that go through. |
-| Apply by email or by phone and nothing checked eligibility until a person read it and ran the background check. | Applicants · the staff reviewing | Time on both sides, and no clarity early on. An organisation can be well into the conversation before anyone can tell it whether it qualifies, or why not. |
+{% table %}
+- What
+- Who it affected
+- Impact on INSO
+---
+- To apply you emailed or rang a country office. Alternatively you could apply through a page available a few clicks down the official website.
+- NGOs that had never registered with INSO
+- INSO hears from the organisations that already know where to look. The ones furthest from it are the least likely to find their way in.
+---
+- An application that arrived by email or over the phone stayed in the thread or the call it came in on. There was no central log.
+- Applicants · country office and HQ staff
+- Without a log there is nothing to read back: how many organisations applied in a country, how that moves over a year, whether what is happening on the ground shows up in the numbers. The applications that are turned down carry as much of that as the ones that go through.
+---
+- Apply by email or by phone and nothing checked eligibility until a person read it and ran the background check.
+- Applicants · the staff reviewing
+- Time on both sides, and no clarity early on. An organisation can be well into the conversation before anyone can tell it whether it qualifies, or why not.
+{% /table %}
 {% /labeltable %}
 
-{% figure src="projects/inso-generation2-portal/working-session-sketch.jpg" alt="A black and white line drawing of a working session: three people seen from behind at a round table with sticky notes on it, two writing and one reading a note, and two empty chairs on the far side. At the wall of notes, one person puts up a new note while another stands in profile, arms folded, watching her." caption="An AI-generated illustration of the working sessions. Photos of staff weren’t published, for privacy reasons." /%}
+{% figure
+   src="projects/inso-generation2-portal/working-session-sketch.jpg"
+   alt="A black and white line drawing of a working session: three people seen from behind at a round table with sticky notes on it, two writing and one reading a note, and two empty chairs on the far side. At the wall of notes, one person puts up a new note while another stands in profile, arms folded, watching her."
+   caption="An AI-generated illustration of the working sessions. Photos of staff weren’t published, for privacy reasons."
+   frame=""
+   size="wide"
+   related=false /%}
 
 The problems above, the options we weighed and the solutions we landed on came out of working sessions with groups across INSO: country office staff, information managers, headquarters. Country office staff stood in for partners in those sessions. They're the ones dealing with registrations and partner questions every day.
 
@@ -60,7 +104,13 @@ The application is one route with one link. The same link works whether an organ
 
 A register call to action on the NGOsafety homepage is still to come. Today the hero only offers "Discover who we are".
 
-{% figure src="projects/inso-generation2-portal/official-website-apply.jpg" alt="The Pre-screening form on INSO's official website: four yes-or-no questions on NGO registration, humanitarian operations and the INSO Code of Conduct, then a country office drop-down, fields for name, email, organisation and job title, a sum to solve and an Apply to register button." caption="Pre-screening on the official website, as it stands today." /%}
+{% figure
+   src="projects/inso-generation2-portal/official-website-apply.jpg"
+   alt="The Pre-screening form on INSO's official website: four yes-or-no questions on NGO registration, humanitarian operations and the INSO Code of Conduct, then a country office drop-down, fields for name, email, organisation and job title, a sum to solve and an Apply to register button."
+   caption="Pre-screening on the official website, as it stands today."
+   frame=""
+   size="wide"
+   related=false /%}
 
 ## Eligibility sat apart from applying
 
@@ -68,15 +118,28 @@ Pre-screening moved inside the application, right at the front. It asks whether 
 
 The last one ends there with the reason on screen, rather than after an exchange. Everything past it goes to the real screening: documents, an identity check at headquarters, and the country director with the last say.
 
-{% sequence images="projects/inso-generation2-portal/reg-01-start.jpg, projects/inso-generation2-portal/reg-02-select-prog.jpg, projects/inso-generation2-portal/reg-03-select-prog-selected.jpg, projects/inso-generation2-portal/reg-04-select-area-progtype.jpg, projects/inso-generation2-portal/reg-05-status.jpg, divider: Determine registration status, divider: Registered, projects/inso-generation2-portal/reg-06-organisation-details.jpg, projects/inso-generation2-portal/reg-07-staff.jpg, projects/inso-generation2-portal/reg-08-staff-filled.jpg, projects/inso-generation2-portal/reg-09-certif-upload-loading.jpg, projects/inso-generation2-portal/reg-10-certif-upload-done.jpg, projects/inso-generation2-portal/reg-11-cover-letter.jpg, projects/inso-generation2-portal/reg-12-code-of-conduct-checked.jpg, projects/inso-generation2-portal/reg-13-review.jpg, projects/inso-generation2-portal/reg-14-submitted.jpg, divider: In the process of registering, projects/inso-generation2-portal/reg-15-organisation-not-found.jpg, projects/inso-generation2-portal/reg-16-additional-upload-select.jpg, divider: Not registered, projects/inso-generation2-portal/reg-17-not-registered-end.jpg" alts="Partner registration for INSO services, step 1 of 9, Your function: whether you are the country representative of your organisation, yes or no, and your current function, pre-filled as Country director. | Step 3, Select a programme: a world map with the 16 INSO programme countries in dark blue and a drop-down to choose one. | The same map with Mali chosen in the drop-down, the INSO locations in dark blue and the countries where the organisation is already registered in a paler shade. | Step 4, Areas & UN clusters: a map of Mali with three areas selected, Kidal, Tombouctou and Koulikoro, and a list of UN clusters with Emergency Telecommunications, Nutrition and Protection ticked. | Step 6, Registration status: the submission date of the registration to local authorities, the current status, a field for any other information and an area to upload support documents. | Step 2, Your organisation, pre-screening 1 of 2: whether the organisation is registered as an NGO in its home country, whether it works in the country it applies for, and three options: registered, in the process of registering, or not yet started. | Step 8, Your staff: how many national and international staff the organisation has in Mali, with two empty fields. | The same step filled in: 280 national staff and 12 international staff. | Step 6, Registration certificate: a request to upload the local registration certificate and any supporting documents, with an upload in progress. | Three documents uploaded and ticked, a registration document, an annual report and a financial statement, with a calendar open to enter the registration document's expiry date. | Step 7, Cover letter: a pre-written letter from a sample organisation, Gera for Aid, asking INSO Mali for registration, in an editor, signed Albert Cuelho, with a box to agree with its contents. | Step 5, Code of conduct: the end of the INSO Code of Conduct, on breaches, sanctions and confidentiality, in a scrolling box, with the box to comply with it ticked. | Step 9, Review & submit: every answer listed on one screen, from the function and the organisation's name to its staff numbers, with a box confirming it is not to be shared and a Submit button. | A confirmation screen: Almost done! Check your inbox. The request has been received, a copy sent by email, and the staff will follow up. | Your organisation, 2 of 2: a search for the organisation that finds nothing, a note saying it is not listed, and a box to tick to register it. | Registration certificate: the request for the local registration certificate and supporting documents, with an empty area to drop files. | An end screen with a warning icon: the organisation needs to be registered, or at least in the process of registering, as an NGO in the country it applies for, and is welcome to apply once it is, with a Return to Homepage button." landscape=true thumbs=true still=true /%}
+{% sequence
+   images="projects/inso-generation2-portal/reg-01-start.jpg, projects/inso-generation2-portal/reg-02-select-prog.jpg, projects/inso-generation2-portal/reg-03-select-prog-selected.jpg, projects/inso-generation2-portal/reg-04-select-area-progtype.jpg, projects/inso-generation2-portal/reg-05-status.jpg, divider: Determine registration status, divider: Registered, projects/inso-generation2-portal/reg-06-organisation-details.jpg, projects/inso-generation2-portal/reg-07-staff.jpg, projects/inso-generation2-portal/reg-08-staff-filled.jpg, projects/inso-generation2-portal/reg-09-certif-upload-loading.jpg, projects/inso-generation2-portal/reg-10-certif-upload-done.jpg, projects/inso-generation2-portal/reg-11-cover-letter.jpg, projects/inso-generation2-portal/reg-12-code-of-conduct-checked.jpg, projects/inso-generation2-portal/reg-13-review.jpg, projects/inso-generation2-portal/reg-14-submitted.jpg, divider: In the process of registering, projects/inso-generation2-portal/reg-15-organisation-not-found.jpg, projects/inso-generation2-portal/reg-16-additional-upload-select.jpg, divider: Not registered, projects/inso-generation2-portal/reg-17-not-registered-end.jpg"
+   alts="Partner registration for INSO services, step 1 of 9, Your function: whether you are the country representative of your organisation, yes or no, and your current function, pre-filled as Country director. | Step 3, Select a programme: a world map with the 16 INSO programme countries in dark blue and a drop-down to choose one. | The same map with Mali chosen in the drop-down, the INSO locations in dark blue and the countries where the organisation is already registered in a paler shade. | Step 4, Areas & UN clusters: a map of Mali with three areas selected, Kidal, Tombouctou and Koulikoro, and a list of UN clusters with Emergency Telecommunications, Nutrition and Protection ticked. | Step 6, Registration status: the submission date of the registration to local authorities, the current status, a field for any other information and an area to upload support documents. | Step 2, Your organisation, pre-screening 1 of 2: whether the organisation is registered as an NGO in its home country, whether it works in the country it applies for, and three options: registered, in the process of registering, or not yet started. | Step 8, Your staff: how many national and international staff the organisation has in Mali, with two empty fields. | The same step filled in: 280 national staff and 12 international staff. | Step 6, Registration certificate: a request to upload the local registration certificate and any supporting documents, with an upload in progress. | Three documents uploaded and ticked, a registration document, an annual report and a financial statement, with a calendar open to enter the registration document's expiry date. | Step 7, Cover letter: a pre-written letter from a sample organisation, Gera for Aid, asking INSO Mali for registration, in an editor, signed Albert Cuelho, with a box to agree with its contents. | Step 5, Code of conduct: the end of the INSO Code of Conduct, on breaches, sanctions and confidentiality, in a scrolling box, with the box to comply with it ticked. | Step 9, Review & submit: every answer listed on one screen, from the function and the organisation's name to its staff numbers, with a box confirming it is not to be shared and a Submit button. | A confirmation screen: Almost done! Check your inbox. The request has been received, a copy sent by email, and the staff will follow up. | Your organisation, 2 of 2: a search for the organisation that finds nothing, a note saying it is not listed, and a box to tick to register it. | Registration certificate: the request for the local registration certificate and supporting documents, with an empty area to drop files. | An end screen with a warning icon: the organisation needs to be registered, or at least in the process of registering, as an NGO in the country it applies for, and is welcome to apply once it is, with a Return to Homepage button."
+   frame=""
+   thumbs=true
+   landscape=true
+   still=true /%}
 
 ## Nothing to read back
 
 Every application is a record now, whether it is accepted or not. It sits in the system rather than in one person's mailbox, more than one person can see it, and the ones that are turned down stay countable alongside the ones that go through.
 
-{% sequence images="projects/inso-generation2-portal/review-1-co-initial.jpg, projects/inso-generation2-portal/review-2-hq-identity.jpg, projects/inso-generation2-portal/review-3-co-final.jpg, projects/inso-generation2-portal/review-4-im-double-check.jpg, projects/inso-generation2-portal/review-5-disapprove-note.jpg" alts="The portal's review screen at step 1 of 3, INSO CO initial review: a sample organisation's answers, documents and staff numbers listed, a note field for HQ, and Disapprove and Approve & submit to HQ buttons. | Step 2 of 3, INSO HQ identity check: the same answers and documents, with buttons to mark the organisation eligible, not eligible, or not enough data to advise. | Step 3 of 3, INSO CO final review & evaluation: the same details, with buttons to approve and create the profile, disapprove, or ask the information management team to check further. | The final review with a field to ask an information manager to double-check the details, a sample note in it, and a Submit button. | The final review with a reason for disapproval filled in: the registration document has expired and the organisation can apply again with a valid one." captions="Country office, first review | Headquarters, identity check | Country office, final decision | Asking an information manager to double-check | Recording a reason when an application is turned down" landscape=true thumbs=true still=true /%}
+{% sequence
+   images="projects/inso-generation2-portal/review-1-co-initial.jpg, projects/inso-generation2-portal/review-2-hq-identity.jpg, projects/inso-generation2-portal/review-3-co-final.jpg, projects/inso-generation2-portal/review-4-im-double-check.jpg, projects/inso-generation2-portal/review-5-disapprove-note.jpg"
+   alts="The portal's review screen at step 1 of 3, INSO CO initial review: a sample organisation's answers, documents and staff numbers listed, a note field for HQ, and Disapprove and Approve & submit to HQ buttons. | Step 2 of 3, INSO HQ identity check: the same answers and documents, with buttons to mark the organisation eligible, not eligible, or not enough data to advise. | Step 3 of 3, INSO CO final review & evaluation: the same details, with buttons to approve and create the profile, disapprove, or ask the information management team to check further. | The final review with a field to ask an information manager to double-check the details, a sample note in it, and a Submit button. | The final review with a reason for disapproval filled in: the registration document has expired and the organisation can apply again with a valid one."
+   captions="Country office, first review | Headquarters, identity check | Country office, final decision | Asking an information manager to double-check | Recording a reason when an application is turned down"
+   frame=""
+   thumbs=true
+   landscape=true
+   still=true /%}
 
-{% iconblock result=true plain=true %}
+{% iconblock icon="" result=true plain=true note=false %}
 **Tested with 48 INSO staff across sixteen countries**, standing in for partners: country directors, deputy directors, information managers, regional directors, safety advisors. Six scenarios.
 
 Registering a new organisation and an existing partner adding a country scored **8.0** and **8.9** out of 10 for ease, with **93 to 95 per cent** of participants completing them. Four shorter scenarios came in between **8.7** and **9.4**.
@@ -98,7 +161,14 @@ The portal went into pilot in October 2026. The public basic account was held ba
 
 Registration is one part of the portal. Here is what the rest of it looks like.
 
-{% sequence images="projects/inso-generation2-portal/01-homepage.jpg, projects/inso-generation2-portal/02-dashboard.jpg, projects/inso-generation2-portal/03-alerts-feed.jpg, projects/inso-generation2-portal/04-alert.jpg, projects/inso-generation2-portal/05-reports.jpg, projects/inso-generation2-portal/06-events.jpg, projects/inso-generation2-portal/07-my-organisation.jpg, projects/inso-generation2-portal/08-request-a-service.jpg, projects/inso-generation2-portal/09-help-centre.jpg" alts="The portal homepage for Ukraine: an alerts feed of recent incidents on the left, an incidents summary with counts of staff killed, injured and abducted and a monthly bar chart on the right, then cards for reports, upcoming events and the latest news from INSO. | The portal dashboard: counts of unique partners by type, a horizontal bar chart of NGOs by sector, from protection and education down to emergency telecommunications, and a partner summary table by organisation type. | The alerts feed: a list of recent alerts, each with its region, distance and time, in English and Ukrainian, beside a map of Dnipro marked with warning icons where incidents were reported. | One alert opened beside the map: its title, date and time, then full location, incident type, latest update, latest advice and the initial report. | The reports page: a grid of report cards, monthly, quarterly and special, with filters for category, platform and language, a search box, a list of saved reports and an archive by year and month. | The events page: a list of meetings, trainings and workshops, each with date, place and an Attend event button, one marked as attending, beside the next event with Add to calendar and an upcoming events list by month. | The organisation page: a member's subscription profile and the organisation's details, then subscription settings with tabs for alerts, incident data, reports, events and the weekly digest, switches for email, SMS and mobile app, and a region picker with a map. | The Request a service form: a message field, an area to attach up to five files and a Submit button. | The INSO Support form: drop-downs to choose an INSO programme and the area of support, a message field, attachments and a Send request button." captions="The homepage. Alerts, incident figures, reports and events in one view. | The dashboard, with incident data that used to live on a separate site. | The alerts feed, in place of an inbox. | A single alert. | Reports, filtered and saved in the portal instead of sent by email. | Events, with registration in one click. | An organisation's own page: team, subscription and what reaches them. | A form for services that aren't on the shelf. | The help centre." landscape=true thumbs=true still=true /%}
+{% sequence
+   images="projects/inso-generation2-portal/01-homepage.jpg, projects/inso-generation2-portal/02-dashboard.jpg, projects/inso-generation2-portal/03-alerts-feed.jpg, projects/inso-generation2-portal/04-alert.jpg, projects/inso-generation2-portal/05-reports.jpg, projects/inso-generation2-portal/06-events.jpg, projects/inso-generation2-portal/07-my-organisation.jpg, projects/inso-generation2-portal/08-request-a-service.jpg, projects/inso-generation2-portal/09-help-centre.jpg"
+   alts="The portal homepage for Ukraine: an alerts feed of recent incidents on the left, an incidents summary with counts of staff killed, injured and abducted and a monthly bar chart on the right, then cards for reports, upcoming events and the latest news from INSO. | The portal dashboard: counts of unique partners by type, a horizontal bar chart of NGOs by sector, from protection and education down to emergency telecommunications, and a partner summary table by organisation type. | The alerts feed: a list of recent alerts, each with its region, distance and time, in English and Ukrainian, beside a map of Dnipro marked with warning icons where incidents were reported. | One alert opened beside the map: its title, date and time, then full location, incident type, latest update, latest advice and the initial report. | The reports page: a grid of report cards, monthly, quarterly and special, with filters for category, platform and language, a search box, a list of saved reports and an archive by year and month. | The events page: a list of meetings, trainings and workshops, each with date, place and an Attend event button, one marked as attending, beside the next event with Add to calendar and an upcoming events list by month. | The organisation page: a member's subscription profile and the organisation's details, then subscription settings with tabs for alerts, incident data, reports, events and the weekly digest, switches for email, SMS and mobile app, and a region picker with a map. | The Request a service form: a message field, an area to attach up to five files and a Submit button. | The INSO Support form: drop-downs to choose an INSO programme and the area of support, a message field, attachments and a Send request button."
+   captions="The homepage. Alerts, incident figures, reports and events in one view. | The dashboard, with incident data that used to live on a separate site. | The alerts feed, in place of an inbox. | A single alert. | Reports, filtered and saved in the portal instead of sent by email. | Events, with registration in one click. | An organisation's own page: team, subscription and what reaches them. | A form for services that aren't on the shelf. | The help centre."
+   frame=""
+   thumbs=true
+   landscape=true
+   still=true /%}
 
 {% note title="Still being written" %}
 A full release is expected, and I'd rather not publish the whole case study before the portal is properly out. The longer story is written and waiting: the rest of what changed, what else testing moved, and the design system behind it.
