@@ -48,7 +48,7 @@ document.querySelectorAll<HTMLElement>('[data-seq]').forEach((fig) => {
   };
   const tick = () => {
     clearTimeout(timer);
-    if (playing && visible) timer = window.setTimeout(() => { show(i + 1); tick(); }, i === n - 1 ? HOLD * 1.6 : HOLD);
+    if (playing && visible) timer = window.setTimeout(() => { show(i + 1); if (fig.dataset.once !== undefined && i === n - 1) setPlaying(false); else tick(); }, i === n - 1 ? HOLD * 1.6 : HOLD); // once: stops on the last screen
   };
   const setPlaying = (on: boolean) => {
     playing = on;

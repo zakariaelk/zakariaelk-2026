@@ -6,7 +6,7 @@
 // images: paths in src/assets, comma-separated; alts: one per screen, separated by |;
 // frame: a BEFORE / AFTER / both (compare) tag; landscape: wide slides (default: phone screens);
 // captions: one per screen, separated by | (the caption follows the screen shown), instead of one caption.
-// still: it doesn't step on by itself (no pause button); the reader moves it.
+// still: it doesn't step on by itself (no pause button); the reader moves it. once: it steps through once and stays on the last screen.
 // thumbs: a strip of all the screens under the controls, the one shown marked (the enlarged view always has one,
 // from each screen's data-thumb); a "divider: Label" entry in images is a slide of text (no image, no alt or caption
 // of its own: alts and captions follow the images only), a heading between the parts of a flow; fulls: for each screen, another image
@@ -14,8 +14,8 @@
 import { getImage } from 'astro:assets';
 import { assetImage } from '../../lib/media';
 
-interface Props { thumbs?: boolean; fulls?: string; images: string; alts?: string; caption?: string; captions?: string; frame?: '' | 'before' | 'after' | 'compare'; landscape?: boolean; still?: boolean }
-const { images, alts = '', captions, frame = '', landscape = false, thumbs = false, fulls, still = false } = Astro.props;
+interface Props { thumbs?: boolean; fulls?: string; images: string; alts?: string; caption?: string; captions?: string; frame?: '' | 'before' | 'after' | 'compare'; landscape?: boolean; still?: boolean; once?: boolean }
+const { images, alts = '', captions, frame = '', landscape = false, thumbs = false, fulls, still = false, once = false } = Astro.props;
 const fullList = fulls?.split(',').map((s) => s.trim());
 const capList = captions?.split('|').map((s) => s.trim());
 const caption = capList?.[0] ?? Astro.props.caption;
@@ -40,7 +40,7 @@ const capParts = caption?.split(/(==.+?==|\*\*.+?\*\*)/) ?? [];
 const capPart = (t: string) => t.slice(2, -2);
 const capPlain = caption?.replace(/==(.+?)==|\*\*(.+?)\*\*/g, '$1$2');
 ---
-<figure class:list={['cs-seq', landscape && 'cs-seq--landscape', n > 9 && 'cs-seq--many', frame && `cs-frame--${frame}`]} data-seq data-still={still ? '' : undefined} data-orient={landscape ? 'landscape' : 'portrait'} aria-roledescription="carousel" aria-label={capPlain ?? 'Screens'}>
+<figure class:list={['cs-seq', landscape && 'cs-seq--landscape', n > 9 && 'cs-seq--many', frame && `cs-frame--${frame}`]} data-seq data-still={still ? '' : undefined} data-once={once ? '' : undefined} data-orient={landscape ? 'landscape' : 'portrait'} aria-roledescription="carousel" aria-label={capPlain ?? 'Screens'}>
   <div class="cs-seq__stage" tabindex="0" aria-label={`${capPlain ?? 'Screens'}: use the arrow keys to move between screens`}>
     {frame === 'compare' ? <p class="cs-frame__labels" aria-hidden="true"><span>Before</span><span>After</span></p> : frame && <p class="cs-frame__label" aria-hidden="true">{frame === 'before' ? 'Before' : 'After'}</p>}
     {screens.map((s, i) => (

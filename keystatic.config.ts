@@ -95,6 +95,7 @@ const storyBlocks = {
       thumbs: yes('Show thumbnails'),
       landscape: yes('Landscape screens'),
       still: yes('No autoplay (the reader steps through)'),
+      once: yes('Autoplay stops on the last screen (no loop)'),
     },
   }),
   reactions: block({ label: 'Character reacting to old screens', schema: { set: t('Slides set in src/lib/reactions.ts') } }),
