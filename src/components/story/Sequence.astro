@@ -28,7 +28,7 @@ const shots = await Promise.all(paths.map(async (p, i) => {
   if (!src) throw new Error(`Sequence: image not found in src/assets: ${p}`);
   const bigSrc = fullList?.[i] ? assetImage(fullList[i]) : src;
   if (!bigSrc) throw new Error(`Sequence: image not found in src/assets: ${fullList?.[i]}`);
-  const [view, full, thumb] = await Promise.all([getImage({ src, width: Math.min(src.width, landscape ? 1400 : 720), format: 'webp' }), getImage({ src: bigSrc, width: Math.min(bigSrc.width, 1600), format: 'webp' }), paths.length > 1 ? getImage({ src, width: 160, format: 'webp' }) : undefined]);
+  const [view, full, thumb] = await Promise.all([getImage({ src, width: Math.min(src.width, landscape ? 1400 : 720), format: 'webp' }), getImage({ src: bigSrc, width: Math.min(bigSrc.width, 7000), format: 'webp' }) /* the enlarged view: the file's own size, so a big board can be zoomed into (only loaded on opening) */, paths.length > 1 ? getImage({ src, width: 160, format: 'webp' }) : undefined]);
   return { view: view.src, full: full.src, thumb: thumb?.src, w: src.width, h: src.height, alt: altList[i] ?? '', label: undefined as string | undefined };
 }));
 let k = 0;
