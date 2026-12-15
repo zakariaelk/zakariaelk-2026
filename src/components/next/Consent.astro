@@ -1,11 +1,11 @@
 ---
 // Cookie consent and analytics, in one place (docs/cookie-consent-banners.md, docs/prompt-cookie-consent-build.md).
-// Included once from layouts/Next.astro on the live pages. Nothing loads before the visitor chooses:
-// - Banner 1, the first visit: "Accept all", or "Manage preferences" (opens Banner 2); Decline is a link in the text. It waits until the visitor
+// Included once from layouts/Next.astro on the live pages. Google Analytics always runs; Clarity waits for a choice:
+// - Banner 1, the first visit: "Accept all", or "Manage preferences" (opens Banner 2). It waits until the visitor
 //   is reading (see whenReading below).
-// - Banner 2, the settings panel (a <dialog>): one switch per tool. Any [data-consent-open] button reopens it
+// - Banner 2, the settings panel (a <dialog>): Analytics shown as always on, a switch for Session insights (on by default). Any [data-consent-open] button reopens it
 //   (the footer's "Cookie settings").
-// - Google Analytics 4 loads only with Analytics on, under Consent Mode v2 (all denied by default, then only
+// - Google Analytics 4 loads on every page, under Consent Mode v2 (all denied by default, then only
 //   analytics_storage granted). Microsoft Clarity loads only with Session insights on (consentv2, ads denied).
 // - Turning a tool off later sends "denied", removes its cookies (_ga*, _clck, _clsk) and reloads the page.
 // - The choice is kept in localStorage (ze-consent). On the dev server nothing is ever loaded: the console
@@ -13,7 +13,7 @@
 ---
 <section class="ck-bar" aria-labelledby="ck-bar-title" data-ck-bar hidden>
   <h2 class="ck-title" id="ck-bar-title">Cookies, if you want them</h2>
-  <p class="ck-text">They help me understand where I need to improve this website. I use Google Analytics and Microsoft Clarity, and only if you accept. <strong class="ck-strong">No ads, no data business, no fluff.</strong> <button type="button" class="ck-link" data-ck="decline">Decline</button> · <a href="/privacy/">Privacy</a></p>
+  <p class="ck-text">They help me understand where I need to improve this website. I use Google Analytics, and Microsoft Clarity if you accept. <strong class="ck-strong">No ads, no data business, no fluff.</strong> <a href="/privacy/">Privacy</a></p>
   <div class="ck-actions">
     <button type="button" class="ck-btn ck-btn--main" data-ck="accept">Accept all</button>
     <button type="button" class="ck-btn" data-consent-open>Manage preferences</button>
@@ -25,20 +25,13 @@
   <p class="ck-text">Choose what you're happy with. You can change this any time from the footer. <a href="/privacy/">Privacy</a></p>
   <ul class="ck-list">
     <li class="ck-item">
-      <div class="ck-item__head"><span class="ck-item__name">Essential</span><span class="ck-item__always">Always on</span></div>
-      <p class="ck-item__desc">This site works without cookies, so there's nothing to switch off here.</p>
-    </li>
-    <li class="ck-item">
-      <div class="ck-item__head">
-        <label class="ck-item__name" for="ck-analytics">Analytics (Google Analytics)</label>
-        <input class="ck-switch" type="checkbox" role="switch" id="ck-analytics" aria-describedby="ck-analytics-desc" data-ck-tool="analytics" />
-      </div>
-      <p class="ck-item__desc" id="ck-analytics-desc">Counts visits and shows which pages get read and how people find the site.</p>
+      <div class="ck-item__head"><span class="ck-item__name">Analytics (Google Analytics)</span><span class="ck-item__always">Always on</span></div>
+      <p class="ck-item__desc">Counts visits and which pages get read, so I can make sure the website runs properly.</p>
     </li>
     <li class="ck-item">
       <div class="ck-item__head">
         <label class="ck-item__name" for="ck-insights">Session insights (Microsoft Clarity)</label>
-        <input class="ck-switch" type="checkbox" role="switch" id="ck-insights" aria-describedby="ck-insights-desc" data-ck-tool="insights" />
+        <input class="ck-switch" type="checkbox" role="switch" id="ck-insights" aria-describedby="ck-insights-desc" data-ck-tool="insights" checked />
       </div>
       <p class="ck-item__desc" id="ck-insights-desc">Shows heatmaps and anonymised replays of clicks and scrolling, so I can spot confusing parts. What you type is never recorded.</p>
     </li>
@@ -79,7 +72,6 @@
   .ck-btn:hover { background: var(--line); }
   .ck-btn--main:hover { background: var(--ink); opacity: 0.88; }
   .ck-link { min-height: 44px; padding: 0 4px; border: 0; background: none; font: inherit; cursor: pointer; }
-  .ck-text .ck-link { min-height: 0; padding: 0; color: inherit; } /* Decline, inline in the text */
   .ck-bar :focus-visible, .ck-panel :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
   .ck-list { margin: var(--ck-gap) 0 0; padding: 0; list-style: none; }
@@ -193,7 +185,7 @@
 
   const openPanel = (from: HTMLElement) => {
     opener = from;
-    const c = read() ?? { analytics: false, insights: false };
+    const c = read() ?? { analytics: true, insights: true }; // Session insights starts on
     switches.forEach((s) => { s.checked = c[s.dataset.ckTool as keyof Choice]; });
     panel.showModal(); // moves focus into the panel; Escape closes it
   };
@@ -208,13 +200,12 @@
     if (t.matches('[data-consent-open]')) { e.preventDefault(); openPanel(t); return; }
     const action = t.dataset.ck;
     if (action === 'accept') choose({ analytics: true, insights: true });
-    else if (action === 'decline') choose({ analytics: false, insights: false });
-    else if (action === 'save') choose({ analytics: switches[0].checked, insights: switches[1].checked });
+    else if (action === 'save') choose({ analytics: true, insights: switches[0].checked });
   });
 
   // First visit: the banner waits until the visitor is reading. On the home page, once the second featured case
   // reaches the middle of the screen; on a case page, after a quarter of the page (at once if it's too short to
-  // scroll that far); on other pages, at once. Nothing loads before a choice either way.
+  // scroll that far); on other pages, at once. Clarity loads only after a choice.
   const showBar = () => { bar.hidden = false; };
   const whenReading = () => {
     const second = document.querySelectorAll('.is-home .a-feat')[1];
@@ -234,6 +225,8 @@
     if (!read25()) addEventListener('scroll', read25, { passive: true });
   };
 
+  // Google Analytics runs on every page, whatever the choice; Session insights only once it's chosen
+  startAnalytics();
   const saved = read();
   if (saved) apply(saved);
   else whenReading();
