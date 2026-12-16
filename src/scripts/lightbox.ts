@@ -189,5 +189,7 @@ const add = (box: HTMLElement, current: () => HTMLImageElement | null) => {
 };
 document.querySelectorAll<HTMLElement>('.a-story :is(.cs-media, .is-media):not(.carousel-stage *)').forEach((box) => { const img = box.querySelector('img'); if (img) add(box, () => img); }); // figures, and the other cases' markdown images
 document.querySelectorAll<HTMLElement>('.a-story .cs-seq__stage').forEach((stage) => add(stage, () => stage.querySelector<HTMLImageElement>('.cs-seq__slide:not([hidden]) img')));
+// the older fade carousel (CHDC): the image shown
+document.querySelectorAll<HTMLElement>('.a-story .carousel-stage').forEach((stage) => add(stage, () => stage.querySelector<HTMLImageElement>('img.is-active') ?? stage.querySelector('img')));
 // long pages in a screen: the enlarge button sits on the screen, not in what scrolls
 document.querySelectorAll<HTMLElement>('.a-story .cs-scrollshot .dev__screen').forEach((screen) => { if (screen.querySelector('img')) add(screen, () => screen.querySelector<HTMLImageElement>('[data-scrollshot]:not([hidden]) img')); }); // the version shown
