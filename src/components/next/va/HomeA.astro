@@ -18,7 +18,7 @@ import ProjectTeaser from '../../video/ProjectTeaser.astro';
 import ContactA from './ContactA.astro';
 import IntroA from './IntroA.astro';
 import { blob, cutMask, tabCut, unevenRect } from '../../../lib/papercut';
-import { workList, caseHref, home } from '../../../lib/versions';
+import { workList, caseHref, home, CASE } from '../../../lib/versions';
 import '../../../styles/next-a.css';
 import '../../../styles/next-a-looks.css';
 import '../../../styles/media-a.css';
@@ -28,7 +28,7 @@ type Featured = 'split' | 'client' | 'screen-1' | 'screen-2' | 'screen-3';
 // intro: the opening animation (the home page only, not the tests)
 // base: where the links stay; caseBase: where the INSO case lives (defaults to base); look: a colour or type variation (/tests/orange-theme/, /tests/serif-option/)
 // hero 'v1': the earlier one-sentence intro ("I'm Zakaria El Khachia, a product designer…"), three lines on desktop (/v1/)
-// leadVideo / leadPoster: the first featured case shows this teaser (components/video/ProjectTeaser.astro),
+// leadVideo / leadPoster: the alerts case (CASE) shows this teaser, wherever it sits in the featured list (components/video/ProjectTeaser.astro),
 // with a "Full video" button that opens the case and plays the full video there (the site home)
 interface Props { leadVideo?: string; leadPoster?: string; hero?: 'v1'; featured?: Featured; highlight?: 'blue' | 'peach' | false; title?: string; intro?: boolean; button?: boolean; base?: string; caseBase?: string; look?: 'orange' | 'dmsans' | 'blue' | 'brown' }
 const { leadVideo, leadPoster, hero, featured: layout = 'split', highlight = 'blue', title = home.title, intro = false, button = true, base = '/next/a/', caseBase, look } = Astro.props;
@@ -85,8 +85,8 @@ const mark = highlight ? ['a-mark', highlight === 'peach' && 'a-mark--peach'] : 
               </a>
             </article>
           ) : (
-            i === 0 && leadVideo ? (
-              <article class="a-feat a-feat--lead a-feat--player">
+            p.id === CASE && leadVideo ? (
+              <article class:list={['a-feat', i === 0 && 'a-feat--lead', 'a-feat--player']}>
                 <div class="a-feat__link">
                   {layout === 'client' && <p class="a-feat__client">{orgOf(p)}</p>}
                   <h3 class="a-feat__title"><a href={caseHref(caseRoot, p.id)}>{titleOf(p)}</a>{READ_TIME[p.id] && <span class="a-feat__tag">{READ_TIME[p.id]}</span>}</h3>
