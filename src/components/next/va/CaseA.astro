@@ -31,7 +31,7 @@ import '../../../styles/case-simple.css'; // scoped to .cs-simple, so the classi
 // (remove with the older pages)
 // fullVideo: the case's full video as its cover (components/video/CaseStudyVideo.astro, #full-video)
 // lengths: a Full / Short switch under the title, linking a case's full and short versions (CHDC, dev server for now)
-interface Props { lengths?: { full: string; short: string; current: 'full' | 'short' }; project: CollectionEntry<'projects' | 'lab'>; next: CollectionEntry<'projects'>; base?: string; look?: 'orange' | 'dmsans' | 'blue' | 'brown'; format?: 'simple' | 'classic'; compare?: 'full' | 'short' | 'simple'; fullVideo?: { src: string; poster: string; length?: string; caption?: string }; canonical?: string; shortVersion?: string; reviewNote?: string; contents?: boolean }
+interface Props { lengths?: { full: string; short: string; current: 'full' | 'short' }; project: CollectionEntry<'projects' | 'lab'>; next: CollectionEntry<'projects'>; base?: string; look?: 'orange' | 'dmsans' | 'blue' | 'brown'; format?: 'simple' | 'classic'; compare?: 'full' | 'short' | 'simple'; fullVideo?: { src: string; poster: string; length?: string; caption?: string; note?: string }; canonical?: string; shortVersion?: string; reviewNote?: string; contents?: boolean }
 const { lengths, project, next, base = '/next/a/', look, format = 'simple', compare, fullVideo, canonical, shortVersion, reviewNote, contents = true } = Astro.props; // shortVersion: the 7-minute case a long one links back to; reviewNote: a grey line on a frozen review copy; contents={false}: no Contents bar or side navigation
 const simple = format === 'simple';
 // "Take a look": in the story ({% cta %}), or at its end when the text doesn't place it
@@ -137,7 +137,7 @@ const nav = [{ id: 'top', label: 'Intro' }, ...sections];
   </header>
 
   {(fullVideo || !d.hideCover) && <div class="a-wrap a-case__hero">
-    {fullVideo ? <CaseStudyVideo src={fullVideo.src} poster={fullVideo.poster} length={fullVideo.length} title={fullVideo.caption ?? 'One alert, a different turn: the story in one minute'} caption={fullVideo.caption} /> : <FramedMedia frame={false} cut={simple ? unevenRect(29, 0.5) : undefined} image={d.cover} alt={`${labelOf(d)}: ${d.projectName ?? d.title}`} sizes={simple ? '(min-width: 760px) 680px, 100vw' : '(min-width: 1440px) 1340px, 100vw'} eager />}
+    {fullVideo ? <CaseStudyVideo src={fullVideo.src} poster={fullVideo.poster} length={fullVideo.length} title={fullVideo.caption ?? 'One alert, a different turn: the story in one minute'} caption={fullVideo.caption} note={fullVideo.note} /> : <FramedMedia frame={false} cut={simple ? unevenRect(29, 0.5) : undefined} image={d.cover} alt={`${labelOf(d)}: ${d.projectName ?? d.title}`} sizes={simple ? '(min-width: 760px) 680px, 100vw' : '(min-width: 1440px) 1340px, 100vw'} eager />}
   </div>}
 
   <div class="a-wrap">

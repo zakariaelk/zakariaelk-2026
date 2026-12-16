@@ -1,19 +1,23 @@
 // Home hero: two words in the headline are rewritten as if someone were typing them and having doubts.
-// The page opens on "Product designer / Sometimes a builder too". A moment later the first line's
-// words are deleted with a slightly uneven backspace and the next option typed: UX/UI, UX (only "/UI" goes), Just,
-// then YoupieMan's face pops in between "Just" and "designer" and looks around, confused (left, right, back, lids
-// half closed), then Web and mobile app, Software, YoupieMan's face on its own, and back to "Product". After every second change there, the second line changes instead: builder, frontend
-// developer, website developer (front-end dev and website dev on phones), and back to builder. Only one line changes at a time; the caret moves with it.
-// After a full round the opening sentence rests, then it all starts again.
+// The page opens on "Product designer / Sometimes a builder too". A moment later the round starts, one line at a
+// time, the caret moving with it: Product becomes UX/UI, then UX (only "/UI" goes), then YoupieMan's face pops in
+// after "UX" and looks around, confused (left, right, back, lids half closed), and the second line turns "builder"
+// into "frontend developer". Then he goes, and the first line carries on: Web and mobile app, Software, Just, and
+// YoupieMan again after "Just", before the second line turns to "website developer" (front-end dev and website dev
+// on phones). Then both lines go back to the opening sentence, which rests before the next round.
 // Typing rhythm: keystroke studies put the average gap between keys at ~0.24s (Dhakal et al., CHI 2018,
 // 136M keystrokes); a word start takes a little longer, so the space between words gets ~0.35s here.
 // Never with reduced motion: the first text stays.
 import character from '../components/story/character/character.svg?raw';
 
-const FACE = 'Just\u00a0'; // "Just" with YoupieMan after it
-const ALONE = '\u00a0'; // YoupieMan on his own
-const FIRST = ['Product', 'UX/UI', 'UX', 'Just', FACE, 'Web and mobile app', 'Software', ALONE, 'Product'];
-const SECOND = ['builder', 'frontend developer', 'website developer', 'builder'];
+const FACE = '\u00a0'; // a word ending in this has YoupieMan after it
+const face = (word: string) => word + FACE;
+// the round: which line changes (1 or 2), and to what
+const STEPS: [1 | 2, string][] = [
+  [1, 'UX/UI'], [1, 'UX'], [1, face('UX')], [2, 'frontend developer'],
+  [1, 'UX'], [1, 'Web and mobile app'], [1, 'Software'], [1, 'Just'], [1, face('Just')], [2, 'website developer'],
+  [1, 'Product'], [2, 'builder'],
+];
 // phones: "dev" instead of "developer", so the sentence stays on one line while it changes
 const PHONE = matchMedia('(max-width: 700px)');
 const short = (word: string) => (PHONE.matches ? ({ 'frontend developer': 'front-end dev', 'website developer': 'website dev' } as Record<string, string>)[word] ?? word : word);
@@ -34,10 +38,12 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const vary = (ms: number, by: number) => ms * (1 + (Math.random() * 2 - 1) * by);
 
 // one editable spot: deletes back to what the next option shares with it, then types the rest
+const hasFace = (s: string) => s.endsWith(FACE);
+const word = (s: string) => (hasFace(s) ? s.slice(0, -1) : s);
 function typer(box: HTMLElement, first: string) {
   const text = box.querySelector<HTMLElement>('.a-type__text')!;
   let current = first;
-  const render = () => { if (current === FACE) text.innerHTML = `Just ${FACE_SVG}`; else if (current === ALONE) text.innerHTML = FACE_SVG; else text.textContent = current; };
+  const render = () => { if (hasFace(current)) { text.textContent = `${word(current)} `; text.insertAdjacentHTML('beforeend', FACE_SVG); } else text.textContent = current; };
   // his confused look: the eyes go left, right, back, then the lids half close
   const confused = async () => {
     const pupils = [...text.querySelectorAll<SVGGElement>('.rx-pupil')], lids = [...text.querySelectorAll<SVGGElement>('.rx-lid')];
@@ -48,40 +54,38 @@ function typer(box: HTMLElement, first: string) {
   };
   return async (next: string) => {
     boxes.forEach((b) => b.classList.toggle('is-on', b === box)); // the caret is where the typing is
-    const keep = next === FACE && current === 'Just' ? 'Just' : current !== FACE && current !== ALONE && current.startsWith(next) ? next : ''; // UX/UI → UX: only "/UI" goes; Just stays for YoupieMan
+    // what stays: the word when YoupieMan comes or goes (UX → UX + him → UX), the shared start otherwise (UX/UI → UX)
+    const keep = hasFace(next) && word(next) === current ? current : word(current).startsWith(next) ? next : '';
     await wait(vary(DOUBT, 0.25));
     box.classList.add('is-typing');
     while (current !== keep) {
-      current = current === FACE ? 'Just' : current === ALONE ? '' : current.slice(0, -1); // YoupieMan goes in one keystroke
+      current = hasFace(current) ? word(current) : current.slice(0, -1); // YoupieMan goes in one keystroke
       render();
       await wait(vary(BACKSPACE, 0.15));
     }
     box.classList.remove('is-typing');
     await wait(vary(WORD, 0.3));
     box.classList.add('is-typing');
-    if (next === FACE || next === ALONE) { await wait(300); current = next; render(); }
+    if (hasFace(next)) { await wait(300); current = next; render(); }
     else while (current.length < next.length) {
       current = next.slice(0, current.length + 1);
       render();
       await wait(vary(KEY, 0.4) + (current.endsWith(' ') ? vary(WORD, 0.3) : 0));
     }
     box.classList.remove('is-typing');
-    if (next === FACE || next === ALONE) await confused();
+    if (hasFace(next)) await confused();
   };
 }
 
 if (boxes.length === 2 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const one = typer(boxes[0], FIRST[0]);
-  const two = typer(boxes[1], SECOND[0]);
+  const lines = { 1: typer(boxes[0], 'Product'), 2: typer(boxes[1], 'builder') };
 
-  // a round: two changes on the first line, one on the second, and so on; it ends on the opening sentence
+  // a round ends back on the opening sentence, which rests before the next one
   const run = async () => {
     for (;;) {
-      let s = 1;
-      for (const [i, next] of FIRST.slice(1).entries()) {
-        await one(next);
+      for (const [line, next] of STEPS) {
+        await lines[line](line === 2 ? short(next) : next);
         await wait(vary(READ, 0.15));
-        if (i % 2 === 1 && s < SECOND.length) { await two(short(SECOND[s++])); await wait(vary(READ, 0.15)); }
       }
       await wait(REST);
     }

@@ -5,8 +5,8 @@
 // and plays with sound; if the browser blocks sound, it plays muted with an "Unmute" button. The
 // query and hash are then removed, so a refresh doesn't play it again.
 import { unevenRect } from '../../lib/papercut';
-interface Props { src: string; poster: string; title: string; length?: string; caption?: string }
-const { src, poster, title, length, caption } = Astro.props;
+interface Props { src: string; poster: string; title: string; length?: string; caption?: string; note?: string } // note: a second line under the caption
+const { src, poster, title, length, caption, note } = Astro.props;
 ---
 <figure class="c-video-fig">
 <section class="c-video" id="full-video" aria-label={title} data-case-video style={`clip-path:${unevenRect(29, 0.5)}`}>
@@ -21,7 +21,7 @@ const { src, poster, title, length, caption } = Astro.props;
     Unmute
   </button>
 </section>
-{caption && <figcaption class="c-video__caption">{caption}</figcaption>}
+{caption && <figcaption class="c-video__caption">{caption}{note && <><br />{note}</>}</figcaption>}
 </figure>
 
 <script>
