@@ -21,10 +21,12 @@ const { caption } = Astro.props;
       imgs.forEach((img, k) => img.classList.toggle('is-active', k === i));
     };
     show(0);
-    let timer = window.setInterval(() => show(i + 1), 3000);
-    const restart = () => { window.clearInterval(timer); timer = window.setInterval(() => show(i + 1), 3000); };
+    const tick = () => { if (!document.documentElement.classList.contains('is-lbz-open')) show(i + 1); }; // it holds still while enlarged
+    let timer = window.setInterval(tick, 3000);
+    const restart = () => { window.clearInterval(timer); timer = window.setInterval(tick, 3000); };
     c.querySelector('.carousel-control--prev')?.addEventListener('click', () => { show(i - 1); restart(); });
     c.querySelector('.carousel-control--next')?.addEventListener('click', () => { show(i + 1); restart(); });
+    c.addEventListener('ze:seq-step', (e) => { show(i + (e as CustomEvent<number>).detail); restart(); }); // from the enlarged view
   });
 </script>
 

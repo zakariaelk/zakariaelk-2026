@@ -223,9 +223,9 @@ svg[data-frame="28"] > [data-f="28"], svg[data-frame="29"] > [data-f="29"], svg[
 /* ---------- Enlarge (scripts/lightbox.ts): a magnifier-plus on every image, a full-screen view ---------- */
 .has-zoom { position: relative; }
 .cs-simple .a-story .has-zoom img { cursor: zoom-in; }
-.cs-zoom { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #161616; box-shadow: 0 1px 4px rgb(0 0 0 / 0.25); cursor: pointer; opacity: 0.7; }
-.cs-zoom:hover, .cs-zoom:focus-visible { opacity: 1; }
-.cs-zoom svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.cs-zoom { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #161616; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 2px 10px rgb(0 0 0 / 0.4); cursor: pointer; }
+.cs-zoom:hover { background: #f0f0f0; }
+.cs-zoom svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .cs-zoom:focus-visible { outline: 2px solid #161616; outline-offset: 2px; }
 .lbz { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(12 12 12 / 0.96); overflow: hidden; }
 .lbz::backdrop { background: transparent; }
@@ -233,14 +233,16 @@ svg[data-frame="28"] > [data-f="28"], svg[data-frame="29"] > [data-f="29"], svg[
 .lbz__frame { position: relative; display: block; }
 .lbz__img { display: block; max-width: 95vw; max-height: 95dvh; width: auto; height: auto; transform-origin: center; touch-action: none; } /* the script zooms it */
 .lbz__frame { overflow: visible; }
-.lbz .cs-zoom { opacity: 1; }
+.lbz .cs-zoom { width: 48px; height: 48px; }
+.lbz .cs-zoom svg { width: 26px; height: 26px; }
 html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 /* from a slideshow: previous / next at the sides */
-.lbz__arrow { position: fixed; top: 50%; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #161616; box-shadow: 0 1px 4px rgb(0 0 0 / 0.25); cursor: pointer; }
+.lbz__arrow { position: fixed; top: 50%; z-index: 3; display: grid; place-items: center; width: 60px; height: 60px; margin-top: -30px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #161616; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 2px 10px rgb(0 0 0 / 0.4); cursor: pointer; }
+.lbz__arrow:hover { background: #f0f0f0; }
 .lbz__arrow[hidden] { display: none; }
-.lbz__arrow--prev { left: 16px; }
-.lbz__arrow--next { right: 16px; }
-.lbz__arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lbz__arrow--prev { left: 24px; }
+.lbz__arrow--next { right: 24px; }
+.lbz__arrow svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .lbz__arrow:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 /* the slideshow's screens, at the bottom of the enlarged view; the image makes room for them */
 .lbz__thumbs { position: fixed; left: 50%; bottom: 14px; z-index: 3; display: flex; gap: 8px; max-width: calc(100vw - 32px); padding: 4px; overflow-x: auto; translate: -50% 0; scrollbar-width: none; }
@@ -250,7 +252,8 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 .lbz__thumbs button:hover { opacity: 1; }
 .lbz__thumbs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .lbz__thumbs img { display: block; width: auto; height: 56px; border-radius: 4px; }
-.lbz.has-thumbs .lbz__img { max-height: calc(95dvh - 92px); }
+.lbz.has-thumbs .lbz__img { max-height: calc(95dvh - 92px); max-width: calc(100vw - 192px); } /* the arrows sit beside the image, not on it */
+@media (max-width: 700px) { .lbz.has-thumbs .lbz__img { max-width: 95vw; } .lbz__arrow { width: 48px; height: 48px; margin-top: -24px; } .lbz__arrow--prev { left: 10px; } .lbz__arrow--next { right: 10px; } .lbz__arrow svg { width: 24px; height: 24px; } }
 .lbz.has-thumbs .lbz__stage { padding-bottom: 80px; }
 /* the caption under the enlarged visual, light on the dark backdrop */
 .lbz__cap { max-width: min(680px, 92vw); margin: 12px auto 0; padding: 0 16px; font-family: var(--sans); font-size: 14px; line-height: 20px; text-align: center; color: rgb(255 255 255 / 0.82); text-wrap: pretty; }

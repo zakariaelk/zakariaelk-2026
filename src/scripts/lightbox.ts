@@ -28,8 +28,11 @@ const arrows = [...dlg.querySelectorAll<HTMLButtonElement>('[data-lbz-step]')];
 const strip = dlg.querySelector<HTMLElement>('.lbz__thumbs')!;
 strip.addEventListener('click', (e) => e.stopPropagation()); // a click between the thumbnails doesn't close
 // the slideshow's screens, and which one is shown
-const seqSlides = () => [...(seq?.querySelectorAll<HTMLElement>('.cs-seq__slide') ?? [])];
-const shown = () => seqSlides().findIndex((s) => !s.hidden);
+// (the older fade carousel, CHDC: its images are the screens, the one with is-active is shown)
+const isCarousel = () => !!seq?.matches('[data-carousel]');
+const seqSlides = () => [...(seq?.querySelectorAll<HTMLElement>(isCarousel() ? '.carousel-stage img' : '.cs-seq__slide') ?? [])];
+const shown = () => seqSlides().findIndex((s) => (isCarousel() ? s.classList.contains('is-active') : !s.hidden));
+const shownImg = () => seq?.querySelector<HTMLImageElement>(isCarousel() ? '.carousel-stage img.is-active' : '.cs-seq__slide:not([hidden], .is-leaving) img') ?? null;
 const markThumb = () => { const k = shown(); [...strip.children].forEach((b, j) => b.toggleAttribute('aria-current', j === k)); strip.children[k]?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
 const frameEl = dlg.querySelector<HTMLElement>('.lbz__frame')!;
 const capEl = dlg.querySelector<HTMLElement>('.lbz__cap')!;
@@ -67,7 +70,7 @@ const fill = (img: HTMLImageElement) => {
 const largest = (el: HTMLImageElement) => el.dataset.full || el.srcset.split(',').map((c) => c.trim().split(/\s+/)).sort((a, b) => parseInt(b[1] ?? '0') - parseInt(a[1] ?? '0'))[0]?.[0] || el.currentSrc || el.src;
 const open = (img: HTMLImageElement, from: HTMLElement) => {
   opener = from;
-  seq = from.closest<HTMLElement>('.cs-simple [data-seq]'); // the Simple case's slideshows
+  seq = from.closest<HTMLElement>('.cs-simple :is([data-seq], [data-carousel])'); // the Simple case's slideshows
   const many = seqSlides().length > 1;
   arrows.forEach((a) => (a.hidden = !many));
   strip.hidden = !many;
@@ -76,7 +79,7 @@ const open = (img: HTMLImageElement, from: HTMLElement) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', `Screen ${k + 1} of ${seqSlides().length}`);
-    const t = s.querySelector<HTMLImageElement>('img')?.dataset.thumb;
+    const t = s instanceof HTMLImageElement ? s.currentSrc || s.src : s.querySelector<HTMLImageElement>('img')?.dataset.thumb;
     b.innerHTML = t ? `<img src="${t}" alt="">` : '<span class="cs-seq__divthumb"></span>'; // a divider slide
     b.addEventListener('click', () => step(k - shown()));
     return b;
@@ -93,8 +96,8 @@ const step = (d: number) => {
   if (!seq) return;
   seq.dispatchEvent(new CustomEvent('ze:seq-step', { detail: d }));
   // a divider slide (text, no image) is passed over in the enlarged view
-  for (let n = 0; n < seqSlides().length && !seq.querySelector('.cs-seq__slide:not([hidden], .is-leaving) img'); n++) seq.dispatchEvent(new CustomEvent('ze:seq-step', { detail: Math.sign(d) || 1 }));
-  const img = seq.querySelector<HTMLImageElement>('.cs-seq__slide:not([hidden], .is-leaving) img');
+  for (let n = 0; n < seqSlides().length && !shownImg(); n++) seq.dispatchEvent(new CustomEvent('ze:seq-step', { detail: Math.sign(d) || 1 }));
+  const img = shownImg();
   if (img) { fill(img); reset(); markThumb(); }
 };
 arrows.forEach((a) => a.addEventListener('click', (e) => { e.stopPropagation(); step(Number(a.dataset.lbzStep)); }));
