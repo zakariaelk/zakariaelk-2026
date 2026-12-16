@@ -3,7 +3,7 @@ title: INSO’s Conflict and Humanitarian Data Centre
 headline: Better monitoring of conflict trends and threats
 client: CHDC
 lede:
-  - The Conflict & Humanitarian Data Centre (CHDC) is INSO’s incident database platform used across about 20 countries. It helps humanitarian organisations and analysts monitor conflict trends, assess threats to aid workers, and produce timely, context-specific analysis.
+  - The Conflict & Humanitarian Data Centre (CHDC) is INSO’s incident database platform used across about 20 countries. It helps humanitarian organisations and analysts monitor conflict trends, assess threats to aid workers and produce context-specific analysis.
   - CHDC had grown in value and scale but had serious usability issues.
 role: UX designer
 team:
@@ -13,9 +13,9 @@ team:
     role: Department lead
 duration: June 2023 – November 2024
 deliverables:
-  - UX/UI redesign
-  - Onboarding tutorials and documentation
-  - AI assistant concept
+  - Research through behavioural analytics
+  - UI design - Component based (Figma)
+  - Onboarding video tutorials production
 cover: ../../assets/projects/conflict-and-humanitarian-data-centre/chdc-cover-b.jpg
 summary: Improving how humanitarians analyse conflict data, across about 20 countries.
 intro: Improving how humanitarians analyse conflict data, across about 20 countries.
@@ -25,29 +25,29 @@ tier: case
 navLabels:
   - heading: "User groups and needs"
     label: "User groups"
-  - heading: "Understanding the problem"
-    label: "The problem"
-  - heading: "UX challenges, ideation and direction"
+  - heading: "How the former version was used"
+    label: "Former use"
+  - heading: "From challenges to design questions"
     label: "Design questions"
-  - heading: "Walk-through the main design updates"
-    label: "Design updates"
   - heading: "Navigation, actions and programmes"
     label: "Navigation"
   - heading: "Easier to read incidents"
     label: "Readable incidents"
-  - heading: "Brand and visual style"
-    label: "Brand and style"
+  - heading: "Visualisations people asked for"
+    label: "Visualisations"
   - heading: "First-time understanding"
     label: "Onboarding"
+  - heading: "Brand and visual style"
+    label: "Brand and style"
   - heading: "Explorative concept: AI assistant"
     label: "AI concept"
 ---
 
 
 {% stats variant="strip" label="Key numbers" caption="Averages read off the usage charts below, so approximate. One user is one organisation." %}
-{% stat value="+35%" label="new users per month, March against the April–June average" /%}
+{% stat value="+35%" label="new users per month, March against April–June average (2025)" /%}
 
-{% stat value="+27%" label="monthly active users, March against the April–December average" /%}
+{% stat value="+27%" label="monthly active users, March against April–December average (2025)" /%}
 
 {% stat value="~105" label="monthly active users in December 2025, the highest month" /%}
 {% /stats %}
@@ -56,7 +56,9 @@ navLabels:
 
 **A first draft in INSO’s new brand**
 
-CHDC had been in the making for about five years. An external agency made the design and delivery assets for the one software developer who built the first version, with no ongoing design support as he was building it. By the time it launched, around the same time as INSO’s new website that I designed and built, both the UI and UX were outdated and inconsistent with INSO’s updated brand style.
+The first version of CHDC has been around since April 2022. It was developed in-house, but the design part was outsourced to an agency who delivered a package of design files and assets.
+
+The first version took about four years to launch. By that time the organisation had developed a new brand guide and website, against which CHDC looked visually incoherent and completely off-system.
 
 {% figure
    src="projects/conflict-and-humanitarian-data-centre/chdc-former-nav-01.jpg"
@@ -66,7 +68,9 @@ CHDC had been in the making for about five years. An external agency made the de
    size="wide"
    related=false /%}
 
-After a discussion with the department lead, I got the go-ahead to create a UI draft. It used [INSO’s new brand guide](/work/ngosafety-website-redesign/) as a starting reference (a separate project I designed and built with the communications team).
+I had just finished making [INSO’s brand guide website](/work/ngosafety-website-redesign/), which gave me the push to propose a design refresh of the above version of CHDC: basically a facelift.
+
+My plan was that if I got the go-ahead from management, I would start by setting up a behaviour analytics tool (heatmaps, recordings) to understand what was actually happening there. At the same time I would give the current CHDC a facelift and use the chance to flag all the issues I caught through heuristics and data.
 
 {% figure
    src="projects/conflict-and-humanitarian-data-centre/chdc-first-draft.jpg"
@@ -76,7 +80,7 @@ After a discussion with the department lead, I got the go-ahead to create a UI d
    size="wide"
    related=false /%}
 
-That draft gained traction with management and other stakeholders, and the redesign quickly evolved into a broader UX improvement project. It went through several iterations and ended up looking different from the draft above. The project involved:
+I wouldn’t have a case to share with you here if it hadn’t worked out. Luckily the draft gained traction with management and other stakeholders, and the redesign quickly evolved into a broader UX improvement project. It went through several iterations and ended up looking different from the facelift draft above. The project officially involved:
 
 - Research through analytics, session recordings and a heuristic evaluation
 - UI design, prototyping and usability testing
@@ -86,9 +90,9 @@ That draft gained traction with management and other stakeholders, and the redes
 
 ## User groups and needs
 
-**Field staff, partners and donors need different things from CHDC**
+**INSO field staff, partners and donors need different things from CHDC**
 
-Three groups use CHDC, each with its own needs and pain points.
+For me it started as a quest to understand the software: how it’s meant to be used, and the user challenges we already knew about, to start from and add to through research. That began with the three groups who use it.
 
 {% usertable %}
 | Group | Key needs | Pain points |
@@ -102,15 +106,15 @@ Three groups use CHDC, each with its own needs and pain points.
 
 {% imagelink src="projects/conflict-and-humanitarian-data-centre/chdc-user-groups-needs.jpg" label="See the original board" /%}
 
-## Understanding the problem
+## How the former version was used
 
-Microsoft Clarity gave us useful heatmaps showing the most used elements on CHDC’s front page, the data table.
+I had access to analytics, but it wasn’t enough, so I asked the engineers to set up MS Clarity (within the company’s Microsoft ecosystem). Its heatmaps showed the most used elements on CHDC’s front page, the data table.
 
 ![Heatmap of frequently used/clicked features/areas. (tracked and generated using MS Clarity)](../../assets/projects/conflict-and-humanitarian-data-centre/chdc-old-popular-ui-sections.jpg)
 
 *Heatmap of frequently used/clicked features/areas. (tracked and generated using MS Clarity)*
 
-**Session recordings in MS Clarity also showed where users struggled, and which features were rarely used or confusing:**
+**Session recordings like the above showed where users struggled and which features were rarely used or confusing. To list a few:**
 
 - Overview sidebar took up too much space and wasn’t frequently consulted.
 - Users would sometimes click by mistake on the wrong status indicator to change the status of an incident.
@@ -128,34 +132,33 @@ Microsoft Clarity gave us useful heatmaps showing the most used elements on CHDC
 - Navigation was confusing and often ignored
 - Users struggled to locate key impact data
 
-## UX challenges, ideation and direction
+## From challenges to design questions
 
-I collaborated closely with INSO’s Information Team, seen as the main admins and managers of CHDC, along with other colleagues who regularly engage with NGO partners and donors. Together, we transformed insights into actionable design questions.
+I collaborated closely with INSO’s Information Team, seen as the main admins and managers of CHDC, along with other colleagues who regularly engage with NGO partners and donors. Together, we turned insights into actionable “How might we” questions (HMWs).
 
-{% problem n="1" title="How might we reorganise the interface around the most used actions?" %}
+{% problem n="1" title="HMW reorganise the interface around the most used actions?" %}
 {% /problem %}
 
-{% problem n="2" title="How might we present the incidents overview in a more useful and scannable format?" %}
+{% problem n="2" title="HMW present the incidents overview in a more useful and scannable format?" %}
 {% /problem %}
 
-{% problem n="3" title="How might we align the UI with INSO’s updated brand while maintaining usability in field contexts?" %}
+{% problem n="3" title="HMW make it easier to visualise the data people look for most?" %}
 {% /problem %}
 
-{% problem n="4" title="How might we improve first-time user understanding of CHDC?" %}
+{% problem n="4" title="HMW improve first-time user understanding of CHDC?" %}
+{% /problem %}
+
+{% problem n="5" title="HMW further align the UI with INSO’s updated brand while maintaining usability in field contexts?" %}
 {% /problem %}
 
 ![Challenges and their selected ideas by user group](../../assets/projects/conflict-and-humanitarian-data-centre/chdc-challenges-ideation-direction.jpg)
 
-*Challenges and their selected ideas by user group*
-
-## Walk-through the main design updates
-
-The updated UI focused on aligning CHDC with INSO’s brand system while making the interface cleaner, easier to scan, and more task-focused.
+*Challenges and their selected ideas by user group. Neatly arranged for the case study ;)*
 
 ## Navigation, actions and programmes - Addressing question 1
 
 **Navigation & Data table actions repositioned**
-The top-level navigation was rarely used, so we moved it to a vertical menu on the left. This freed up horizontal space for the data table and gave the interface a more app-like structure. The menu is now collapsible, allowing users to focus more on the data.
+The top-level navigation was rarely used, so I moved it to a collapsible vertical menu on the left. This freed up horizontal space for the data table and gave the interface a more app-like structure. Collapsing it lets users focus more on the data.
 
 {% carousel caption="Location of the main navigation menu in the former design" %}
 ![](../../assets/projects/conflict-and-humanitarian-data-centre/chdc-former-nav-01.jpg)
@@ -169,11 +172,11 @@ The top-level navigation was rarely used, so we moved it to a vertical menu on t
 ![](../../assets/projects/conflict-and-humanitarian-data-centre/chdc-new-nav-03.jpg)
 {% /carousel %}
 
-Similarly core actions like “Add Incident,” “Export,” and “Reload” were scattered or hidden in menus. We brought them together into a new table header above the incident list, grouped with incident count, filter feedback, and settings.
+Similarly core actions like “Add Incident,” “Export,” and “Reload” were scattered or hidden in menus. I brought them together into a new table header above the incident list, grouped with incident count, filter feedback, and settings.
 
 ### Programme selection clarity
 
-In the old version, selected country programmes were shown in multiple tags, often taking up too much space. We simplified this by showing a single selected programme by name, or a count of selected programmes when multiple are chosen.
+In the old version, selected country programmes were shown in multiple tags, often taking up too much space. I simplified this by showing a single selected programme by name, or a count of selected programmes when multiple are chosen.
 
 ![](../../assets/projects/conflict-and-humanitarian-data-centre/chdc-incident-country-indications-comparison.png)
 
@@ -199,7 +202,7 @@ The former table design focused on fitting more rows per screen to reduce vertic
 
 *Data table – former design*
 
-In **the redesigned version**, we introduced greater spacing between rows and columns, improved readability with clearer contrast and typography, and added a fixed horizontal scroll button to make navigation easier.
+In **the redesigned version**, I introduced greater spacing between rows and columns, improved readability with clearer contrast and typography, and added a fixed horizontal scroll button to make navigation easier.
 
 ![Data table – updated design](../../assets/projects/conflict-and-humanitarian-data-centre/chdc-new-incident-table-layout.jpg)
 
@@ -207,25 +210,13 @@ In **the redesigned version**, we introduced greater spacing between rows and co
 
 ### Incident status redesign
 
-Previously, statuses like “Incomplete” or “Verified” were shown in coloured blocks that **felt too cramped** and **took more horizontal space** from the table than it needed. We switched to compact coloured indicators with padding around them, which improved legibility and made it easier to visually group incidents by status.
+Previously, statuses like “Incomplete” or “Verified” were shown in coloured blocks that **felt too cramped** and **took more horizontal space** from the table than it needed. I switched to compact coloured indicators with padding around them, which improved legibility and made it easier to visually group incidents by status.
 
 ![](../../assets/projects/conflict-and-humanitarian-data-centre/chdc-incident-status-comparison.png)
 
-## Brand and visual style - Addressing question 3
+## Visualisations people asked for - Addressing question 3
 
-### Brand style and typography
-
-The entire interface was adapted to the new INSO brand system, using official colours, updated iconography, and the ASAP typeface.
-
-### Clearer branding
-
-Instead of the acronym-only logo, we displayed the full name — “Conflict & Humanitarian Data Centre” alongside the logo in the header section. This made it easier for new users to recognise the platform and remember what it stands for.
-
-![](../../assets/projects/conflict-and-humanitarian-data-centre/chdc-logo-section-comparison.png)
-
-### Redesigning the data visualisation section
-
-The previous “Charts” section was restructured to enhance usability, improve accessibility, and better align with INSO’s visual identity.
+Recordings, analytics and surveys showed that some users struggled to make a visualisation of the data they were interested in. In the surveys we asked what people look for most: for the most part, impact on victims and property. INSO staff also asked for a few datasets, since they use CHDC themselves to produce safety analysis reports.
 
 Key changes:
 
@@ -248,9 +239,24 @@ Key changes:
 
 ### Documentation & Introductory tutorials
 
-To improve onboarding and reduce user friction, we introduced an online CHDC documentation along with short video tutorials. Tutorials are suggested to new users upon login and always accessible via the Help section.
+To improve onboarding and reduce user friction, I introduced an online CHDC documentation along with short video tutorials. Tutorials are suggested to new users upon login and always accessible via the Help section.
 
 ![](../../assets/projects/conflict-and-humanitarian-data-centre/chdc-documentation.jpg)
+
+## Brand and visual style - Addressing question 5
+
+By now it’s probably obvious to you that the former design looked outdated and far from the INSO brand. That’s true, but having an independent product brand was a management choice. The decision was: keep it independent, while still relatable to INSO.
+
+I made a few proposals. The one chosen uses INSO’s dark blue as the background colour for the header and menus. I altered that colour slightly for a better contrast ratio:
+
+- {% swatch color="#02043C" /%}**#02043C** against white: **19.35:1** (the altered blue)
+- {% swatch color="#07142C" /%}**#07142C** against white: 18.33:1 (INSO’s dark blue)
+
+To keep it relatable, the interface also uses INSO’s updated iconography and the Asap typeface.
+
+I also proposed showing the full name, “Conflict & Humanitarian Data Centre”, alongside the logo in the header. This made it easier for new users to recognise the platform and remember what it stands for.
+
+![](../../assets/projects/conflict-and-humanitarian-data-centre/chdc-logo-section-comparison.png)
 
 ## Explorative concept: AI assistant
 
@@ -296,6 +302,6 @@ The organisation had set two objectives: at least 20 per cent more monthly users
 
 The redesign started as my own initiative, and I scoped it as a UI update. That was a choice. Two years into the organisation, what I could argue for with confidence was a heuristic evaluation and the usage data we had. Questioning how the product was structured, or what it was for, would have meant challenging decisions I didn’t understand well enough yet.
 
-Things surfaced once we started anyway. That’s where the UX in this project came from, though most of it is still UI: reading session recordings and analytics, pulling problems out of them, and putting ideas to the team to choose between.
+Things surfaced once we started anyway. That’s where the UX in this project came from: reading session recordings and analytics, pulling problems out of them, and putting ideas to the team to choose between.
 
-With more time I’d have run proper research first, over six months to a year: whether what we offer is what people need most, whether they can find it, whether they can use it, and what they’re looking for that isn’t there. Other projects were coming, so that didn’t happen here. It’s the thing I’d put first next time.
+**I could go on and say I would have done this or that differently, but the truth is: I believe I did the best I could given the circumstances.**

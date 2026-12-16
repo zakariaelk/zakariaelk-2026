@@ -122,6 +122,7 @@ const storyBlocks = {
   attempts: block({ label: 'Usability results (one dot per attempt)', schema: { rows: tl('Rows'), caption: tl('Caption') } }),
   scrollshot: block({ label: 'Long page scrolling in a monitor', schema: { src: imagePath('Image'), alt: tl('Alt text'), caption: tl('Caption'), former: imagePath('Former version (adds a Current | Former switch)'), formerAlt: tl('Former version: alt text') } }),
   n: inline({ label: 'Numbered badge', schema: { v: t('Number') } }),
+  swatch: inline({ label: 'Colour swatch', schema: { color: t('Hex colour, e.g. #02043C') } }),
   imagelink: block({ label: 'Text link to an image', schema: { src: imagePath('Image'), label: t('Link text') } }),
   cta: block({ label: '“Take a look” button', schema: { href: t('Link'), label: t('Label') } }),
   usagechart: block({ label: 'Usage chart (monthly active and returning users)', schema: { caption: t('Caption') } }),

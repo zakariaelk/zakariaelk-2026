@@ -54,7 +54,7 @@
 .cs-simple .a-story h2 + .is-lead { margin: 0 auto 20px; font-family: var(--serif); font-weight: 600; font-size: var(--pt); line-height: var(--pt-lh); letter-spacing: -0.005em; color: var(--cs-title); text-wrap: pretty; }
 .cs-simple .a-story h2 + .is-lead strong { font-weight: inherit; }
 /* any other bold-only line ("Takeaways"): plain bold body text */
-.cs-simple .a-story .is-lead:not(h2 + .is-lead) { margin: 0 auto 8px; font-size: inherit; line-height: inherit; letter-spacing: normal; }
+.cs-simple .a-story .is-lead:not(h2 + .is-lead) { margin: 0 auto 8px; font-size: inherit; line-height: inherit; letter-spacing: normal; text-wrap: pretty; }
 /* map-mode titles (and the other headings inside a section): the one title setting, 64px above, 20px below */
 .cs-simple .a-story h3 { margin: 64px auto 20px; font-family: var(--serif); font-weight: 600; font-size: var(--pt); line-height: var(--pt-lh); letter-spacing: -0.005em; color: var(--cs-title); text-wrap: pretty; }
 /* lists: 14px between items */
@@ -275,6 +275,7 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 
 /* ---------- Numbered badges: on a former visual and in its table's rows (the site's blue, black numbers) ---------- */
 .cs-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #161616; color: #fff; font: 700 13px/1 var(--sans); font-variant-numeric: tabular-nums; vertical-align: 1px; margin-right: 8px; }
+.cs-swatch { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15); vertical-align: -0.08em; margin-right: 6px; }
 .cs-badges { position: absolute; inset: 0; z-index: 1; pointer-events: none; container-type: inline-size; } /* sized by the image, so the badges scale with it (a container on the shrink-to-fit lightbox frame collapsed it) */
 /* the dim overlay over an old screen with numbered parts (story/Figure.astro spots): it comes on, then the badges pop in */
 .cs-spots { position: absolute; inset: 0; pointer-events: none; background: rgb(0 0 0 / 0.4); opacity: 0; transition: opacity 0.6s ease; }

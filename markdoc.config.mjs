@@ -105,6 +105,8 @@ export default defineMarkdocConfig({
     usertable: { render: story('UserTable'), attributes: { label: { type: String }, photos: { type: String }, alts: { type: String } } }, // Users: Who · Needs · Pains, with photos
     // a numbered badge in the text, matching one on a visual
     n: { render: story('Num'), selfClosing: true, attributes: { v: { type: String, required: true } } },
+    // a small square of a colour, before its hex code
+    swatch: { render: story('Swatch'), selfClosing: true, attributes: { color: { type: String, required: true } } },
     sequence: { render: story('Sequence'), selfClosing: true, attributes: { thumbs: { type: Boolean }, fulls: { type: String }, images: { type: String, required: true }, alts: { type: String }, caption: { type: String }, captions: { type: String }, frame: { type: String, matches: ['', 'before', 'after', 'compare'] }, landscape: { type: Boolean }, still: { type: Boolean }, once: { type: Boolean } } },
     // the character reacting to old screens, one problem highlighted per slide (slides in lib/reactions.ts)
     reactions: { render: story('Reactions'), selfClosing: true, attributes: { set: { type: String, required: true } } },

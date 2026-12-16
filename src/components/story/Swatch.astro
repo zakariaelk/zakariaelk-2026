@@ -1,0 +1,6 @@
+---
+// A small square of a colour in the text, before its hex code: {% swatch color="#02043C" /%}
+interface Props { color: string }
+const { color } = Astro.props;
+---
+<span class="cs-swatch" style={`background:${color}`} aria-hidden="true"></span>
