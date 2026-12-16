@@ -18,6 +18,8 @@ const img = isVideo ? undefined : assetImage(src);
 if (!isVideo && !img) throw new Error(`Figure: image not found in src/assets: ${src}`);
 const poster = isVideo ? posterFor(src) : undefined;
 const posterImg = poster ? await getImage({ src: poster, format: 'webp', width: 1280 }) : undefined;
+// the enlarged view: the file's own size (as in a slideshow), so small handwriting stays readable (only loaded on opening)
+const full = img ? await getImage({ src: img, format: 'webp', width: img.width }) : undefined;
 const sizes = size === 'phone' ? '(min-width: 760px) 340px, 100vw'
   : size === 'narrow' ? '(min-width: 760px) 408px, 100vw'
   : size === 'half' ? '(min-width: 1200px) 560px, (min-width: 760px) 46vw, 100vw'
@@ -42,7 +44,7 @@ const capPart = (t: string) => t.slice(2, -2);
         <source src={src} type="video/mp4" />
       </video>
     ) : (
-      <Image src={img!} alt={alt} widths={[640, 960, 1280, 1680]} sizes={sizes} loading="lazy" decoding="async" />
+      <Image src={img!} alt={alt} widths={[640, 960, 1280, 1680]} sizes={sizes} loading="lazy" decoding="async" data-full={full?.src} />
     )}
     {spots && <div class="cs-spots" data-spots={spots} aria-hidden="true"></div>}
     {badgeList.length > 0 && <div class="cs-badges" aria-hidden="true">{badgeList.map(([x, y], i) => <span class="cs-num" style={`left:${x}%;top:${y}%`}>{i + 1}</span>)}</div>}
