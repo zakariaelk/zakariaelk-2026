@@ -23,7 +23,7 @@
 
   /* the cover: as wide as the visuals */
   .cs-simple .a-opening > .a-case__hero { max-width: none; padding-inline: 0; }
-  .cs-simple .a-opening > .a-case__hero > * { --bw: min(var(--wide), var(--nat, 100vw), calc(var(--v-max-h) * var(--ar, 16 / 9))); width: var(--bw); max-width: none; margin-inline: calc(50% - var(--bw) / 2); }
+  .cs-simple.cs-simple .a-opening > .a-case__hero > * { --bw: min(var(--wide), var(--nat, 100vw), calc(var(--v-max-h) * var(--ar, 16 / 9))); width: var(--bw); max-width: none; margin-inline: calc(50% - var(--bw) / 2); }
 
   /* landscape visuals: as wide as the header's content, centred on the page */
   .cs-simple.cs-simple .a-story article > :is(
