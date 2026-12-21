@@ -76,7 +76,7 @@
     padding-bottom: calc(var(--cw) * 0.0712); /* 96px at 1440 */
   }
 }
-@media (max-width: 700px) { .a-hero:has(.a-more) { min-height: calc(0.8 * (84svh - var(--head-h)) + 22px); } } /* home, phones: 20% less empty space above and below the text */
+@media (max-width: 700px) { .a-hero:has(.a-more) { min-height: 306px; padding-top: 32px; padding-bottom: 64px; } } /* home, phones: about 84px above the text and 115px below it */
 @media (min-width: 701px) and (max-width: 1023px) { .a-hero:has(.a-more) { min-height: calc(0.8 * min(54.17vw, calc(84svh - var(--head-h))) + 35px); } } /* tablets: the same, 20% less */
 /* home: the first sentence ~1.28× the featured titles (36 / 46 / 54px); the second at the case
    studies' body size on large screens, never below the phone's 28px */
