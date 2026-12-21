@@ -85,8 +85,35 @@ const shape = (box: HTMLElement) => {
     if (nat) box.style.setProperty('--nat', `${w}px`);
   };
   const w = Number(m.getAttribute('width')), h = Number(m.getAttribute('height'));
-  if (w && h) set(w, h, m.tagName === 'IMG');
-  else if (m instanceof HTMLVideoElement) m.addEventListener('loadedmetadata', () => set(m.videoWidth, m.videoHeight, false), { once: true });
-  else (m as HTMLImageElement).addEventListener('load', () => set((m as HTMLImageElement).naturalWidth, (m as HTMLImageElement).naturalHeight, true), { once: true });
+  if (m instanceof HTMLVideoElement) {
+    // a video: never wider than its own frames (it would look soft), from its file once the size is known
+    if (w && h) box.style.setProperty('--ar', String(w / h));
+    const fromFile = () => set(m.videoWidth, m.videoHeight, true);
+    if (m.readyState >= 1) fromFile(); else m.addEventListener('loadedmetadata', fromFile, { once: true });
+  } else if (w && h) set(w, h, true);
+  else { const i = m as HTMLImageElement; const fromFile = () => set(i.naturalWidth, i.naturalHeight, true); if (i.complete && i.naturalWidth) fromFile(); else i.addEventListener('load', fromFile, { once: true }); }
 };
 document.querySelectorAll<HTMLElement>('.a-story :is(.cs-figure, .is-media, .cs-seq--landscape, .carousel-chapter, .media-video), .a-case__hero > .v-frame').forEach(shape);
+
+// Reading progress: a thin vertical line on the right edge that fills from the top as the story is read (empty at its
+// start, full at its end). Decorative: the side menu and the headings carry the place in the case.
+const story = document.querySelector<HTMLElement>('.cs-simple .a-story');
+if (story) {
+  const bar = document.createElement('div');
+  bar.className = 'a-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = '<span></span>';
+  document.body.append(bar);
+  const fill = bar.firstElementChild as HTMLElement;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const r = story.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    fill.style.transform = `scaleY(${p})`;
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  update();
+}

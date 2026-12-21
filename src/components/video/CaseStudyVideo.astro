@@ -1,6 +1,6 @@
 ---
 // A case study's full video (docs: brief-teaser-full-video-cta): round corners like the other visuals,
-// its poster behind a "Play video · 1:27" button in the bottom-left corner (a click anywhere on the poster plays it too), a "Watch: …" caption under it; the
+// its poster behind a white "Play video · 1:27" button in the bottom-left corner (a click anywhere on the poster plays it too), a "Watch: …" caption under it; the
 // native controls once it plays. No autoplay. Opened from a teaser's "Full video" link (?play=1 or #full-video), it scrolls into view
 // and plays with sound; if the browser blocks sound, it plays muted with an "Unmute" button. The
 // query and hash are then removed, so a refresh doesn't play it again.
@@ -62,12 +62,16 @@ const { src, poster, title, length, caption, note } = Astro.props;
   /* "Play video · 1:27", bottom left, sized from the player's width */
   .c-video { container-type: inline-size; border-radius: var(--v-radius, 0); overflow: hidden; }
   .c-video:not(.is-started) { cursor: pointer; }
-  .c-video__play { position: absolute; left: max(12px, 3cqw); bottom: max(12px, 3cqw); display: inline-flex; align-items: center; gap: clamp(8px, 1.4cqw, 12px); padding: clamp(4px, 0.8cqw, 7px) clamp(14px, 2.2cqw, 20px) clamp(4px, 0.8cqw, 7px) clamp(4px, 0.8cqw, 7px); border: 0; border-radius: 999px; background: var(--brown); color: var(--on-brown); font-family: var(--sans); font-size: clamp(14px, 2.2cqw, 17px); line-height: 1.2; cursor: pointer; box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.5); }
-  .c-video__icon { display: grid; place-items: center; width: clamp(28px, 5cqw, 38px); aspect-ratio: 1; border-radius: 50%; background: var(--on-brown); color: var(--brown); }
+  .c-video__play { position: absolute; left: max(12px, 3cqw); bottom: max(12px, 3cqw); z-index: 2; display: inline-flex; align-items: center; gap: clamp(8px, 1.4cqw, 12px); padding: clamp(4px, 0.8cqw, 7px) clamp(14px, 2.2cqw, 20px) clamp(4px, 0.8cqw, 7px) clamp(4px, 0.8cqw, 7px); border: 0; border-radius: 999px; background: #f4f4f2; color: #161616; font-family: var(--sans); font-weight: 500; font-size: clamp(14px, 2.2cqw, 17px); line-height: 1.2; cursor: pointer; box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px -8px rgb(0 0 0 / 0.35); transition: background-color 0.15s ease, box-shadow 0.15s ease; }
+  .c-video__icon { display: grid; place-items: center; width: clamp(28px, 5cqw, 38px); aspect-ratio: 1; border-radius: 50%; background: #161616; color: #fff; }
   .c-video__icon svg { width: 44%; height: 44%; margin-left: 8%; fill: currentColor; }
-  .c-video__len { opacity: 0.75; font-variant-numeric: tabular-nums; }
-  .c-video__play:hover, .c-video__play:focus-visible { filter: brightness(1.15); }
-  .c-video__play:focus-visible { outline: 2px solid var(--on-brown); outline-offset: 3px; }
+  .c-video__len { color: #5b5b5b; font-variant-numeric: tabular-nums; }
+  /* white on the blue cover, so it reads as the thing to press; on hover the cover dims a touch and the button turns pure white */
+  .c-video::after { content: ''; position: absolute; inset: 0; z-index: 1; background: rgb(0 0 0 / 0.14); opacity: 0; pointer-events: none; transition: opacity 0.15s ease; }
+  .c-video:not(.is-started):hover::after { opacity: 1; }
+  .c-video:not(.is-started):hover .c-video__play, .c-video__play:focus-visible { background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), 0 12px 28px -8px rgb(0 0 0 / 0.45); }
+  .c-video__play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .c-video::after, .c-video__play { transition: none; } }
   .c-video.is-started .c-video__play { display: none; }
   .c-video__caption { margin: 12px 0 0; font-family: var(--sans); font-size: 15px; line-height: 22px; color: var(--muted); }
   .c-video__unmute {

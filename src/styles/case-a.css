@@ -169,7 +169,7 @@
 @media (min-width: 701px) { .a-next__text { padding-top: 1rem; } }
 .a-next__title { display: block; margin-top: 12px; font-family: var(--serif); font-weight: 600; font-size: var(--t-body); line-height: 1.5; text-wrap: balance; }
 .a-next__link:hover .a-next__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-.a-next__thumb { display: block; width: 100%; height: auto; aspect-ratio: 350 / 240; object-fit: cover; }
+.a-next__thumb { display: block; width: 100%; height: auto; } /* the next case's cover whole, in its own shape (never cropped) */
 
 /* ---------- Rail: the section names in the left margin. It starts open beside the first section,
    sticks as the page scrolls, and after ~350px folds to the left into its strokes (CaseA's script

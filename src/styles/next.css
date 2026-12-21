@@ -72,6 +72,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; } /* the page never scrolls sideways (clip, not hidden: sticky elements keep working) */
 body {
   margin: 0;
   background-color: var(--bg);
