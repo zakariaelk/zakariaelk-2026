@@ -175,7 +175,10 @@ svg[data-frame="28"] > [data-f="28"], svg[data-frame="29"] > [data-f="29"], svg[
 .cs-seq__screen { height: 86%; width: auto; max-width: 92%; object-fit: contain; border-radius: 14px; box-shadow: 0 20px 44px -20px rgb(0 0 0 / 0.5); }
 /* landscape slides: the frame itself, full width */
 .cs-seq--landscape .cs-seq__stage { height: auto; background: none; }
-.cs-seq--landscape .cs-seq__screen { width: 100%; height: auto; max-width: none; border-radius: 0; box-shadow: none; }
+.cs-seq--landscape .cs-seq__screen { width: 100%; height: auto; max-width: none; border-radius: var(--v-radius); box-shadow: none; }
+/* round corners on the story's visuals (phone screens keep their own), the cover and the next case's thumbnail */
+.cs-simple .a-story :is(.cs-figure:not(.cs-figure--phone), .cs-pair, .carousel-chapter, .media-video:not(.media-video--phone)) :is(img, video),
+.cs-simple .a-case__hero .v-frame :is(img, video), .cs-simple .a-next__thumb { border-radius: var(--v-radius); }
 /* previous · dots · next */
 .cs-seq__nav { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; }
 .cs-seq__arrow { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--cs-rule-strong); border-radius: 50%; background: none; color: var(--cs-title); cursor: pointer; }
@@ -232,6 +235,13 @@ svg[data-frame="28"] > [data-f="28"], svg[data-frame="29"] > [data-f="29"], svg[
 .lbz__stage { width: 100%; height: 100%; display: grid; place-items: center; cursor: zoom-out; }
 .lbz__frame { position: relative; display: block; }
 .lbz__img { display: block; max-width: 95vw; max-height: 95dvh; width: auto; height: auto; transform-origin: center; touch-action: none; } /* the script zooms it */
+.lbz__img { cursor: zoom-in; user-select: none; -webkit-user-drag: none; }
+.lbz.is-zoomed .lbz__img { cursor: grab; }
+.lbz.is-dragging .lbz__img { cursor: grabbing; }
+/* the zoom hint, mouse only, faint at the top */
+.lbz__hint { position: fixed; top: 14px; left: 50%; z-index: 3; margin: 0; padding: 6px 12px; translate: -50% 0; border-radius: 999px; background: rgb(255 255 255 / 0.1); color: rgb(255 255 255 / 0.75); font-family: var(--sans); font-size: 13px; line-height: 1.3; pointer-events: none; }
+.lbz.is-zoomed .lbz__hint { opacity: 0; }
+@media (hover: none) { .lbz__hint { display: none; } }
 .lbz__frame { overflow: visible; }
 .lbz .cs-zoom { width: 48px; height: 48px; }
 .lbz .cs-zoom svg { width: 26px; height: 26px; }
@@ -418,7 +428,7 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 /* their subheadings a step below the title: body size, still bold */
 .cs-simple .a-story h2.is-title ~ h3 { font-size: var(--body); line-height: var(--body-lh); margin-bottom: 12px; }
 /* markdown images and their italic captions */
-.cs-simple .a-story .is-media img { display: block; width: 100%; height: auto; border-radius: 0; }
+.cs-simple .a-story .is-media img { display: block; width: 100%; height: auto; margin-inline: auto; border-radius: var(--v-radius); }
 .cs-simple .a-story .is-caption { max-width: none; margin: 12px 0 40px; text-align: center; font-family: var(--sans); font-size: var(--small); line-height: var(--small-lh); color: var(--cs-caption); }
 .cs-simple .a-story .is-caption em { font-style: normal; }
 .cs-simple .a-story .is-media:has(+ .is-caption) { margin-bottom: 0; }
@@ -798,3 +808,24 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 /* {% aside %}: the author stepping out of the story (a scope note, a personal aside): italic, with space around it */
 .cs-simple .a-story p.cs-aside { margin-top: 48px; margin-bottom: 48px; font-style: italic; }
 .cs-simple .a-story .cs-block--result.cs-block--plain > p:not(.cs-block__title, .cs-block__source) + p { padding-top: 14px; } /* a callout of several paragraphs: one rule, spaced lines */
+
+/* No visual taller than the window: each as big as its column allows but always seen whole, and never wider than its
+   own file (--ar: width / height, --nat: the file's width, both set by case-enhance.ts). The image fills its box, so the
+   zoom button stays on its corner. case-wide.css does the same for the wide visuals from 1200px. */
+.cs-simple { --v-max-h: calc(100svh - 80px); }
+.cs-simple .a-story :is(.cs-figure, .is-media, .cs-seq--landscape, .carousel-chapter, .media-video)[style*='--ar'] {
+  width: min(100%, var(--nat, 100vw), calc(var(--v-max-h) * var(--ar))); margin-inline: auto;
+}
+.cs-simple .a-case__hero > .v-frame[style*='--ar'] { width: min(100%, var(--nat, 100vw), calc(var(--v-max-h) * var(--ar))); margin-inline: auto; }
+.cs-simple .c-video-fig { width: min(100%, calc(var(--v-max-h) * 16 / 9)); margin-inline: auto; }
+@media (max-width: 767px) { .cs-simple .a-story .carousel-chapter[style*='--ar'] { width: auto; margin-inline: calc(-1 * var(--side)); } } /* phones: the carousel stays edge to edge */
+/* a row of images in one paragraph (case-enhance.ts .is-gallery): side by side, each as big as its column allows and
+   never taller than the window */
+.cs-simple .a-story .is-gallery { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 16px; align-items: start; max-width: var(--col); margin: 40px auto; }
+.cs-simple .a-story .is-gallery img { display: block; width: min(100%, calc(var(--v-max-h) * var(--ar, 100))); height: auto; margin-inline: auto; border-radius: var(--v-radius); }
+
+/* reading progress (case-enhance.ts): a 3px line down the right edge, filling from the top as the story is read */
+.a-progress { position: fixed; top: 0; right: 0; bottom: 0; z-index: 40; width: 3px; background: color-mix(in srgb, var(--ink, #161616) 10%, transparent); pointer-events: none; }
+.a-progress span { display: block; height: 100%; background: var(--ink, #161616); transform: scaleY(0); transform-origin: top; }
+@media (max-width: 767px) { .a-progress { width: 2px; } }
+@media print { .a-progress { display: none; } }

@@ -10,6 +10,14 @@ const body = document.querySelector<HTMLElement>('[data-story]');
 if (body) {
   // Markdoc wraps the body in its own <article>
   body.querySelectorAll<HTMLParagraphElement>(':scope > p, :scope > article > p').forEach((p) => {
+    // several images and nothing else: a row of visuals side by side (.is-gallery), each knowing its shape (--ar)
+    const imgs = [...p.children].filter((c) => c.tagName === 'IMG') as HTMLImageElement[];
+    if (imgs.length > 1 && imgs.length === p.children.length && !p.textContent?.trim()) {
+      p.classList.add('is-gallery');
+      p.style.setProperty('--n', String(imgs.length));
+      imgs.forEach((i) => { const w = Number(i.getAttribute('width')), h = Number(i.getAttribute('height')); if (w && h) i.style.setProperty('--ar', String(w / h)); });
+      return;
+    }
     const only = p.children.length === 1 && p.textContent?.trim() === p.firstElementChild?.textContent?.trim() ? p.firstElementChild : null;
     if (!only) return;
     if (only.tagName === 'STRONG') p.classList.add(/^results?$/i.test(only.textContent!.trim()) ? 'is-result' : 'is-lead');
@@ -63,4 +71,49 @@ if (body) {
       v.addEventListener('play', () => { delete v.dataset.held; });
     });
   }
+}
+
+// Visuals: each box learns its media's shape (--ar: width / height) and the file's own width (--nat), so the CSS can
+// size it as big as the column or the wide width allows, never taller than the window (seen whole without scrolling)
+// and never wider than the file (not stretched). The image fills the box, so the zoom button stays on its corner.
+const shape = (box: HTMLElement) => {
+  const m = box.querySelector<HTMLImageElement | HTMLVideoElement>('img, video');
+  if (!m) return;
+  const set = (w: number, h: number, nat: boolean) => {
+    if (!w || !h) return;
+    box.style.setProperty('--ar', String(w / h));
+    if (nat) box.style.setProperty('--nat', `${w}px`);
+  };
+  const w = Number(m.getAttribute('width')), h = Number(m.getAttribute('height'));
+  if (m instanceof HTMLVideoElement) {
+    // a video: never wider than its own frames (it would look soft), from its file once the size is known
+    if (w && h) box.style.setProperty('--ar', String(w / h));
+    const fromFile = () => set(m.videoWidth, m.videoHeight, true);
+    if (m.readyState >= 1) fromFile(); else m.addEventListener('loadedmetadata', fromFile, { once: true });
+  } else if (w && h) set(w, h, true);
+  else { const i = m as HTMLImageElement; const fromFile = () => set(i.naturalWidth, i.naturalHeight, true); if (i.complete && i.naturalWidth) fromFile(); else i.addEventListener('load', fromFile, { once: true }); }
+};
+document.querySelectorAll<HTMLElement>('.a-story :is(.cs-figure, .is-media, .cs-seq--landscape, .carousel-chapter, .media-video), .a-case__hero > .v-frame').forEach(shape);
+
+// Reading progress: a thin vertical line on the right edge that fills from the top as the story is read (empty at its
+// start, full at its end). Decorative: the side menu and the headings carry the place in the case.
+const story = document.querySelector<HTMLElement>('.cs-simple .a-story');
+if (story) {
+  const bar = document.createElement('div');
+  bar.className = 'a-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = '<span></span>';
+  document.body.append(bar);
+  const fill = bar.firstElementChild as HTMLElement;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const r = story.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    fill.style.transform = `scaleY(${p})`;
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  update();
 }

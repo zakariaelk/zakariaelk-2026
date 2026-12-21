@@ -93,7 +93,7 @@
 
 /* Figures: wide by default, a column-wide option, before (grey) / after (blue) labels */
 .a-story .cs-figure { margin-top: clamp(40px, calc(40px + 24 * (100vw - 768px) / 512), 64px); margin-bottom: clamp(40px, calc(40px + 24 * (100vw - 768px) / 512), 64px); }
-.a-story .cs-figure img, .a-story .cs-figure video { display: block; width: 100%; height: auto; }
+.a-story .cs-figure img, .a-story .cs-figure video { display: block; width: 100%; height: auto; margin-inline: auto; }
 .a-story .cs-figure figcaption, .a-story .cs-pair > figcaption { max-width: 860px; margin: 12px auto 0; font-family: var(--sans); font-size: clamp(14px, calc(14px + 2 * (100vw - 768px) / 512), 16px); line-height: 1.5; color: var(--muted); }
 .a-story .cs-frame__label, .a-story .cs-frame__labels span { display: inline-block; margin: 0 0 10px; padding: 3px 10px; font-family: var(--sans); font-size: 14px; line-height: 1.4; }
 .a-story .cs-frame--before .cs-frame__label, .a-story .cs-frame__labels span:first-child { background: var(--c-grey-tint); color: var(--ink); }
@@ -169,7 +169,7 @@
 @media (min-width: 701px) { .a-next__text { padding-top: 1rem; } }
 .a-next__title { display: block; margin-top: 12px; font-family: var(--serif); font-weight: 600; font-size: var(--t-body); line-height: 1.5; text-wrap: balance; }
 .a-next__link:hover .a-next__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-.a-next__thumb { display: block; width: 100%; height: auto; aspect-ratio: 350 / 240; object-fit: cover; }
+.a-next__thumb { display: block; width: 100%; height: auto; } /* the next case's cover whole, in its own shape (never cropped) */
 
 /* ---------- Rail: the section names in the left margin. It starts open beside the first section,
    sticks as the page scrolls, and after ~350px folds to the left into its strokes (CaseA's script

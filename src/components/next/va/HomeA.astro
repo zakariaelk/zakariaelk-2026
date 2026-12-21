@@ -17,7 +17,7 @@ import FramedMedia from '../FramedMedia.astro';
 import ProjectTeaser from '../../video/ProjectTeaser.astro';
 import ContactA from './ContactA.astro';
 import IntroA from './IntroA.astro';
-import { blob, cutMask, tabCut, unevenRect } from '../../../lib/papercut';
+import { blob, cutMask, tabCut } from '../../../lib/papercut'; // paper cuts on buttons, tabs and band edges; visuals are plain with round corners
 import { workList, caseHref, home, CASE } from '../../../lib/versions';
 import '../../../styles/next-a.css';
 import '../../../styles/next-a-looks.css';
@@ -80,7 +80,7 @@ const mark = highlight ? ['a-mark', highlight === 'peach' && 'a-mark--peach'] : 
                 </div>
                 <div class="a-screen__visual">
                   {layout === 'screen-2' && <span class="n-tag a-screen__client" style={`--tab:${tabCut(5 + i * 4)}`}>{orgOf(p)}</span>}
-                  <FramedMedia frame={false} cut={unevenRect(31 + i * 7, 0.6)} image={poster ?? p.data.cover} video={video} posterSrc={posterSrc} alt={`${orgOf(p)}: ${p.data.projectName ?? p.data.title}`} eager={i === 0} />
+                  <FramedMedia frame={false} image={poster ?? p.data.cover} video={video} posterSrc={posterSrc} alt={`${orgOf(p)}: ${p.data.projectName ?? p.data.title}`} eager={i === 0} />
                 </div>
               </a>
             </article>
@@ -98,7 +98,7 @@ const mark = highlight ? ['a-mark', highlight === 'peach' && 'a-mark--peach'] : 
                     {button && <a class="a-cta a-feat__cta" href={caseHref(caseRoot, p.id)}><span class="a-cta__paper" data-ring={String(41 + i * 6)} aria-hidden="true"></span>View case study<span class="a-cta__eye" set:html={eye()} /></a>}
                   </div>
                   <div class="a-feat__visual">
-                    <ProjectTeaser cut={unevenRect(31 + i * 7, 0.8)} src={leadVideo} poster={leadPoster ?? ''} caseHref={caseHref(caseRoot, p.id)} fullHref={`${caseHref(caseRoot, p.id)}?play=1#full-video`} label="Play the full INSO alerts video" />
+                    <ProjectTeaser src={leadVideo} poster={leadPoster ?? ''} caseHref={caseHref(caseRoot, p.id)} fullHref={`${caseHref(caseRoot, p.id)}?play=1#full-video`} label="Play the full INSO alerts video" />
                   </div>
                 </div>
               </article>
@@ -115,7 +115,7 @@ const mark = highlight ? ['a-mark', highlight === 'peach' && 'a-mark--peach'] : 
                   {button && <span class="a-cta a-feat__cta" aria-hidden="true"><span class="a-cta__paper" data-ring={String(41 + i * 6)}></span>View case study<span class="a-cta__eye" set:html={eye()} /></span>}
                 </div>
                 <div class="a-feat__visual">
-                  <FramedMedia frame={false} cut={unevenRect(31 + i * 7, 0.8)} image={poster ?? p.data.cover} video={video} posterSrc={posterSrc} alt={p.data.coverAlt || `${orgOf(p)}: ${p.data.projectName ?? p.data.title}`} sizes="(min-width: 900px) 54vw, 92vw" eager={i === 0} class={p.data.coverCrop === 'left' ? 'v-frame--left' : undefined} />
+                  <FramedMedia frame={false} image={poster ?? p.data.cover} video={video} posterSrc={posterSrc} alt={p.data.coverAlt || `${orgOf(p)}: ${p.data.projectName ?? p.data.title}`} sizes="(min-width: 900px) 54vw, 92vw" eager={i === 0} class={p.data.coverCrop === 'left' ? 'v-frame--left' : undefined} />
                 </div>
               </a>
             </article>
@@ -151,7 +151,7 @@ const mark = highlight ? ['a-mark', highlight === 'peach' && 'a-mark--peach'] : 
 
   <!-- the list's hover preview: outside the paper bands, whose filters would trap a fixed position -->
   <div class="a-peek" aria-hidden="true">
-    <div class="a-peek__card" style={`--cut:${unevenRect(77, 0.6)}`}>
+    <div class="a-peek__card">
       {peeks.map((src) => <img data-src={src} alt="" width="720" height="432" decoding="async" />)}
     </div>
   </div>

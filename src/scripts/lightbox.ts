@@ -1,7 +1,9 @@
 // Enlarge, on every image of the story (not videos, not the chart; a sequence enlarges the screen it shows): a small
 // round magnifier-plus in the bottom-right corner. It, or the image, opens the image full screen (the 2x file, up to
-// 95% of the window, on a dark backdrop); there the button is a magnifier-minus, and a click anywhere, it, or Esc
-// closes. Focus goes into the view and back to the button; the page doesn't scroll while it's open. On touch screens
+// 95% of the window, on a dark backdrop); there the button is a magnifier-minus, and a click outside the image, it, or Esc
+// closes. With a mouse: the wheel (or a trackpad pinch) zooms at the pointer, a click on the image zooms in to the file's
+// own size there (again to fit), dragging moves a zoomed image, + / - / 0 on the keyboard zoom too; up to twice the
+// file's own pixels, so the small text on a board or diagram can be read. Focus goes into the view and back to the button; the page doesn't scroll while it's open. On touch screens
 // the image itself zooms: pinch, or double-tap a spot (again to fit); one finger moves a zoomed image around; a tap
 // outside the image (or the button) closes. No animation. From a slideshow it has previous / next arrows (and the arrow
 // keys) and a strip of all its screens at the bottom, which move the slideshow too; a long screen is shown at a readable width and scrolls; numbered badges on an
@@ -16,6 +18,7 @@ dlg.setAttribute('aria-label', 'Enlarged image');
 const ARROW = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 dlg.setAttribute('aria-describedby', 'lbz-cap');
 dlg.innerHTML = `<div class="lbz__stage"><div class="lbz__frame"><img class="lbz__img" alt=""><button type="button" class="cs-zoom" aria-label="Close enlarged image">${MINUS}</button></div><p class="lbz__cap" id="lbz-cap" hidden></p></div>`
+  + '<p class="lbz__hint" aria-hidden="true">Scroll or click to zoom · drag to move</p>'
   + `<button type="button" class="lbz__arrow lbz__arrow--prev" data-lbz-step="-1" aria-label="Previous screen" hidden>${ARROW('M14.5 6l-6 6 6 6')}</button>`
   + `<button type="button" class="lbz__arrow lbz__arrow--next" data-lbz-step="1" aria-label="Next screen" hidden>${ARROW('M9.5 6l6 6-6 6')}</button>`
   + '<div class="lbz__thumbs" hidden></div>';
@@ -106,23 +109,28 @@ dlg.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft' && seq) { e.preventDefault(); step(-1); }
 });
 dlg.addEventListener('click', (e) => {
-  if ((touched || dlg.classList.contains('is-tall')) && e.target === big) return; // a long screen is scrolled, not closed
+  if (e.target === big) return; // the image zooms (mouse and touch handle it below), it doesn't close
+  if ((e.target as Element).closest('.lbz__hint')) return;
   dlg.close();
 });
 
 // ---------- touch zoom: pinch, double-tap, one-finger pan, on the image itself ----------
 const frame = dlg.querySelector<HTMLElement>('.lbz__frame')!;
 let scale = 1, x = 0, y = 0, touched = false;
-const apply = () => { big.style.transform = scale === 1 ? '' : `translate(${x}px, ${y}px) scale(${scale})`; };
+const apply = () => { big.style.transform = scale === 1 ? '' : `translate(${x}px, ${y}px) scale(${scale})`; dlg.classList.toggle('is-zoomed', scale > 1); };
 const clamp = () => {
   const r = frame.getBoundingClientRect(), w = r.width, h = r.height; // the image's fitted size (its frame doesn't move)
   const mx = Math.max(0, (w * scale - innerWidth) / 2 + 24), my = Math.max(0, (h * scale - innerHeight) / 2 + 24);
   x = Math.min(mx, Math.max(-mx, x)); y = Math.min(my, Math.max(-my, y));
 };
 function reset() { scale = 1; x = 0; y = 0; apply(); }
+// how far it zooms: at least 4x, and up to twice the file's own pixels (a big board's small text becomes readable)
+const maxScale = () => { const w = frame.getBoundingClientRect().width || 1; return Math.max(4, (big.naturalWidth / w) * 2); };
+// the file's own size: 1 image pixel to 1 screen pixel (at least 2.5x)
+const nativeScale = () => { const w = frame.getBoundingClientRect().width || 1; return Math.min(maxScale(), Math.max(2.5, big.naturalWidth / w)); };
 // zoom to s keeping the screen point (cx, cy) where it is
 const zoomAt = (s: number, cx: number, cy: number) => {
-  s = Math.min(5, Math.max(1, s));
+  s = Math.min(maxScale(), Math.max(1, s));
   const r = frame.getBoundingClientRect(), ox = r.left + r.width / 2, oy = r.top + r.height / 2; // the fitted image's centre
   x = cx - ox - ((cx - ox - x) * s) / scale; y = cy - oy - ((cy - oy - y) * s) / scale;
   scale = s;
@@ -196,3 +204,35 @@ document.querySelectorAll<HTMLElement>('.a-story .cs-seq__stage').forEach((stage
 document.querySelectorAll<HTMLElement>('.a-story .carousel-stage').forEach((stage) => add(stage, () => stage.querySelector<HTMLImageElement>('img.is-active') ?? stage.querySelector('img')));
 // long pages in a screen: the enlarge button sits on the screen, not in what scrolls
 document.querySelectorAll<HTMLElement>('.a-story .cs-scrollshot .dev__screen').forEach((screen) => { if (screen.querySelector('img')) add(screen, () => screen.querySelector<HTMLImageElement>('[data-scrollshot]:not([hidden]) img')); }); // the version shown
+
+// ---------- mouse zoom: wheel or trackpad pinch at the pointer, click to zoom in / back, drag to move ----------
+dlg.addEventListener('wheel', (e) => {
+  if (dlg.classList.contains('is-tall') && !e.ctrlKey && scale === 1) return; // a long screen scrolls; pinch still zooms
+  e.preventDefault();
+  zoomAt(scale * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), e.clientX, e.clientY);
+}, { passive: false });
+let drag: { mx: number; my: number; x: number; y: number; moved: boolean } | null = null;
+big.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  e.preventDefault(); // no native image drag
+  drag = { mx: e.clientX, my: e.clientY, x, y, moved: false };
+  big.setPointerCapture(e.pointerId);
+});
+big.addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerType !== 'mouse') return;
+  const dx = e.clientX - drag.mx, dy = e.clientY - drag.my;
+  if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+  if (drag.moved && scale > 1) { x = drag.x + dx; y = drag.y + dy; clamp(); apply(); dlg.classList.add('is-dragging'); }
+});
+big.addEventListener('pointerup', (e) => {
+  if (!drag || e.pointerType !== 'mouse') return;
+  const wasDrag = drag.moved; drag = null; dlg.classList.remove('is-dragging');
+  if (wasDrag) return;
+  if (scale > 1) reset(); else zoomAt(nativeScale(), e.clientX, e.clientY);
+});
+dlg.addEventListener('keydown', (e) => {
+  const r = frame.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomAt(scale * 1.5, cx, cy); }
+  else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomAt(scale / 1.5, cx, cy); }
+  else if (e.key === '0') { e.preventDefault(); reset(); }
+});
