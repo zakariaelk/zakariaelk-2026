@@ -64,3 +64,21 @@ if (body) {
     });
   }
 }
+
+// Visuals: each box learns its media's shape (--ar: width / height) and the file's own width (--nat), so the CSS can
+// size it as big as the column or the wide width allows, never taller than the window (seen whole without scrolling)
+// and never wider than the file (not stretched). The image fills the box, so the zoom button stays on its corner.
+const shape = (box: HTMLElement) => {
+  const m = box.querySelector<HTMLImageElement | HTMLVideoElement>('img, video');
+  if (!m) return;
+  const set = (w: number, h: number, nat: boolean) => {
+    if (!w || !h) return;
+    box.style.setProperty('--ar', String(w / h));
+    if (nat) box.style.setProperty('--nat', `${w}px`);
+  };
+  const w = Number(m.getAttribute('width')), h = Number(m.getAttribute('height'));
+  if (w && h) set(w, h, m.tagName === 'IMG');
+  else if (m instanceof HTMLVideoElement) m.addEventListener('loadedmetadata', () => set(m.videoWidth, m.videoHeight, false), { once: true });
+  else (m as HTMLImageElement).addEventListener('load', () => set((m as HTMLImageElement).naturalWidth, (m as HTMLImageElement).naturalHeight, true), { once: true });
+};
+document.querySelectorAll<HTMLElement>('.a-story :is(.cs-figure, .is-media, .cs-seq--landscape, .carousel-chapter, .media-video), .a-case__hero > .v-frame').forEach(shape);

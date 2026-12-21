@@ -93,7 +93,7 @@
 
 /* Figures: wide by default, a column-wide option, before (grey) / after (blue) labels */
 .a-story .cs-figure { margin-top: clamp(40px, calc(40px + 24 * (100vw - 768px) / 512), 64px); margin-bottom: clamp(40px, calc(40px + 24 * (100vw - 768px) / 512), 64px); }
-.a-story .cs-figure img, .a-story .cs-figure video { display: block; width: 100%; height: auto; }
+.a-story .cs-figure img, .a-story .cs-figure video { display: block; width: 100%; height: auto; margin-inline: auto; }
 .a-story .cs-figure figcaption, .a-story .cs-pair > figcaption { max-width: 860px; margin: 12px auto 0; font-family: var(--sans); font-size: clamp(14px, calc(14px + 2 * (100vw - 768px) / 512), 16px); line-height: 1.5; color: var(--muted); }
 .a-story .cs-frame__label, .a-story .cs-frame__labels span { display: inline-block; margin: 0 0 10px; padding: 3px 10px; font-family: var(--sans); font-size: 14px; line-height: 1.4; }
 .a-story .cs-frame--before .cs-frame__label, .a-story .cs-frame__labels span:first-child { background: var(--c-grey-tint); color: var(--ink); }

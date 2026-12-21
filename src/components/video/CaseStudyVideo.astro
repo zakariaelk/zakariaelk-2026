@@ -1,15 +1,14 @@
 ---
-// A case study's full video (docs: brief-teaser-full-video-cta): cut like a piece of paper (the home covers' cut),
-// its poster behind a "Play video · 1:27" button in the bottom-left corner, a "Watch: …" caption under it; the
+// A case study's full video (docs: brief-teaser-full-video-cta): round corners like the other visuals,
+// its poster behind a "Play video · 1:27" button in the bottom-left corner (a click anywhere on the poster plays it too), a "Watch: …" caption under it; the
 // native controls once it plays. No autoplay. Opened from a teaser's "Full video" link (?play=1 or #full-video), it scrolls into view
 // and plays with sound; if the browser blocks sound, it plays muted with an "Unmute" button. The
 // query and hash are then removed, so a refresh doesn't play it again.
-import { unevenRect } from '../../lib/papercut';
 interface Props { src: string; poster: string; title: string; length?: string; caption?: string; note?: string } // note: a second line under the caption
 const { src, poster, title, length, caption, note } = Astro.props;
 ---
 <figure class="c-video-fig">
-<section class="c-video" id="full-video" aria-label={title} data-case-video style={`clip-path:${unevenRect(29, 0.5)}`}>
+<section class="c-video" id="full-video" aria-label={title} data-case-video>
   <video src={src} poster={poster} width="1920" height="1080" playsinline preload="metadata"></video>
   <button type="button" class="c-video__play" aria-label={`Play video${length ? `, ${length}` : ''}`}>
     <span class="c-video__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
@@ -31,7 +30,8 @@ const { src, poster, title, length, caption, note } = Astro.props;
   if (box) {
     const video = box.querySelector('video')!;
     const start = () => { box.classList.add('is-started'); video.controls = true; video.play().catch(() => {}); };
-    box.querySelector('.c-video__play')!.addEventListener('click', start);
+    // a click anywhere on the poster starts it too, not only on the button
+    box.addEventListener('click', (e) => { if (!box.classList.contains('is-started') && !(e.target as Element).closest('.c-video__unmute')) start(); });
     video.addEventListener('play', () => { box.classList.add('is-started'); video.controls = true; });
   }
   if (box && (url.searchParams.get('play') === '1' || url.hash === '#full-video')) {
@@ -60,7 +60,8 @@ const { src, poster, title, length, caption, note } = Astro.props;
   .c-video-fig { margin: 0; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.08)) drop-shadow(0 8px 16px rgb(0 0 0 / 0.06)); }
   .c-video video { display: block; width: 100%; height: 100%; }
   /* "Play video · 1:27", bottom left, sized from the player's width */
-  .c-video { container-type: inline-size; }
+  .c-video { container-type: inline-size; border-radius: var(--v-radius, 0); overflow: hidden; }
+  .c-video:not(.is-started) { cursor: pointer; }
   .c-video__play { position: absolute; left: max(12px, 3cqw); bottom: max(12px, 3cqw); display: inline-flex; align-items: center; gap: clamp(8px, 1.4cqw, 12px); padding: clamp(4px, 0.8cqw, 7px) clamp(14px, 2.2cqw, 20px) clamp(4px, 0.8cqw, 7px) clamp(4px, 0.8cqw, 7px); border: 0; border-radius: 999px; background: var(--brown); color: var(--on-brown); font-family: var(--sans); font-size: clamp(14px, 2.2cqw, 17px); line-height: 1.2; cursor: pointer; box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.5); }
   .c-video__icon { display: grid; place-items: center; width: clamp(28px, 5cqw, 38px); aspect-ratio: 1; border-radius: 50%; background: var(--on-brown); color: var(--brown); }
   .c-video__icon svg { width: 44%; height: 44%; margin-left: 8%; fill: currentColor; }
