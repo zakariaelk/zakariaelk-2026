@@ -76,14 +76,8 @@
     padding-bottom: calc(var(--cw) * 0.0712); /* 96px at 1440 */
   }
 }
-@media (min-width: 701px) and (max-width: 1023px) { .a-hero:has(.a-more) { min-height: min(54.17vw, calc(84svh - var(--head-h))); } }
-/* home, phones and tablets: only as tall as its text, so the first case shows sooner. The headline keeps room for
-   three lines, the most the typed words take, so the text below it never jumps */
-@media (max-width: 1023px) {
-  .a-hero:has(.a-more) { min-height: 0; justify-content: flex-start; padding-top: 56px; padding-bottom: 88px; }
-  .a-hero:has(.a-more) .a-lead { min-height: 3.6em; }
-}
-@media (min-width: 701px) and (max-width: 1023px) { .a-hero:has(.a-more) { padding-top: 64px; padding-bottom: 96px; } }
+@media (max-width: 700px) { .a-hero:has(.a-more) { min-height: calc(0.8 * (84svh - var(--head-h)) + 22px); } } /* home, phones: 20% less empty space above and below the text */
+@media (min-width: 701px) and (max-width: 1023px) { .a-hero:has(.a-more) { min-height: calc(0.8 * min(54.17vw, calc(84svh - var(--head-h))) + 35px); } } /* tablets: the same, 20% less */
 /* home: the first sentence ~1.28× the featured titles (36 / 46 / 54px); the second at the case
    studies' body size on large screens, never below the phone's 28px */
 .a-statement--about { font-weight: 600; } /* the same title weight as the home hero */
