@@ -197,6 +197,7 @@
 /* every visual has round corners, the paper-cut ones too (the corner rounds off where the cut meets it) */
 .v-a { --v-radius: clamp(8px, 1.1vw, 16px); }
 .a-feat .v-frame img, .a-feat .v-frame video, .a-screen .v-frame img, .a-screen .v-frame video, .a-feat .p-teaser { border-radius: var(--v-radius); }
+.a-feat--lead .v-frame img { aspect-ratio: 6 / 5; } /* the first card (the alerts case's two phones) keeps a near-square frame on phones too, so the phones aren't cut in half */
 .a-feat__link:hover .a-feat__title, .a-screen__link:hover .a-screen__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
 .a-meta { display: grid; gap: 28px; }
 .a-meta dt { font-family: var(--serif); font-weight: 500; font-size: var(--a-meta); line-height: 1.4; }
