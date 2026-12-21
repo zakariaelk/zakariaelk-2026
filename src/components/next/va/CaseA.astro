@@ -25,6 +25,7 @@ import '../../../styles/next-a-looks.css';
 import '../../../styles/case-a.css';
 import '../../../styles/media-a.css';
 import '../../../styles/case-simple.css'; // scoped to .cs-simple, so the classic format doesn't change
+import '../../../styles/case-wide.css'; // from 1200px: a 1400px page, section titles left of the text, wide visuals
 
 // format: 'simple' (default) or 'classic' (the INSO case's older Full and Short versions)
 // compare: a small "versions" tooltip beside the title, linking the full, short and simple versions of the INSO case
@@ -108,6 +109,8 @@ const nav = [{ id: 'top', label: 'Intro' }, ...sections];
       </nav>
     </div>
   )}
+  <!-- the top: title, cover and intro; from 1200px the title and intro on the left, the cover on the right (styles/case-wide.css) -->
+  <div class:list={['a-opening', (fullVideo || !d.hideCover) && 'has-cover']}>
   <header class="a-wrap a-case" id="top">
     {reviewNote && <p class="a-case__review">{reviewNote}</p>}
     <p class="a-case__label">{labelOf(d)}</p>
@@ -137,7 +140,7 @@ const nav = [{ id: 'top', label: 'Intro' }, ...sections];
   </header>
 
   {(fullVideo || !d.hideCover) && <div class="a-wrap a-case__hero">
-    {fullVideo ? <CaseStudyVideo src={fullVideo.src} poster={fullVideo.poster} length={fullVideo.length} title={fullVideo.caption ?? 'One alert, a different turn: the story in one minute'} caption={fullVideo.caption} note={fullVideo.note} /> : <FramedMedia frame={false} cut={simple ? unevenRect(29, 0.5) : undefined} image={d.cover} alt={`${labelOf(d)}: ${d.projectName ?? d.title}`} sizes={simple ? '(min-width: 760px) 680px, 100vw' : '(min-width: 1440px) 1340px, 100vw'} eager />}
+    {fullVideo ? <CaseStudyVideo src={fullVideo.src} poster={fullVideo.poster} length={fullVideo.length} title={fullVideo.caption ?? 'One alert, a different turn: the story in one minute'} caption={fullVideo.caption} note={fullVideo.note} /> : <FramedMedia frame={false} cut={simple ? unevenRect(29, 0.5) : undefined} image={d.cover} alt={`${labelOf(d)}: ${d.projectName ?? d.title}`} sizes={simple ? '(min-width: 1200px) 760px, (min-width: 760px) 680px, 100vw' : '(min-width: 1440px) 1340px, 100vw'} eager />}
   </div>}
 
   <div class="a-wrap">
@@ -173,6 +176,7 @@ const nav = [{ id: 'top', label: 'Intro' }, ...sections];
         </a>
       )}
     </div>
+  </div>
   </div>
 
 

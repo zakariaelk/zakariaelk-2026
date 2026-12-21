@@ -1,0 +1,71 @@
+/* The case page from 1200px, after the first portfolio's layout (Cera Pro era, wp theme before Sept 2026):
+   a page up to 1400px wide. Top: label, title, lede and facts on the left, the cover on the right (as the featured
+   cases on the home page). Story: each section's title in a left column, the text in a 760px column on the right,
+   landscape visuals across the whole 1400px. Type one step up to suit the width. Below 1200px nothing changes.
+   Scoped to .cs-simple (the Simple format) like case-simple.css; loaded after it. */
+
+@media (min-width: 1200px) {
+  .cs-simple {
+    --wide: min(1400px, calc(100% - 2 * var(--side)));   /* the page (the story redefines it from its own width) */
+    --col: 760px;                                         /* the text column (about 70 characters a line) */
+    --lcol: calc(var(--wide) - var(--col));               /* left of the text: section titles */
+    --lab: min(260px, calc(var(--lcol) - 136px));         /* a section title's width, clear of the side rail */
+    --lab-gap: 96px;                                      /* section title to text */
+    --h1: 52px; --h1-lh: 60px;
+    --pt: 30px; --pt-lh: 40px;
+    --body: 23px; --body-lh: 36px;
+    --small: 16px; --small-lh: 24px;
+    --meta: 21px; --meta-lh: 31px;
+    --sec-gap: 128px;
+  }
+
+  /* ---------- Top: text left, cover right ---------- */
+  .cs-simple .a-opening.has-cover {
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--col); grid-template-rows: auto 1fr;
+    grid-template-areas: 'head cover' 'intro cover'; column-gap: var(--lab-gap);
+    width: min(1400px, calc(100% - 2 * var(--side))); margin-inline: auto;
+  }
+  .cs-simple .a-opening.has-cover > .a-wrap { max-width: none; margin: 0; padding-inline: 0; }
+  .cs-simple .a-opening.has-cover > .a-case { grid-area: head; }
+  .cs-simple .a-opening.has-cover > .a-case > * { max-width: none; margin-inline: 0; }
+  .cs-simple .a-opening.has-cover > .a-case__hero { grid-area: cover; align-self: start; max-width: none; }
+  .cs-simple .a-opening.has-cover > .a-wrap:last-child { grid-area: intro; }
+  .cs-simple .a-opening.has-cover .a-case__intro { max-width: none; margin: 40px 0 0; }
+  .cs-simple .a-opening.has-cover .a-case__lede:last-of-type { margin-bottom: 48px; }
+  /* no cover: the top lines up with the story's text column */
+  .cs-simple .a-opening:not(.has-cover) { width: min(1400px, calc(100% - 2 * var(--side))); margin-inline: auto; }
+  .cs-simple .a-opening:not(.has-cover) > .a-wrap { width: var(--col); max-width: none; margin: 0 0 0 auto; padding-inline: 0; }
+
+  /* ---------- Story: section titles left, text right, landscape visuals full width ---------- */
+  /* the page's width from the story's own (100cqw), so a scrollbar never makes it overflow */
+  .cs-simple .a-story.a-wrap { container-type: inline-size; --wide: min(1400px, 100cqw); --lcol: calc(var(--wide) - var(--col)); --lab: min(260px, calc(var(--lcol) - 136px)); }
+  .cs-simple.cs-simple .a-story > article { width: var(--wide); margin-inline: auto; padding-left: var(--lcol); box-sizing: border-box; }
+  /* a shared part of a case (a partial, rendered as its own article) lays out as part of the story */
+  .cs-simple.cs-simple .a-story > article > article { display: contents; }
+  /* the section title: in the flow but no height, so its top is exactly where the text beside it starts (the gap above
+     it collapses with the previous block's margin as before); its words hang into the left column */
+  .cs-simple.cs-simple .a-story article > h2 {
+    width: var(--lab); height: 0; margin: var(--sec-gap) 0 0 calc(-1 * (var(--lab) + var(--lab-gap))); overflow: visible;
+    font-size: 15px; line-height: 22px;
+  }
+  .cs-simple.cs-simple .a-story > article > h2:first-child, .cs-simple.cs-simple .a-story article > .cs-sec-icon + h2 { margin-top: 0; }
+  .cs-simple.cs-simple .a-story article > h2.is-title { font-size: var(--pt); line-height: var(--pt-lh); letter-spacing: -0.005em; }
+  .cs-simple.cs-simple .a-story article > h2 + *, .cs-simple.cs-simple .a-story > article > h2 + article > :first-child { margin-top: 0; }
+  /* the kicker's small caps sit on the paragraph title's first line */
+  .cs-simple.cs-simple .a-story article > h2:not(.is-title) { position: relative; top: calc((var(--pt-lh) - 22px) / 2); }
+
+  .cs-simple.cs-simple .a-story article > :is(
+    .cs-figure:not(.cs-figure--phone, .cs-figure--narrow, .cs-figure--text, .cs-figure--half, [data-orient='portrait']),
+    .cs-pair:not(.cs-pair--side),
+    .cs-seq--landscape,
+    .carousel-chapter,
+    .media-video:not(.media-video--portrait, .media-video--phone),
+    .is-media
+  ) { width: var(--wide); max-width: none; margin-left: calc(-1 * var(--lcol)); margin-right: 0; margin-block: 56px; }
+  /* before / after: side by side again, each as wide as the old single column */
+  .cs-simple.cs-simple .a-story article > .cs-pair:not(.cs-pair--side) .cs-pair__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+
+  /* the side rail stays folded to its strokes: the section titles are already in the left column */
+  .cs-simple .a-rail.is-open:not(:hover, :focus-within) { width: 40px; }
+  .cs-simple .a-rail.is-open:not(:hover, :focus-within) .a-rail__label { opacity: 0; transform: translateX(-12px); }
+}
