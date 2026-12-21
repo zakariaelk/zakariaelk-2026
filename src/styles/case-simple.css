@@ -811,3 +811,7 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 .cs-simple .a-case__hero > .v-frame[style*='--ar'] { width: min(100%, var(--nat, 100vw), calc(var(--v-max-h) * var(--ar))); margin-inline: auto; }
 .cs-simple .c-video-fig { width: min(100%, calc(var(--v-max-h) * 16 / 9)); margin-inline: auto; }
 @media (max-width: 767px) { .cs-simple .a-story .carousel-chapter[style*='--ar'] { width: auto; margin-inline: calc(-1 * var(--side)); } } /* phones: the carousel stays edge to edge */
+/* a row of images in one paragraph (case-enhance.ts .is-gallery): side by side, each as big as its column allows and
+   never taller than the window */
+.cs-simple .a-story .is-gallery { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 16px; align-items: start; max-width: var(--col); margin: 40px auto; }
+.cs-simple .a-story .is-gallery img { display: block; width: min(100%, calc(var(--v-max-h) * var(--ar, 100))); height: auto; margin-inline: auto; border-radius: var(--v-radius); }

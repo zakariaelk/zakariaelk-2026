@@ -10,6 +10,14 @@ const body = document.querySelector<HTMLElement>('[data-story]');
 if (body) {
   // Markdoc wraps the body in its own <article>
   body.querySelectorAll<HTMLParagraphElement>(':scope > p, :scope > article > p').forEach((p) => {
+    // several images and nothing else: a row of visuals side by side (.is-gallery), each knowing its shape (--ar)
+    const imgs = [...p.children].filter((c) => c.tagName === 'IMG') as HTMLImageElement[];
+    if (imgs.length > 1 && imgs.length === p.children.length && !p.textContent?.trim()) {
+      p.classList.add('is-gallery');
+      p.style.setProperty('--n', String(imgs.length));
+      imgs.forEach((i) => { const w = Number(i.getAttribute('width')), h = Number(i.getAttribute('height')); if (w && h) i.style.setProperty('--ar', String(w / h)); });
+      return;
+    }
     const only = p.children.length === 1 && p.textContent?.trim() === p.firstElementChild?.textContent?.trim() ? p.firstElementChild : null;
     if (!only) return;
     if (only.tagName === 'STRONG') p.classList.add(/^results?$/i.test(only.textContent!.trim()) ? 'is-result' : 'is-lead');
