@@ -507,10 +507,14 @@ html.is-logo-spin .n-brand__logo :is(.n-logo__big-shape, .n-logo__small-shape) {
 @media (max-width: 1023px) { .a-status { display: none; } }
 
 /* ---------- Entrance (home, scripts/enter-a.ts; html.is-enter is set before the first paint) ----------
-   a simple, quick fade: logo, nav, hero text and the first featured case; the rest is simply there */
-html.is-enter :is(.n-brand__logo, .n-nav, .n-burger, .n-theme--bar, .a-hero > *, .a-feat--lead) { opacity: 0; }
-html.is-enter.enter-in :is(.n-brand__logo, .n-nav, .n-burger, .n-theme--bar, .a-hero > *, .a-feat--lead) { opacity: 1; transition: opacity 0.45s ease; }
-html.is-enter.enter-in :is(.n-nav, .n-burger, .n-theme--bar) { transition-delay: 0.08s; }
-html.is-enter.enter-in .a-hero > * { transition-delay: 0.16s; }
-html.is-enter.enter-in .a-hero > * + * { transition-delay: 0.24s; }
-html.is-enter.enter-in .a-feat--lead { transition-delay: 0.34s; }
+   everything fades in gradually from top to bottom: logo, nav, the hero's two lines, the first case's title, read
+   time and visual, then the rest of the page */
+html.is-enter :is(.n-brand__logo, .n-nav, .n-burger, .n-theme--bar, .a-hero > *, .a-feat--lead :is(.a-feat__title, .a-feat__meta, .a-feat__visual), .a-work .a-band ~ .a-band, main > .a-work ~ *) { opacity: 0; }
+html.is-enter.enter-in :is(.n-brand__logo, .n-nav, .n-burger, .n-theme--bar, .a-hero > *, .a-feat--lead :is(.a-feat__title, .a-feat__meta, .a-feat__visual), .a-work .a-band ~ .a-band, main > .a-work ~ *) { opacity: 1; transition-property: opacity; transition-duration: 0.7s; transition-timing-function: ease; }
+html.is-enter.enter-in :is(.n-nav, .n-burger, .n-theme--bar) { transition-delay: 0.15s; }
+html.is-enter.enter-in .a-hero > * { transition-delay: 0.3s; }
+html.is-enter.enter-in .a-hero > * + * { transition-delay: 0.5s; }
+html.is-enter.enter-in .a-feat--lead :is(.a-feat__title) { transition-delay: 0.7s; }
+html.is-enter.enter-in .a-feat--lead :is(.a-feat__meta) { transition-delay: 0.85s; }
+html.is-enter.enter-in .a-feat--lead :is(.a-feat__visual) { transition-delay: 1s; }
+html.is-enter.enter-in :is(.a-work .a-band ~ .a-band, main > .a-work ~ *) { transition-delay: 1.15s; }
