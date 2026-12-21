@@ -80,10 +80,10 @@
 /* home, phones and tablets: only as tall as its text, so the first case shows sooner. The headline keeps room for
    three lines, the most the typed words take, so the text below it never jumps */
 @media (max-width: 1023px) {
-  .a-hero:has(.a-more) { min-height: 0; justify-content: flex-start; padding-top: 8px; padding-bottom: 48px; }
+  .a-hero:has(.a-more) { min-height: 0; justify-content: flex-start; padding-top: 56px; padding-bottom: 88px; }
   .a-hero:has(.a-more) .a-lead { min-height: 3.6em; }
 }
-@media (min-width: 701px) and (max-width: 1023px) { .a-hero:has(.a-more) { padding-top: 16px; padding-bottom: 64px; } }
+@media (min-width: 701px) and (max-width: 1023px) { .a-hero:has(.a-more) { padding-top: 64px; padding-bottom: 96px; } }
 /* home: the first sentence ~1.28× the featured titles (36 / 46 / 54px); the second at the case
    studies' body size on large screens, never below the phone's 28px */
 .a-statement--about { font-weight: 600; } /* the same title weight as the home hero */
