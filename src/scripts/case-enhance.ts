@@ -57,14 +57,15 @@ if (body) {
   videos.forEach((v) => { v.autoplay = false; v.pause(); v.preload = 'none'; v.controls = true; });
   if (reduce) videos.forEach((v) => { v.preload = 'metadata'; });
   else {
-    // they play while in view; a video the reader paused stays paused, and one in full screen is left alone
+    // they start once fully in view (at least 90% of them, so the reader sees them from the first frame), pause when
+    // mostly scrolled away; a video the reader paused stays paused, and one in full screen is left alone
     const auto = new WeakSet<HTMLVideoElement>(); // paused by scrolling away, not by the reader (the pause event comes later)
-    const io = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    const io = new IntersectionObserver((entries) => entries.forEach(({ target, intersectionRatio }) => {
       const v = target as HTMLVideoElement;
       if (document.fullscreenElement) return;
-      if (isIntersecting && !v.dataset.held) v.play().catch(() => {});
-      else if (!v.paused) { auto.add(v); v.pause(); }
-    }), { threshold: 0.35 });
+      if (intersectionRatio >= 0.9) { if (v.paused && !v.dataset.held) v.play().catch(() => {}); }
+      else if (intersectionRatio < 0.35 && !v.paused) { auto.add(v); v.pause(); }
+    }), { threshold: [0, 0.35, 0.9, 1] });
     videos.forEach((v) => {
       io.observe(v);
       v.addEventListener('pause', () => { if (!auto.delete(v) && !v.ended) v.dataset.held = '1'; });
