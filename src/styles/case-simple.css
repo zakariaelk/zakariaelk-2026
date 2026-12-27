@@ -837,3 +837,9 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 .a-progress span { display: block; height: 100%; background: var(--ink, #161616); transform: scaleY(0); transform-origin: top; }
 @media (max-width: 767px) { .a-progress { width: 2px; } }
 @media print { .a-progress { display: none; } }
+
+/* a download link on its own line right after a visual ("[Full wireframe package](/downloads/…)"): close under the
+   caption, centred, caption size, in the text colour and underlined */
+.cs-simple .a-story :is(figure, .cs-pair, .cs-seq, p):has(+ p > a[href^="/downloads/"]:only-child) { margin-bottom: 0; }
+.cs-simple .a-story p:has(> a[href^="/downloads/"]:only-child) { margin-top: 4px; text-align: center; font-family: var(--sans); font-size: var(--small); line-height: var(--small-lh); }
+.cs-simple .a-story p > a[href^="/downloads/"]:only-child { font-size: inherit; color: var(--ink, #161616); text-decoration: underline; text-underline-offset: 3px; }
