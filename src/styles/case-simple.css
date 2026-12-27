@@ -843,3 +843,7 @@ html.is-lbz-open { overflow: hidden; } /* the page doesn't scroll behind it */
 .cs-simple .a-story :is(figure, .cs-pair, .cs-seq, p):has(+ p > a[href^="/downloads/"]:only-child) { margin-bottom: 0; }
 .cs-simple .a-story p:has(> a[href^="/downloads/"]:only-child) { margin-top: 4px; text-align: center; font-family: var(--sans); font-size: var(--small); line-height: var(--small-lh); }
 .cs-simple .a-story p > a[href^="/downloads/"]:only-child { font-size: inherit; color: var(--ink, #161616); text-decoration: underline; text-underline-offset: 3px; }
+
+/* size="page": a long page screenshot or wireframe, 1000px wide at most (all of them the same width) and allowed to be
+   taller than the window, so it isn't shrunk to fit it */
+.cs-simple .a-story .cs-figure--page { --v-max-h: 100000px; --wide: min(1000px, 100%); }
