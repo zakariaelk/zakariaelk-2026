@@ -62,8 +62,6 @@ const projectSchema = ({ image }: SchemaContext) =>
       // Classic (zakariaelk.com) version: hover previews on the home list, grouped side menu
       previews: z.array(image()).default([]),
       featuredVideo: z.string().optional(),
-      // a video in place of the cover at the top of the case (path in public/), muted, playing while on screen
-      coverVideo: z.string().optional(),
       menu: z.array(z.object({
         group: z.string().default(''),
         items: z.array(z.object({ label: z.string(), heading: z.string() })),

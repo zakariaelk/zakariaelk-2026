@@ -182,7 +182,6 @@ const caseSchema = {
   coverCrop: pick('Cover: when the home card crops it', [['', 'Keep the centre'], ['left', 'Keep the left edge']]),
   hideCover: fields.checkbox({ label: 'Leave the cover out of the top of the page (the story shows it)', defaultValue: false }),
   featuredVideo: t('Featured card video (path in public/, e.g. /media/…mp4)'),
-  coverVideo: t('Cover video at the top of the case, plays muted (path in public/, e.g. /media/…mp4; the cover image stays its poster size)'),
   shortTitle: tl('Featured card title (home page)'),
   readTime: t('Reading time on the featured card (e.g. “6 min read”)'),
   listLine: tl('One line in the “Other work” list (home page)'),
