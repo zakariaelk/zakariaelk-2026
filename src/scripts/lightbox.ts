@@ -9,6 +9,7 @@
 // keys) and a strip of all its screens at the bottom, which move the slideshow too; a long screen is shown at a readable width and scrolls; numbered badges on an
 // image come along. The visual's caption shows under it, in light text on the dark backdrop. Long pages scrolling in a
 // screen enlarge too. Videos don't: they have the browser's own player, full screen included.
+// Visuals next to or under each other (figures and pairs with no text between them) open as one slideshow too.
 const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20M7.5 10.5h6M10.5 7.5v6"/></svg>';
 const MINUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 20 20M7.5 10.5h6"/></svg>';
 
@@ -27,6 +28,24 @@ const big = dlg.querySelector<HTMLImageElement>('.lbz__img')!;
 const close = dlg.querySelector<HTMLButtonElement>('.cs-zoom')!;
 let opener: HTMLElement | null = null;
 let seq: HTMLElement | null = null; // the slideshow it was opened from
+let group: HTMLImageElement[] = []; // or the run of visuals it belongs to (figures and pairs with no text between them)
+let gi = 0; // and which of them is shown
+// a visual block on its own in the story: a figure, a pair of them, or a Markdown image (its caption line is passed over)
+const BLOCK = ':is(figure.cs-figure, figure.cs-pair, .is-media):not(:has(video, [data-seq], [data-carousel]))';
+const groupOf = (img: HTMLImageElement) => {
+  const block = img.closest<HTMLElement>('figure.cs-pair') ?? img.closest<HTMLElement>('figure.cs-figure, .is-media');
+  if (!block?.matches(BLOCK)) return [img];
+  const blocks = [block];
+  const walk = (dir: 'previousElementSibling' | 'nextElementSibling') => {
+    for (let el = block[dir]; el; el = el[dir]) {
+      if (el.matches('.is-caption')) continue;
+      if (!el.matches(BLOCK)) break;
+      dir === 'nextElementSibling' ? blocks.push(el as HTMLElement) : blocks.unshift(el as HTMLElement);
+    }
+  };
+  walk('previousElementSibling'); walk('nextElementSibling');
+  return blocks.flatMap((b) => [...b.querySelectorAll<HTMLImageElement>(':is(.cs-media, .is-media) img')]);
+};
 const arrows = [...dlg.querySelectorAll<HTMLButtonElement>('[data-lbz-step]')];
 const strip = dlg.querySelector<HTMLElement>('.lbz__thumbs')!;
 strip.addEventListener('click', (e) => e.stopPropagation()); // a click between the thumbnails doesn't close
@@ -36,7 +55,7 @@ const isCarousel = () => !!seq?.matches('[data-carousel]');
 const seqSlides = () => [...(seq?.querySelectorAll<HTMLElement>(isCarousel() ? '.carousel-stage img' : '.cs-seq__slide') ?? [])];
 const shown = () => seqSlides().findIndex((s) => (isCarousel() ? s.classList.contains('is-active') : !s.hidden));
 const shownImg = () => seq?.querySelector<HTMLImageElement>(isCarousel() ? '.carousel-stage img.is-active' : '.cs-seq__slide:not([hidden], .is-leaving) img') ?? null;
-const markThumb = () => { const k = shown(); [...strip.children].forEach((b, j) => b.toggleAttribute('aria-current', j === k)); strip.children[k]?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
+const markThumb = () => { const k = seq ? shown() : gi; [...strip.children].forEach((b, j) => b.toggleAttribute('aria-current', j === k)); strip.children[k]?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
 const frameEl = dlg.querySelector<HTMLElement>('.lbz__frame')!;
 const capEl = dlg.querySelector<HTMLElement>('.lbz__cap')!;
 // the caption of the visual an image belongs to: a slideshow's current one, a figure's, or the caption line after a
@@ -74,17 +93,19 @@ const largest = (el: HTMLImageElement) => el.dataset.full || el.srcset.split(','
 const open = (img: HTMLImageElement, from: HTMLElement) => {
   opener = from;
   seq = from.closest<HTMLElement>('.cs-simple :is([data-seq], [data-carousel])'); // the Simple case's slideshows
-  const many = seqSlides().length > 1;
+  group = seq ? [] : groupOf(img);
+  gi = Math.max(0, group.indexOf(img));
+  const many = seqSlides().length > 1 || group.length > 1;
   arrows.forEach((a) => (a.hidden = !many));
   strip.hidden = !many;
   dlg.classList.toggle('has-thumbs', many);
-  strip.replaceChildren(...(many ? seqSlides() : []).map((s, k) => {
+  strip.replaceChildren(...(many ? (seq ? seqSlides() : group) : []).map((s, k) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('aria-label', `Screen ${k + 1} of ${seqSlides().length}`);
-    const t = s instanceof HTMLImageElement ? s.currentSrc || s.src : s.querySelector<HTMLImageElement>('img')?.dataset.thumb;
+    b.setAttribute('aria-label', `Screen ${k + 1} of ${seq ? seqSlides().length : group.length}`);
+    const t = s instanceof HTMLImageElement ? s.currentSrc || s.src : s.querySelector<HTMLImageElement>('img')?.dataset.thumb; // a carousel's or a group's image, or a slide's thumbnail
     b.innerHTML = t ? `<img src="${t}" alt="">` : '<span class="cs-seq__divthumb"></span>'; // a divider slide
-    b.addEventListener('click', () => step(k - shown()));
+    b.addEventListener('click', () => step(k - (seq ? shown() : gi)));
     return b;
   }));
   fill(img);
@@ -96,7 +117,12 @@ const open = (img: HTMLImageElement, from: HTMLElement) => {
 };
 // mouse: a click anywhere closes (the image and the button included); touch: a tap outside the image closes
 const step = (d: number) => {
-  if (!seq) return;
+  if (!seq) {
+    if (group.length < 2) return;
+    gi = (gi + d + group.length) % group.length;
+    fill(group[gi]); reset(); markThumb();
+    return;
+  }
   seq.dispatchEvent(new CustomEvent('ze:seq-step', { detail: d }));
   // a divider slide (text, no image) is passed over in the enlarged view
   for (let n = 0; n < seqSlides().length && !shownImg(); n++) seq.dispatchEvent(new CustomEvent('ze:seq-step', { detail: Math.sign(d) || 1 }));
@@ -105,8 +131,8 @@ const step = (d: number) => {
 };
 arrows.forEach((a) => a.addEventListener('click', (e) => { e.stopPropagation(); step(Number(a.dataset.lbzStep)); }));
 dlg.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowRight' && seq) { e.preventDefault(); step(1); }
-  else if (e.key === 'ArrowLeft' && seq) { e.preventDefault(); step(-1); }
+  if (e.key === 'ArrowRight' && (seq || group.length > 1)) { e.preventDefault(); step(1); }
+  else if (e.key === 'ArrowLeft' && (seq || group.length > 1)) { e.preventDefault(); step(-1); }
 });
 dlg.addEventListener('click', (e) => {
   if (e.target === big) return; // the image zooms (mouse and touch handle it below), it doesn't close
