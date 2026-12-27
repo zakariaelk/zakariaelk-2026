@@ -13,6 +13,7 @@
     --meta: 21px; --meta-lh: 31px;
     --sec-gap: 128px;
     --v-gap: 112px;                                       /* above and below a visual (twice the old 56px) */
+    --v-gap-tight: 64px;                                  /* between two visuals that follow each other */
   }
 
   /* the wide width, from the page's own width (cqw, so a scrollbar never makes it overflow):
@@ -52,4 +53,7 @@
   /* the side rail stays folded to its strokes, so its labels never lie over a wide visual; it opens on hover */
   .cs-simple .a-rail.is-open:not(:hover, :focus-within) { width: 40px; }
   .cs-simple .a-rail.is-open:not(:hover, :focus-within) .a-rail__label { opacity: 0; transform: translateX(-12px); }
+  /* two visuals one after the other (no text between): closer together than a visual and the text */
+  .cs-simple.cs-simple.cs-simple .a-story :is(.cs-figure, .cs-pair, .cs-seq, .is-media, .media-video):has(+ :is(.cs-figure, .cs-pair, .cs-seq, .is-media, .media-video)) { margin-bottom: var(--v-gap-tight); }
+  .cs-simple.cs-simple.cs-simple .a-story :is(.cs-figure, .cs-pair, .cs-seq, .is-media, .media-video) + :is(.cs-figure, .cs-pair, .cs-seq, .is-media, .media-video) { margin-top: var(--v-gap-tight); }
 }
