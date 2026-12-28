@@ -66,7 +66,7 @@ const storyBlocks = {
       alt: tl('Alt text (what changed, not “screenshot”)'),
       caption: tl('Caption'),
       frame: pick('Frame', frames),
-      size: pick('Width', [['wide', 'Wide'], ['text', 'Text column'], ['half', 'Half (inside a pair)'], ['phone', 'Phone screen (a phone’s width)'], ['narrow', 'Narrow (a tall image: 60% of the column)'], ['page', 'Long page (1000px wide at most, may be taller than the screen)']]),
+      size: pick('Width', [['wide', 'Wide'], ['text', 'Text column'], ['column', 'Text column, also on wide screens (a small or low-resolution image)'], ['half', 'Half (inside a pair)'], ['phone', 'Phone screen (a phone’s width)'], ['narrow', 'Narrow (a tall image: 60% of the column)'], ['page', 'Long page (1000px wide at most, may be taller than the screen)']]),
       notes: tl('Annotations (separate with |)'),
       badges: t('Numbered badges: x,y|x,y in % of the image'),
       spots: t('With badges: the part each one points at, x1,x2,y1,y2|… in %'),

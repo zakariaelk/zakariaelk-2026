@@ -28,7 +28,7 @@
 
   /* landscape visuals: as wide as the header's content, centred on the page */
   .cs-simple.cs-simple .a-story article > :is(
-    .cs-figure:not(.cs-figure--phone),
+    .cs-figure:not(.cs-figure--phone, .cs-figure--column),
     .cs-pair,
     .is-gallery,
     .cs-seq--landscape,
@@ -49,6 +49,9 @@
   /* visuals side by side (pairs, trios, a row of images) span the same wide width as a single visual; each one still
      fits the window's height (styles/case-simple.css) */
   .cs-simple.cs-simple .a-story article > .cs-pair--side .cs-pair__grid { gap: 24px; }
+
+  /* a long page in a drawn screen (Scrollshot): wider than the text column, up to 1200px */
+  .cs-simple.cs-simple .a-story .cs-scrollshot { --bw: min(var(--wide), 1200px); width: var(--bw); max-width: none; margin-inline: calc(50% - var(--bw) / 2); }
 
   /* the side rail stays folded to its strokes, so its labels never lie over a wide visual; it opens on hover */
   .cs-simple .a-rail.is-open:not(:hover, :focus-within) { width: 40px; }
