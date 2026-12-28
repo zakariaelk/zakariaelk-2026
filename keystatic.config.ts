@@ -199,6 +199,7 @@ const caseSchema = {
   sector: t('Sector (older designs)'),
   year: t('Year'),
   featured: fields.checkbox({ label: 'Featured (older designs; the home page uses Home page → Featured cases)', defaultValue: false }),
+  variantOf: t('Version of another case (its slug): own link only, not on the home page or in Next project'),
   tier: pick('Type', [['case', 'Case study'], ['earlier', 'Earlier work (short entry)']]),
   layout: pick('Template (older designs)', [['classic', 'Classic (side menu)'], ['story', 'Story']]),
   problem: tl('In short: the problem (older designs)'),

@@ -50,6 +50,8 @@ const projectSchema = ({ image }: SchemaContext) =>
       coverAlt: z.string().optional(),
       coverCrop: z.enum(['', 'left']).optional(),
       order: z.number().default(99),
+      // another version of a case (its slug): its own link only, off the home page and Next project, canonical to that case
+      variantOf: z.string().optional(),
       featured: z.boolean().default(false),
       // Skim layer: one sentence each, shown on cards and at the top of the case study
       tier: z.enum(['case', 'earlier']).default('case'),

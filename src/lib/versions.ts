@@ -23,8 +23,10 @@ export const FEATURED: string[] = home.featured;
  *  wrapping round at the end. */
 export async function nextProject(id: string) {
   const all = await getProjects();
-  const chain = [...FEATURED.map((x) => all.find((p) => p.id === x)!), ...all.filter((p) => !FEATURED.includes(p.id))];
-  return chain[(chain.findIndex((p) => p.id === id) + 1) % chain.length];
+  const chain = [...FEATURED.map((x) => all.find((p) => p.id === x)!), ...all.filter((p) => !FEATURED.includes(p.id) && !p.data.variantOf)];
+  // a version of another case continues from that case
+  const at = all.find((p) => p.id === id)?.data.variantOf ?? id;
+  return chain[(chain.findIndex((p) => p.id === at) + 1) % chain.length];
 }
 
 /** Where a project's case study lives from inside a version: the INSO case has its own page in
@@ -49,7 +51,7 @@ export async function workList() {
     const posterSrc = poster ? (await getImage({ src: poster, format: 'webp', width: 1600 })).src : undefined;
     return { p, video, poster, posterSrc };
   }));
-  const more = projects.filter((p) => !FEATURED.includes(p.id));
+  const more = projects.filter((p) => !FEATURED.includes(p.id) && !p.data.variantOf);
   return { projects, featured, more };
 }
 
