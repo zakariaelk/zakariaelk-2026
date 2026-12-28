@@ -110,7 +110,7 @@ const mark = highlight ? ['a-mark', highlight === 'peach' && 'a-mark--peach'] : 
                 </div>
               </article>
             ) : (
-            <article class:list={['a-feat', i === 0 && 'a-feat--lead']}>
+            <article class:list={['a-feat', i === 0 && 'a-feat--lead', p.id === CASE && 'a-feat--phones']}>
               <a class="a-feat__link" href={caseHref(caseRoot, p.id)}>
                 {layout === 'client' && <p class="a-feat__client">{orgOf(p)}</p>}
                 <h3 class="a-feat__title">{titleOf(p)}{READ_TIME[p.id] && <span class="a-feat__tag">{READ_TIME[p.id]}</span>}</h3>
