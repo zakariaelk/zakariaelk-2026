@@ -1,0 +1,21 @@
+---
+// The cases of the project management edition (/portfolio/work/<slug>/, lib/portfolio.ts): the same pages as
+// /work/<slug>/ with the edition's roles, links and "Next project" order. Not indexed (base isn't "/"), and each
+// points search engines to its /work/ page.
+import { getEntry } from 'astro:content';
+import CaseA from '../../../components/next/va/CaseA.astro';
+import { PM_BASE, PM_ROLES, pmProjects } from '../../../lib/portfolio';
+
+export async function getStaticPaths() {
+  const { featured, more } = await pmProjects();
+  const chain = [...featured, ...more];
+  return chain.map((project, i) => ({ params: { slug: project.id }, props: { project, next: chain[(i + 1) % chain.length] } }));
+}
+
+const { project, next } = Astro.props;
+const inso = project.id === 'mitigating-risk-with-location-based-alerts';
+const chdc = project.id === 'conflict-and-humanitarian-data-centre';
+const shown = inso ? (await getEntry('lab', 'inso-app-focus'))! : chdc ? (await getEntry('lab', 'chdc-short'))! : project;
+const canonical = `/work/${project.data.variantOf ?? project.id}/`;
+---
+<CaseA project={shown} next={next} base={PM_BASE} look="blue" role={PM_ROLES[project.id]} canonical={canonical} fullVideo={inso ? { src: '/video/inso/one-alert-story-v17.mp4', poster: '/video/inso/one-alert-story-cover-phones.jpg', length: '1:27', caption: 'Watch: How does INSO alerts help humanitarian workers stay safe on the job?', note: 'Made partly with AI tools. The voiceover is my own voice.' } : undefined} />

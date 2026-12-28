@@ -32,8 +32,8 @@ import '../../../styles/case-wide.css'; // from 1200px: a 1400px page, section t
 // (remove with the older pages)
 // fullVideo: the case's full video as its cover (components/video/CaseStudyVideo.astro, #full-video)
 // lengths: a Full / Short switch under the title, linking a case's full and short versions (CHDC, dev server for now)
-interface Props { lengths?: { full: string; short: string; current: 'full' | 'short' }; project: CollectionEntry<'projects' | 'lab'>; next: CollectionEntry<'projects'>; base?: string; look?: 'orange' | 'dmsans' | 'blue' | 'brown'; format?: 'simple' | 'classic'; compare?: 'full' | 'short' | 'simple'; fullVideo?: { src: string; poster: string; length?: string; caption?: string; note?: string }; canonical?: string; shortVersion?: string; reviewNote?: string; contents?: boolean }
-const { lengths, project, next, base = '/next/a/', look, format = 'simple', compare, fullVideo, canonical, shortVersion, reviewNote, contents = true } = Astro.props; // shortVersion: the 7-minute case a long one links back to; reviewNote: a grey line on a frozen review copy; contents={false}: no Contents bar or side navigation
+interface Props { lengths?: { full: string; short: string; current: 'full' | 'short' }; project: CollectionEntry<'projects' | 'lab'>; next: CollectionEntry<'projects'>; base?: string; look?: 'orange' | 'dmsans' | 'blue' | 'brown'; format?: 'simple' | 'classic'; compare?: 'full' | 'short' | 'simple'; fullVideo?: { src: string; poster: string; length?: string; caption?: string; note?: string }; canonical?: string; shortVersion?: string; reviewNote?: string; contents?: boolean; role?: string }
+const { lengths, project, next, base = '/next/a/', look, format = 'simple', compare, fullVideo, canonical, shortVersion, reviewNote, contents = true, role } = Astro.props; // shortVersion: the 7-minute case a long one links back to; reviewNote: a grey line on a frozen review copy; contents={false}: no Contents bar or side navigation
 const simple = format === 'simple';
 // "Take a look": in the story ({% cta %}), or at its end when the text doesn't place it
 const ctaInText = (project.body ?? '').includes('{% cta');
@@ -61,7 +61,7 @@ const team = (v?: Member | Member[]) => (v === undefined ? undefined : (Array.is
 // a team member with only a name (no role or link) is a plain line, as the CMS stores every member as { name, role, url }
 const list = (v?: Item | Item[]) => (v === undefined || v === '' ? [] : Array.isArray(v) ? v : [v]).map((it) => (typeof it === 'object' && !it.url && !it.role ? it.name : it)).filter(Boolean);
 const meta = [
-  { label: 'Role', items: list(d.role) },
+  { label: 'Role', items: list(role ?? d.role) },
   { label: 'Team', items: list(team(d.team)) },
   { label: 'Status', items: list(d.status) },
   { label: 'Timeline', items: list(d.duration) },
@@ -76,7 +76,7 @@ const up = import.meta.env.DEV && d.updated?.lede?.length ? d.updated : undefine
 // a case with Current/Updated blocks in its text only (no Updated facts), like the short CHDC draft, gets the review too
 const verReview = import.meta.env.DEV && (!!up || /\{% ver /.test(project.body ?? ''));
 const metaB = up && [
-  { label: 'Role', items: list(d.role) },
+  { label: 'Role', items: list(role ?? d.role) },
   { label: 'Team', items: list(team(up.team ?? d.team)), added: !!up.team },
   { label: 'Status', items: list(d.status) },
   { label: 'Timeline', items: list(d.duration) },

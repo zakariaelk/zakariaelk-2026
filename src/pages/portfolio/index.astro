@@ -1,0 +1,7 @@
+---
+// The project management edition of the home page (lib/portfolio.ts): two fixed lines, the cases in its order with
+// consultant roles, links kept inside /portfolio/. Not indexed (base isn't "/", layouts/Next.astro).
+import HomeA from '../../components/next/va/HomeA.astro';
+import { PM_BASE, PM_FEATURED, PM_ROLES } from '../../lib/portfolio';
+---
+<HomeA base={PM_BASE} look="blue" highlight={false} order={PM_FEATURED} roles={PM_ROLES} lines={['Managing, designing and building since 2013', 'For humanitarian safety, education, architecture, attractions among others']} title="Zakaria El Khachia · Portfolio" />

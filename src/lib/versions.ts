@@ -32,7 +32,7 @@ export async function nextProject(id: string) {
 /** Where a project's case study lives from inside a version: the INSO case has its own page in
  *  each version, the others use the shared /next/work/ template. */
 // the site (base "/") has every case at /work/<slug>/; the versions under /next/ and /tests/ only the INSO one
-export const caseHref = (base: string, id: string) => (base === '/' || id === CASE ? `${base}work/${id}/` : `/next/work/${id}/`);
+export const caseHref = (base: string, id: string) => (base === '/' || base === '/portfolio/' || id === CASE ? `${base}work/${id}/` : `/next/work/${id}/`);
 
 /** The case study pages of a version: the INSO case, with NGOSafety as the next project. */
 export async function caseStaticPaths() {
@@ -42,16 +42,19 @@ export async function caseStaticPaths() {
   return [{ params: { slug: CASE }, props: { project, next } }];
 }
 
-export async function workList() {
+// order: the featured cases of another edition (lib/portfolio.ts), the rest following as "Other work"
+export async function workList(order: string[] = FEATURED) {
   const projects = await getProjects();
-  const featured = await Promise.all(FEATURED.map(async (id) => {
+  const featured = await Promise.all(order.map(async (id) => {
     const p = projects.find((x) => x.id === id)!;
     const video = p.data.featuredVideo;
     const poster = video ? posterFor(video) : undefined;
     const posterSrc = poster ? (await getImage({ src: poster, format: 'webp', width: 1600 })).src : undefined;
     return { p, video, poster, posterSrc };
   }));
-  const more = projects.filter((p) => !FEATURED.includes(p.id) && !p.data.variantOf);
+  // not the versions of another case, nor a case whose version is featured (the NGOsafety redesign in /portfolio/)
+  const shownAs = new Set(order.map((id) => projects.find((x) => x.id === id)?.data.variantOf).filter(Boolean));
+  const more = projects.filter((p) => !order.includes(p.id) && !p.data.variantOf && !shownAs.has(p.id));
   return { projects, featured, more };
 }
 

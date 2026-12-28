@@ -5,16 +5,20 @@
 import ArabicNameAmiri from './ArabicNameAmiri.astro';
 import NextLogo from './NextLogo.astro';
 import settings from '../../content/pages/settings.json';
-import { CV, contact as contactText } from '../../lib/versions'; // contact: a prop here
+import { CV as SITE_CV, contact as contactText } from '../../lib/versions'; // contact: a prop here
+import { PM_CV, isPm } from '../../lib/portfolio';
 
 // logo: the round Z / ز instead of the name and speaker (version A); work / contact: where those links point
 interface Props { base?: string; contact?: string; work?: string; logo?: boolean }
 const { base = '/next/', contact = `${base}#contact`, work = `${base}#work`, logo = false } = Astro.props;
+// the project management edition (/portfolio/): its own CV, and the name beside the logo
+const pm = isPm(Astro.url.pathname);
+const CV = pm ? PM_CV : SITE_CV;
 ---
 <header class="n-head">
   <div class:list={['n-brand', logo && 'n-brand--logo']}>
     {logo ? (
-      <a href={base} class="n-brand__logo" aria-label="Zakaria El Khachia, home"><NextLogo variant="blue" seed={23} size={90} decorative /></a>
+      <a href={base} class:list={['n-brand__logo', pm && 'n-brand__logo--named']} aria-label="Zakaria El Khachia, home"><NextLogo variant="blue" seed={23} size={90} decorative />{pm && <span class="n-brand__name" aria-hidden="true">Zakaria<br />El Khachia</span>}</a>
     ) : (
       <>
         <a href={base} class="n-name">

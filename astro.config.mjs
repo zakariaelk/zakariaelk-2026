@@ -15,8 +15,8 @@ export default defineConfig({
   integrations: [
     react(), markdoc(), keystatic(), reviewThreads(), devPages(),
     // sitemap-index.xml for search engines (named in public/robots.txt): the live pages, not the CMS, the 404 or the
-    // full INSO case (its canonical is the 7-minute version), or the NGOsafety revamp (a version of the redesign case)
-    sitemap({ filter: (page) => !/\/(keystatic|404)(\/|$)|\/full\/$|\/ngosafety-website-revamp\/$/.test(new URL(page).pathname) }),
+    // full INSO case (its canonical is the 7-minute version), the NGOsafety revamp (a version of the redesign case) or the project management edition (/portfolio/)
+    sitemap({ filter: (page) => !/\/(keystatic|404)(\/|$)|\/full\/$|\/ngosafety-website-revamp\/$|^\/portfolio\//.test(new URL(page).pathname) }),
   ],
   adapter: netlify({ imageCDN: false, devFeatures: { images: false, edgeFunctions: false, environmentVariables: false } }),
   // Pages from the earlier agency version.

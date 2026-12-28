@@ -101,6 +101,9 @@ img, video { display: block; max-width: 100%; height: auto; }
 /* version A: the round Z / ز logo alone, 90px high on large screens */
 .n-brand__logo { display: block; line-height: 0; border-radius: 50%; }
 .n-brand__logo .n-logo { width: clamp(60px, calc(60px + 30 * (100vw - 390px) / 1050), 90px); height: auto; }
+/* the project management edition (/portfolio/): the name in two lines beside the logo, in the menu's type */
+.n-brand__logo--named { display: flex; align-items: center; gap: 14px; border-radius: 0; text-decoration: none; }
+.n-brand__name { font-family: var(--sans); font-size: 18px; line-height: 22px; font-weight: 430; letter-spacing: -0.3px; color: var(--ink, #0c0c0c); white-space: nowrap; }
 /* on hover the two paper circles turn 15° every quarter second, like stop-motion: the Z's one
    counter-clockwise, the blue one clockwise; they keep their angle when the pointer leaves */
 :is(.n-brand__logo, .a-contact__logo) :is(.n-logo__big-shape, .n-logo__small-shape) { transform-box: fill-box; transform-origin: center; animation: n-spin 6s steps(24, end) infinite paused; }
