@@ -18,7 +18,7 @@ const CV = pm ? PM_CV : SITE_CV;
 <header class="n-head">
   <div class:list={['n-brand', logo && 'n-brand--logo']}>
     {logo ? (
-      <a href={base} class:list={['n-brand__logo', pm && 'n-brand__logo--named']} aria-label="Zakaria El Khachia, home"><NextLogo variant="blue" seed={23} size={90} decorative />{pm && <span class="n-brand__name" aria-hidden="true">Zakaria<br />El Khachia</span>}</a>
+      <a href={base} class:list={['n-brand__logo', pm && 'n-brand__logo--named']} aria-label="Zakaria El Khachia, home"><NextLogo variant="blue" seed={23} size={90} decorative />{pm && <span class="n-brand__name" aria-hidden="true"><strong>Zakaria El Khachia</strong><br />UX and web <span class="n-brand__long">development </span>consultant</span>}</a>
     ) : (
       <>
         <a href={base} class="n-name">
