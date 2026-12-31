@@ -173,6 +173,7 @@
 :root[data-theme='dark'].v-a .a-band, :root[data-theme='dark'].v-a .a-band--gray, :root[data-theme='dark'].v-a .a-band--contact {
   filter: drop-shadow(0 -1px 0 rgb(255 255 255 / 0.08)) drop-shadow(0 -3px 6px rgb(0 0 0 / 0.55));
 }
+:root[data-theme='dark'].v-a .a-band:has(.a-feat--lead) { filter: none; box-shadow: 0 -1px 0 rgb(255 255 255 / 0.08), 0 -3px 6px rgb(0 0 0 / 0.55); } /* the same edge, but Safari clips a filtered band's content to its box, which cut off the lead visual rising above it once its fade-in ended */
 /* visuals trimmed like paper cut out with scissors (clip-path from FramedMedia), resting on the sheet */
 .v-frame--cut { filter: drop-shadow(0 1px 1px rgb(var(--shade) / 0.08)) drop-shadow(0 8px 16px rgb(var(--shade) / 0.06)); }
 .a-feat__link {
